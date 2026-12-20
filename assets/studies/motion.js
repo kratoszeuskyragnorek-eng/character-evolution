@@ -41,29 +41,18 @@ function write(path, fraction) {
   path.style.strokeDasharray = fraction > 0 && fraction < 1 ? fraction + ' 2' : ''
 }
 
-// A diagonal, broken edge paints over a light pencil key of the colour model.
-// The clipping path is in model coordinates, inside the scaled drawing group.
-function paintModel() {
-  const model = sheet.querySelector('#drawing-model')
+// Reveal the original outlines and pigment together with one marker edge.
+function paintModel(model) {
   const clip = svgElement('clipPath', { id: 'moving-nib' })
   const edge = svgElement('path', {
     d: 'M-50 -1300H400V-36L315 0L376 -46L239 15L298 -25L174 33L185 16L61 83L146 20L-50 104Z'
   })
   clip.append(edge)
   sheet.querySelector('defs').append(clip)
-  const key = svgElement('g', { opacity: '.64', stroke: '#39282c', transform: model.getAttribute('transform') })
-  for (const path of model.querySelectorAll('[data-stroke="ink"]')) {
-    key.append(svgElement('path', {
-      d: path.getAttribute('d'), 'stroke-width': '1.35',
-      fill: path.getAttribute('d').endsWith('Z') ? '#fffbf3' : 'none'
-    }))
-  }
-  model.before(key)
   model.setAttribute('clip-path', 'url(#moving-nib)')
   return t => {
     if (t >= 1) {
       model.removeAttribute('clip-path')
-      key.remove()
       clip.remove()
     } else {
       edge.setAttribute('transform', 'translate(0 ' + Math.round(-110 + 1090 * t) + ')')
@@ -142,7 +131,7 @@ function makeScene() {
     })
 
     if (name === 'model') {
-      cue(start + 3, 13, paintModel())
+      cue(sketchStart, 20, paintModel(layer))
     } else {
       sketch(layer, sketchStart)
       follow(ink, start, 10)
