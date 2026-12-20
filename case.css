@@ -144,7 +144,15 @@ video {
 .centered { display: flex; align-items: center; justify-content: center }
 .ink { mix-blend-mode: multiply }
 .crop { overflow: hidden }
-.sketchbook i { border-radius: 2cqw }
+#study-lines {
+  position: absolute;
+  left: 0;
+  top: 31.22852cqw;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+#study-lines > [data-layer]:not([data-layer="palette"]) { mix-blend-mode: multiply }
 .paper-edge { left: -2.682cqw; width: 106.34cqw; height: 15.213cqw }
 .paper-edge.top { top: 0 }
 .paper-edge.bottom { bottom: 0; transform: rotate(180deg) }
