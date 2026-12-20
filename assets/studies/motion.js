@@ -1,9 +1,10 @@
-// Twelve exposures a second. Only the pen marks change between drawings.
+// The paper and the pen marks share a twelve-exposure-per-second timeline.
 const sheet = document.getElementById('study-lines')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const frameTime = 1000 / 12
 const loopFrames = 96
 const sketchFrames = 15
+const paperFrames = 8
 const clamp = t => Math.max(0, Math.min(1, t))
 
 function svgElement(tag, attributes) {
@@ -191,39 +192,89 @@ function makeScene() {
 }
 
 function observeSheet() {
+  const book = sheet.closest('.sketchbook')
+  const pages = book.querySelector('.loose-pages')
+  const trigger = document.createElement('span')
+  trigger.className = 'paper-trigger'
+  const frames = new Image()
+  frames.alt = ''
+  frames.className = 'paper-frames'
+  frames.loading = 'lazy'
+  frames.decoding = 'async'
+  pages.append(trigger, frames)
+  let paperReady = false
   let visible = false
   let render
   let timer
   let frame = 0
 
   function tick() {
-    render(frame++)
+    if (frame < 0) {
+      // Eight rendered poses share one 2 × 4 strip. Hold each for one exposure.
+      const pose = paperFrames + frame
+      frames.style.transform = `translate(${-50 * (pose % 2)}%, ${-25 * Math.floor(pose / 2)}%)`
+      book.dataset.unfold = 'playing'
+    } else {
+      if (frame === 0) delete book.dataset.unfold
+      render(frame)
+    }
+    frame++
     timer = setTimeout(tick, frameTime)
+  }
+
+  function startWhenReady() {
+    paperReady = true
+    if (!render) sync()
   }
 
   function sync() {
     clearTimeout(timer)
-    if (!visible || reduce.matches || navigator.connection?.saveData) {
+    const still = reduce.matches || navigator.connection?.saveData
+    if (!still && !frames.src) {
+      frames.onload = () => frames.decode().then(startWhenReady, startWhenReady)
+      frames.onerror = startWhenReady
+      frames.src = new URL('./unfold.webp', import.meta.url)
+    }
+    if (!visible || still) {
       if (render) {
         // Restore the authored, fully painted frame, including after a mid-swipe exit.
         render(loopFrames, true)
         render = null
         frame = 0
       }
+      if (still) delete book.dataset.unfold
+      else book.dataset.unfold = 'waiting'
       return
     }
     if (document.hidden || document.querySelector('#viewer[open]')) return
-    render ??= makeScene()
+    if (!render) {
+      if (!paperReady) {
+        // A slow or missing sprite must never block the vector drawing.
+        timer = setTimeout(startWhenReady, 1100)
+        return
+      }
+      frame = frames.complete && frames.naturalWidth ? -paperFrames : 0
+      render = makeScene()
+    }
     tick()
   }
 
-  new IntersectionObserver(entries => {
-    const entry = entries[entries.length - 1]
-    // Lead the first visible ink by a few pixels when scrolling down.
-    if (visible === entry.isIntersecting) return
-    visible = entry.isIntersecting
-    sync()
-  }, { rootMargin: '0px 0px 12px' }).observe(sheet)
+  sync()
+  // Start near the two paper balls, even in a short viewport. Only reset
+  // after both sheets have left the screen, including their outer edges.
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === trigger && entry.isIntersecting && !visible) {
+        visible = true
+        sync()
+      } else if (entry.target === pages && !entry.isIntersecting && visible) {
+        visible = false
+        sync()
+      }
+    }
+  })
+  observer.observe(pages)
+  observer.observe(trigger)
   document.addEventListener('visibilitychange', sync)
   reduce.addEventListener('change', sync)
   const viewer = document.getElementById('viewer')

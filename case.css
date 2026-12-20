@@ -155,6 +155,30 @@ video {
 .centered { display: flex; align-items: center; justify-content: center }
 .ink { mix-blend-mode: multiply }
 .crop { overflow: hidden }
+/* The sheets occupy y=348..1596 in the original 1920-unit notebook. */
+.loose-pages {
+  top: 17.20747cqw;
+  left: 0;
+  width: 100%;
+  height: 65cqw;
+  overflow: clip;
+  pointer-events: none;
+}
+.paper-trigger {
+  position: absolute;
+  inset: 42% 0 54%;
+}
+.loose-pages .paper-frames {
+  width: 200%;
+  height: 400%;
+  visibility: hidden;
+}
+.sketchbook[data-unfold] :is(.flat-pages, .sheet-note, [data-layer="guides"], #study-lines) {
+  visibility: hidden;
+}
+/* The same SVG also carries two underlines below the photo collage. */
+.sketchbook[data-unfold] .sheet-underlines { clip-path: inset(44% 0 0) }
+.sketchbook[data-unfold="playing"] .paper-frames { visibility: visible }
 #study-lines {
   position: absolute;
   left: 0;
