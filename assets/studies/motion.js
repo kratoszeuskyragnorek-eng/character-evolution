@@ -285,4 +285,149 @@ function observeSheet() {
   if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] })
 }
 
-if (sheet && 'IntersectionObserver' in window) observeSheet()
+// Each column is one textured cutout. Its seven poses give way to the
+// original layered print. Only the arrows use the second, independent clock.
+function observePhotos(section) {
+  const prints = [...section.querySelectorAll('.print-turn')]
+  const poses = 7
+  const trigger = document.createElement('span')
+  trigger.className = 'print-trigger'
+  section.append(trigger)
+  const arrowRow = section.querySelector('#photo-arrows')
+  const arrows = [...arrowRow.children].map((group, i) => {
+    const [line, tip] = group.firstElementChild.children
+    return { group, line, tip, duration: [12, 10, 11, 14, 11][i] }
+  })
+  const atlas = new Image()
+  let ready = false
+  let usePoses = false
+  let visible = false
+  let canDraw = false
+  let frame = 0
+  let pen = 0
+  let timer
+
+  function reset(still) {
+    frame = pen = 0
+    for (const print of prints) {
+      print.classList.remove('turning')
+      print.parentElement.classList.remove('printed')
+    }
+    for (const { group } of arrows) group.classList.remove('tracing')
+    if (still) delete section.dataset.turn
+    else section.dataset.turn = 'waiting'
+  }
+
+  function tick() {
+    if (frame === 0) section.dataset.turn = 'opening'
+    const turning = frame < poses + prints.length
+    if (turning) {
+      prints.forEach((print, i) => {
+        const pose = frame - i
+        if (pose < 0 || pose > poses) return
+        if (pose === poses || !usePoses) {
+          print.classList.remove('turning')
+          print.parentElement.classList.add('printed')
+        } else {
+          print.classList.add('turning')
+          print.style.backgroundPosition = (100 * i / (prints.length - 1)) + '% ' +
+            (100 * pose / (poses - 1)) + '%'
+        }
+      })
+    }
+
+    // Let each photograph settle before the first pen stroke. If the arrows
+    // are still below the fold, wait here without advancing their clock.
+    if (frame >= poses && (canDraw || pen)) {
+      let done = true
+      arrows.forEach(({ group, line, tip, duration }, i) => {
+        const age = pen - 2 * i
+        if (!pen) group.classList.add('tracing')
+        if (age >= duration + 2) {
+          group.classList.remove('tracing')
+          return
+        }
+        done = false
+        const t = clamp(age / duration)
+        write(line, t * (1.2 - .2 * t))
+        write(tip, clamp((age - duration) / 2))
+      })
+      if (done) {
+        reset(true)
+        return
+      }
+      section.dataset.turn = 'drawing'
+      pen++
+    }
+    frame++
+    if (turning || pen) timer = setTimeout(tick, frameTime)
+  }
+
+  function start() {
+    ready = true
+    if (!frame) sync()
+  }
+
+  function sync() {
+    clearTimeout(timer)
+    const still = reduce.matches || navigator.connection?.saveData
+    if (!visible || still) return reset(still)
+    if (document.hidden || document.querySelector('#viewer[open]')) return
+    if (!ready) {
+      section.dataset.turn = 'loading'
+      timer = setTimeout(start, 8000)
+    } else if (section.dataset.turn) {
+      if (!frame) usePoses = !!atlas.naturalWidth
+      tick()
+    }
+  }
+
+  // Warm the atlas during the previous section. No image or timers are
+  // required for a static visit, including when reduced motion is enabled.
+  function prepare() {
+    if (atlas.src || reduce.matches || navigator.connection?.saveData) return
+    atlas.onload = () => atlas.decode().then(start, start)
+    atlas.onerror = start
+    atlas.fetchPriority = 'high'
+    atlas.src = new URL('./collage/unfold.webp', import.meta.url)
+  }
+  const preload = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return
+    preload.disconnect()
+    prepare()
+  }, { rootMargin: '1000px 0px' })
+  preload.observe(section)
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === arrowRow) {
+        canDraw = entry.isIntersecting && entry.intersectionRatio >= .25
+        if (canDraw && !pen && frame > poses + prints.length) sync()
+      } else if (entry.target === trigger && entry.isIntersecting && !visible) {
+        visible = true
+        prepare()
+        sync()
+      } else if (entry.target === section && !entry.isIntersecting && visible) {
+        visible = false
+        sync()
+      }
+    }
+  }, { threshold: [0, .25] })
+  observer.observe(section)
+  observer.observe(trigger)
+  observer.observe(arrowRow)
+  document.addEventListener('visibilitychange', sync)
+  reduce.addEventListener('change', () => {
+    if (visible) prepare()
+    reset(reduce.matches)
+    sync()
+  })
+  const viewer = document.getElementById('viewer')
+  if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] })
+  sync()
+}
+
+if ('IntersectionObserver' in window) {
+  if (sheet) observeSheet()
+  const photos = document.getElementById('photo-studies')
+  if (photos) observePhotos(photos)
+}

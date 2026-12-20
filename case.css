@@ -192,6 +192,48 @@ video {
   pointer-events: none;
 }
 #study-lines > [data-layer]:not([data-layer="palette"]) { mix-blend-mode: multiply }
+/* Five torn prints, then the five pen paths that lead to the character row. */
+#photo-studies {
+  top: 88.8cqw;
+  left: 0;
+  width: 100%;
+  height: 40cqw;
+  scroll-margin-top: 5cqw;
+  pointer-events: none;
+}
+.print-trigger {
+  position: absolute;
+  inset: 30% 0 25%;
+}
+#photo-arrows {
+  position: absolute;
+  top: 21.2cqw;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+#photo-studies[data-turn] [data-layer="references"] > div:not(.printed) { visibility: hidden }
+#photo-studies[data-turn]:not([data-turn="drawing"]) #photo-arrows { opacity: 0 }
+#photo-arrows .pen-path, #photo-arrows .tracing .original-arrow { display: none }
+#photo-arrows .tracing .pen-path { display: inline }
+.print-turn {
+  display: none;
+  position: absolute;
+  width: 18.75cqw;
+  height: 23.75cqw;
+  visibility: visible;
+  background-repeat: no-repeat;
+}
+#photo-studies[data-turn="loading"] [data-layer="reference-01"] .print-turn {
+  display: block;
+  background-image: url(assets/studies/collage/folded.webp);
+  background-size: 100% 100%;
+}
+.print-turn.turning {
+  display: block;
+  background-image: url(assets/studies/collage/unfold.webp);
+  background-size: 500% 700%;
+}
 .paper-edge { left: -2.682cqw; width: 106.34cqw; height: 15.213cqw }
 .paper-edge.top { top: 0 }
 .paper-edge.bottom { bottom: 0; transform: rotate(180deg) }
