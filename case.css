@@ -98,41 +98,19 @@ video {
 .loop video { aspect-ratio: 1400/788 }
 .split video { aspect-ratio: 1400/440 }
 #scenes h2 { padding-block: max(18px, 1.8cqw) }
-.play-film {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  outline-offset: -5px;
-}
-.play-film::before, .loop button {
+.loop button {
   display: grid;
   place-items: center;
   border-radius: 50%;
   color: white;
   background: rgb(26 3 19 / 73%);
-}
-.play-film::before {
-  content: "";
-  align-self: end;
-  position: absolute;
-  bottom: 13%;
-  width: clamp(50px, 5cqw, 92px);
-  aspect-ratio: 1;
-  border: 2px solid rgb(255 255 255 / 90%);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='white' d='M9 3 29 16 9 29Z'/%3E%3C/svg%3E");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: 41%;
-}
-.play-film:hover::before, .loop button:hover { background-color: #b51a51 }
-.loop button {
   position: absolute;
   right: max(10px, 1.5cqw);
   bottom: max(10px, 1.5cqw);
   width: 44px;
   height: 44px;
 }
+.loop button:hover { background-color: #b51a51 }
 .loop button::before { content: ""; height: 16px; width: 5px; border-inline: 5px solid }
 .loop button[data-paused]::before {
   margin-left: 4px;
@@ -313,7 +291,6 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 680px) {
   .intro { margin-top: -2.8cqw; padding-bottom: 36px }
   .intro p, #process > p, .outcome p { font-size: 15px; line-height: 1.52 }
-  .play-film::before { bottom: 9% }
   .loop button { width: 36px; height: 36px }
   .study-heading { position: relative; top: auto; padding: 14cqw 0 24px; background: var(--paper) }
   .study-heading p { max-width: min(84%, 400px); margin-top: 12px }

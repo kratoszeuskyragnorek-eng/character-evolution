@@ -1,21 +1,44 @@
 // Native video controls and full-size image links remain usable without JavaScript.
 const feature = document.querySelector('#film video')
-const watch = document.createElement('button')
-watch.className = 'play-film'
-watch.type = 'button'
-watch.setAttribute('aria-label', 'Play film with sound, 1 minute 11 seconds')
-feature.controls = false
-feature.after(watch)
-watch.addEventListener('click', () => {
-  watch.remove()
-  feature.controls = true
-  feature.focus({ preventScroll: true })
-  feature.play().catch(() => { /* Keep the native controls available. */ })
-})
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+
+function setupFilm() {
+  if (!('IntersectionObserver' in window)) return
+  let visible = false
+  let autoStart = true
+
+  function sync() {
+    if (document.pictureInPictureElement === feature || document.fullscreenElement === feature) return
+    if (!visible || document.hidden) {
+      if (!feature.paused) {
+        feature.pause()
+        // Only resume silent playback that the page itself paused.
+        autoStart = feature.muted
+      }
+      return
+    }
+    if (!autoStart || !feature.paused || feature.ended || motion.matches || navigator.connection?.saveData) return
+    autoStart = false
+    feature.muted = true
+    feature.play().catch(() => { /* The native play control remains available. */ })
+  }
+
+  feature.addEventListener('play', () => { autoStart = false })
+  document.addEventListener('visibilitychange', sync)
+  const observer = new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1]
+    // Start halfway into view and keep playing until the whole player leaves.
+    if (entry.intersectionRatio >= 0.5) visible = true
+    else if (!entry.isIntersecting) visible = false
+    else return
+    sync()
+  }, { threshold: [0, 0.5] })
+  observer.observe(feature)
+}
+setupFilm()
 
 function setupLoops() {
   if (!('IntersectionObserver' in window)) return
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const loops = [...document.querySelectorAll('.loop video')]
   const visible = new Set()
   const requested = new Map()
