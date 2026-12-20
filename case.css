@@ -37,7 +37,7 @@ body, h1, h2, h3, figure, p, dl, dd { margin: 0 }
 body {
   --wine: #350416;
   --pink: #ff558b;
-  --paper: #fcfaf7;
+  --paper: #fff9ef;
   background: #1d030e;
   color: #080608;
   font: 400 16px/1.44 Geologica, sans-serif;
@@ -128,13 +128,24 @@ video {
 #character {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: linear-gradient(var(--wine) 0 8cqw, white 8cqw);
+  overflow: clip;
+  background: linear-gradient(var(--wine) 0 8cqw, var(--paper) 8cqw);
 }
 .sketchbook {
   position: relative;
   height: 178.27cqw;
-  overflow: hidden;
+  overflow: clip;
+}
+.sketchbook::after {
+  content: "";
+  position: absolute;
+  inset: 7cqw 0 auto;
+  height: 81cqw;
+  pointer-events: none;
+  background: url(assets/studies/fibres.svg) repeat;
+  mask-image: linear-gradient(transparent, black 6%, black 94%, transparent);
+  mix-blend-mode: soft-light;
+  opacity: .35;
 }
 .layer, .sketchbook img, .paper-edge { position: absolute }
 .relative { position: relative }
@@ -150,6 +161,7 @@ video {
   top: 31.22852cqw;
   width: 100%;
   height: auto;
+  scroll-margin-top: 6cqw;
   pointer-events: none;
 }
 #study-lines > [data-layer]:not([data-layer="palette"]) { mix-blend-mode: multiply }

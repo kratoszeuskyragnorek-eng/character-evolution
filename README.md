@@ -18,8 +18,14 @@ A static portfolio page by Lex Guardian. GitHub Pages serves the root of `main`.
 Edit `assets/studies/linework.svg` and run `node scripts/sync-studies.mjs` to refresh the copy in `index.html`. Run with `--check` to verify the two copies match.
 
 - Use `#study-lines [data-layer="front"] [data-part="eyes"]` for the front view's eyes. The other layers are `head-study`, `profile`, `model` and `palette`.
-- Each `[data-stroke]` is one continuous path with a stable ID and `pathLength="1"`. Use `ink`, `construction` or `swatch` to select a pass. A stroke can be revealed by taking its dash offset from 1 to 0 with a dash length of 1.
-- Keep colour in `[data-fill]`. The adjacent `[data-slot="marker"]` groups in the model use the fill shapes as clipping paths, below the outlines. Add shading to `[data-slot="hatch"][data-region]` and loose gestures to `#sheet-accents` above the cropped drawings.
+- Each `[data-stroke]` is one continuous path with a stable ID and `pathLength="1"`. Select a pass with `ink`, `construction`, `hatch`, `swatch` or `accent`. To animate a new hatch, group the strokes under `[data-slot="hatch"] > [data-part]`.
+- Keep colour in `[data-fill]`. The adjacent `[data-slot="marker"]` groups in the model clip pigment streaks to each fill below the outlines. Each `[data-swipe]` starts with one marker path and ends with the dry fibres. Loose gestures in `#sheet-accents` can extend beyond the cropped drawings.
+
+## Notebook motion
+
+[Open the animated drawing](https://kratoszeuskyragnorek-eng.github.io/character-evolution/#study-lines). The playback code lives in `assets/studies/motion.js`. Timings are in frames at 12 frames per second. The one-time drawing and colour pass runs on entry. The 96-frame sequence alternates pencil drawings and adds short bursts of hatching, marker swipes and silhouettes. Edit the timing list in `makeScene` alongside the corresponding `accent-*` groups in the SVG.
+
+Leaving the drawing resets it for the next visit. Opening the gallery or hiding the tab suspends playback. Reduced motion and data saving keep the finished drawing still. The paper grain in `fibres.svg` is a static overlay.
 
 ## Adding motion
 

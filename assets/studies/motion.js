@@ -1,0 +1,222 @@
+// Twelve exposures a second. Only the pen marks change between drawings.
+const sheet = document.getElementById('study-lines')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const frameTime = 1000 / 12
+const loopFrames = 96
+const clamp = t => Math.max(0, Math.min(1, t))
+
+function svgElement(tag, attributes) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag)
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value)
+  return el
+}
+
+// The pose stays fixed. Make three slight variations in the direction and
+// placement of individual pen strokes, keeping the authored frame as the fourth.
+function pencilTakes(strokes, amount) {
+  const paths = strokes.map((path, i) => {
+    const original = path.getAttribute('d')
+    const variants = [original]
+    for (let take = 1; take <= 3; take++) {
+      let phase = i * 19 + take * 47
+      variants.push(original.replace(/-?\d+(?:\.\d+)?/g, n => {
+        phase += 2.13
+        return Math.round((Number(n) + amount * Math.sin(phase)) * 10) / 10 + ' '
+      }))
+    }
+    return { path, variants }
+  })
+  let last = 0
+  return take => {
+    if (take === last) return
+    last = take
+    for (const { path, variants } of paths) path.setAttribute('d', variants[take])
+  }
+}
+
+// All centre lines use pathLength=1. The finished state has no dash styling.
+function write(path, fraction) {
+  path.style.visibility = fraction <= 0 ? 'hidden' : ''
+  path.style.strokeDasharray = fraction > 0 && fraction < 1 ? fraction + ' 2' : ''
+}
+
+// A diagonal, broken edge paints over a light pencil key of the colour model.
+// The clipping path is in model coordinates, inside the scaled drawing group.
+function paintModel() {
+  const model = sheet.querySelector('#drawing-model')
+  const clip = svgElement('clipPath', { id: 'moving-nib' })
+  const edge = svgElement('path', {
+    d: 'M-50 -1300H400V-36L315 0L376 -46L239 15L298 -25L174 33L185 16L61 83L146 20L-50 104Z'
+  })
+  clip.append(edge)
+  sheet.querySelector('defs').append(clip)
+  const key = svgElement('g', { opacity: '.64', stroke: '#39282c', transform: model.getAttribute('transform') })
+  for (const path of model.querySelectorAll('[data-stroke="ink"]')) {
+    key.append(svgElement('path', {
+      d: path.getAttribute('d'), 'stroke-width': '1.35',
+      fill: path.getAttribute('d').endsWith('Z') ? '#fffbf3' : 'none'
+    }))
+  }
+  model.before(key)
+  model.setAttribute('clip-path', 'url(#moving-nib)')
+  return t => {
+    if (t >= 1) {
+      model.removeAttribute('clip-path')
+      key.remove()
+      clip.remove()
+    } else {
+      edge.setAttribute('transform', 'translate(0 ' + Math.round(-110 + 1090 * t) + ')')
+    }
+  }
+}
+
+function makeScene() {
+  const pencil = []
+  const intro = []
+  const rhythm = []
+  const all = (root, selector) => [...root.querySelectorAll(selector)]
+
+  // Give each exposure a start frame and a hold. Completed actions drop out.
+  function cue(start, duration, paint) {
+    paint(0)
+    intro.push({ start, duration, paint })
+  }
+  function beat(start, duration, paint) {
+    let running = false
+    rhythm.push(frame => {
+      const t = (frame - start) / duration
+      if (t >= 0 && t < 1) {
+        running = true
+        paint(t)
+      } else if (running) {
+        running = false
+        paint(1)
+      }
+    })
+  }
+  function follow(paths, start, span) {
+    paths.forEach((path, i) => cue(start + Math.floor(span * i / paths.length), 4, t => write(path, t)))
+  }
+
+  const takes = [0, 1, 2, 1, 3, 0, 2, 3]
+  const drawings = [
+    // Local units per pen movement differ between the four original view boxes.
+    ['head', 0, 1.65], ['front', 5, 1.03], ['profile', 10, 1.04], ['model', 15, .66]
+  ]
+  drawings.forEach(([name, start, weight], index) => {
+    const layer = sheet.querySelector('#drawing-' + name)
+    const ink = all(layer, '[data-stroke="ink"]')
+    const plan = all(layer, '[data-stroke="construction"]')
+    const hatches = all(layer, '[data-slot="hatch"] > [data-part]')
+    const retrace = pencilTakes(ink.concat(plan), weight)
+    const shade = pencilTakes(all(layer, '[data-stroke="hatch"]'), weight * 1.45)
+    pencil.push((frame, finish) => {
+      if (finish) {
+        retrace(0)
+        shade(0)
+        return
+      }
+      // Hold some frames longer, with the hatch slightly behind the outline.
+      retrace(takes[Math.floor((frame + index * 3) / 3) % 8])
+      shade(takes[Math.floor((frame + index * 3 + 1) / 3) % 8])
+    })
+
+    if (name === 'model') {
+      cue(start + 3, 13, paintModel())
+    } else {
+      follow(ink, start, 10)
+      for (const mark of all(layer, '[data-scratch], [data-fill]')) {
+        cue(start + (mark.hasAttribute('data-fill') ? 5 : 8), 4, t => {
+          mark.style.opacity = t === 1 ? '' : String(t)
+        })
+      }
+    }
+    hatches.forEach((group, i) => {
+      const marks = all(group, 'path')
+      const when = Math.floor(i / hatches.length * 11)
+      const draw = t => marks.forEach((path, j) => write(path, clamp(t * 3 - j / marks.length * 2)))
+      cue(start + 6 + when, 5, draw)
+      beat(8 + index * 18 + when, 6, draw)
+    })
+  })
+
+  // The pale, dry fibres at the edges land on the last pass of the marker.
+  all(sheet, '[data-swipe]').forEach((group, i) => {
+    const [nib, ...fibres] = group.children
+    const swipe = t => {
+      write(nib, t)
+      for (const fibre of fibres) fibre.style.visibility = t < .85 ? 'hidden' : ''
+    }
+    cue(9 + Math.floor(i * .68), 5, swipe)
+    beat(71 + Math.floor(i * .56), 5, swipe)
+  })
+
+  // Short, hand-drawn accents cross the crop boundaries, then recede.
+  const accents = [
+    ['orbit', 2, 10], ['blink', 9, 6], ['crown', 15, 7], ['print', 23, 8],
+    ['speed', 32, 6], ['skid', 35, 7], ['outline', 46, 9], ['fold', 51, 7],
+    ['sun', 58, 8], ['shine', 63, 7], ['under-chin', 75, 6], ['palette', 85, 9]
+  ]
+  for (const [name, start, duration] of accents) {
+    const group = sheet.querySelector('#accent-' + name)
+    const marks = all(group, 'path')
+    beat(start, duration, t => {
+      group.style.opacity = t === 1 ? '' : String(clamp((1 - t) * 3.8))
+      marks.forEach((mark, i) => write(mark, t === 1 ? 1 : clamp(t * 3.6 - i % 3 * .28)))
+    })
+  }
+
+  return (frame, finish = false) => {
+    for (let i = intro.length - 1; i >= 0; i--) {
+      const { start, duration, paint } = intro[i]
+      if (frame < start) continue
+      const t = clamp((frame - start) / duration)
+      paint(t)
+      if (t === 1) intro.splice(i, 1)
+    }
+    for (const draw of pencil) draw(frame, finish)
+    for (const draw of rhythm) draw(frame % loopFrames)
+  }
+}
+
+function observeSheet() {
+  let visible = false
+  let render
+  let timer
+  let frame = 0
+
+  function tick() {
+    render(frame++)
+    timer = setTimeout(tick, frameTime)
+  }
+
+  function sync() {
+    clearTimeout(timer)
+    if (!visible || reduce.matches || navigator.connection?.saveData) {
+      if (render) {
+        // Restore the authored, fully painted frame, including after a mid-swipe exit.
+        render(loopFrames, true)
+        render = null
+        frame = 0
+      }
+      return
+    }
+    if (document.hidden || document.querySelector('#viewer[open]')) return
+    render ??= makeScene()
+    tick()
+  }
+
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1]
+    // Lead the first visible ink by a few pixels when scrolling down.
+    if (visible === entry.isIntersecting) return
+    visible = entry.isIntersecting
+    sync()
+  }, { rootMargin: '0px 0px 12px' }).observe(sheet)
+  document.addEventListener('visibilitychange', sync)
+  reduce.addEventListener('change', sync)
+  const viewer = document.getElementById('viewer')
+  if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] })
+}
+
+if (sheet && 'IntersectionObserver' in window) observeSheet()
