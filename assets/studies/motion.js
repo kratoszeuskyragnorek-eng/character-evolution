@@ -199,7 +199,8 @@ function observeSheet() {
   const frames = new Image()
   frames.alt = ''
   frames.className = 'paper-frames'
-  frames.loading = 'lazy'
+  frames.loading = location.hash === '#study-lines' || location.hash === '#character' ? 'eager' : 'lazy'
+  frames.fetchPriority = 'high'
   frames.decoding = 'async'
   pages.append(trigger, frames)
   let paperReady = false
@@ -249,8 +250,11 @@ function observeSheet() {
     if (document.hidden || document.querySelector('#viewer[open]')) return
     if (!render) {
       if (!paperReady) {
-        // A slow or missing sprite must never block the vector drawing.
-        timer = setTimeout(startWhenReady, 1100)
+        // Hold the lightweight first pose while the full strip downloads.
+        // An image error resumes immediately. Guard against stalled requests.
+        book.dataset.unfold = 'loading'
+        frames.loading = 'eager'
+        timer = setTimeout(startWhenReady, 8000)
         return
       }
       frame = frames.complete && frames.naturalWidth ? -paperFrames : 0

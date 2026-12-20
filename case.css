@@ -178,6 +178,9 @@ video {
 }
 /* The same SVG also carries two underlines below the photo collage. */
 .sketchbook[data-unfold] .sheet-underlines { clip-path: inset(44% 0 0) }
+.sketchbook[data-unfold="loading"] .loose-pages {
+  background: url(assets/studies/folded.webp) center / 100% 100% no-repeat;
+}
 .sketchbook[data-unfold="playing"] .paper-frames { visibility: visible }
 #study-lines {
   position: absolute;
