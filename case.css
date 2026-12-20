@@ -213,7 +213,7 @@ video {
   height: auto;
 }
 #photo-studies[data-turn] [data-layer="references"] > div:not(.printed) { visibility: hidden }
-#photo-studies[data-turn]:not([data-turn="drawing"]) #photo-arrows { opacity: 0 }
+#photo-studies:is([data-turn="opening"], [data-turn="loading"]) #photo-arrows { opacity: 0 }
 #photo-arrows .pen-path, #photo-arrows .tracing .original-arrow { display: none }
 #photo-arrows .tracing .pen-path { display: inline }
 .print-turn {
@@ -237,6 +237,15 @@ video {
 .paper-edge { left: -2.682cqw; width: 106.34cqw; height: 15.213cqw }
 .paper-edge.top { top: 0 }
 .paper-edge.bottom { bottom: 0; transform: rotate(180deg) }
+#era-studies {
+  position: absolute;
+  left: 0;
+  top: 127.65cqw;
+  width: 100%;
+  height: auto;
+  scroll-margin-top: min(8cqw, 18vh);
+  pointer-events: none;
+}
 .years {
   position: absolute;
   display: flex;

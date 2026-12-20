@@ -4,6 +4,7 @@
 *.css text eol=lf
 *.svg binary
 assets/studies/linework.svg -binary text diff merge eol=lf
+assets/studies/eras.svg -binary text diff merge eol=lf
 *.woff2 binary
 *.mp4 binary
 *.webp binary

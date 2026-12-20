@@ -43,20 +43,20 @@ function write(path, fraction) {
 }
 
 // Reveal the original outlines and pigment together with one marker edge.
-function paintModel(model) {
-  const clip = svgElement('clipPath', { id: 'moving-nib' })
+function paintModel(model, id = 'moving-nib', placement = '') {
+  const clip = svgElement('clipPath', { id })
   const edge = svgElement('path', {
     d: 'M-50 -1300H400V-36L315 0L376 -46L239 15L298 -25L174 33L185 16L61 83L146 20L-50 104Z'
   })
   clip.append(edge)
-  sheet.querySelector('defs').append(clip)
-  model.setAttribute('clip-path', 'url(#moving-nib)')
+  model.ownerSVGElement.querySelector('defs').append(clip)
+  model.setAttribute('clip-path', 'url(#' + id + ')')
   return t => {
     if (t >= 1) {
       model.removeAttribute('clip-path')
       clip.remove()
     } else {
-      edge.setAttribute('transform', 'translate(0 ' + Math.round(-110 + 1090 * t) + ')')
+      edge.setAttribute('transform', placement + 'translate(0 ' + Math.round(-110 + 1090 * t) + ')')
     }
   }
 }
@@ -424,10 +424,104 @@ function observePhotos(section) {
   const viewer = document.getElementById('viewer')
   if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] })
   sync()
+
+  // A direct visit to the figures can skip the photographs altogether.
+  return i => !visible || !canDraw || !section.dataset.turn ||
+    (section.dataset.turn === 'drawing' && !arrows[i].group.classList.contains('tracing'))
+}
+
+function eraDrawing(layer, index) {
+  const contours = pencilTakes([...layer.querySelectorAll('[data-stroke="ink"]')], .47)
+  const shade = pencilTakes([...layer.querySelectorAll('[data-stroke="hatch"]')], .76)
+  const patches = [...layer.querySelectorAll('[data-start]')].map(group => ({
+    start: Number(group.dataset.start),
+    marks: [...group.children]
+  }))
+  const takes = [0, 1, 2, 1, 3, 0, 2, 3]
+  let paint
+
+  function reset(still) {
+    paint?.(1)
+    paint = null
+    layer.style.visibility = still ? '' : 'hidden'
+    contours(0)
+    shade(0)
+    for (const { marks } of patches) {
+      for (const mark of marks) write(mark, still ? 1 : 0)
+    }
+  }
+
+  function draw(age) {
+    if (age === 0) {
+      // One shared edge reveals pigment, outline and texture together.
+      paint = paintModel(layer, 'era-nib-' + index, 'translate(45 30) scale(.6 .58) ')
+      layer.style.visibility = ''
+    }
+    if (age <= 17) paint(age / 17)
+    for (const { start, marks } of patches) {
+      const step = age - start
+      if (step < 0 || step > 5) continue
+      marks.forEach((mark, i) => write(mark, clamp((step - 3 * i / marks.length) / 2)))
+    }
+    // Alternate small pencil variations without moving the whole figure.
+    const exposure = age + index
+    const take = takes[Math.floor(exposure / 3) % takes.length]
+    if (exposure % 3 === 0) contours(take)
+    if (exposure % 3 === 1) shade(take)
+  }
+  return { draw, reset }
+}
+
+function observeEras(row, arrowFinished) {
+  const layers = [...row.querySelectorAll('[data-layer]')]
+  let drawings
+  let visible = false
+  let timer
+  const ages = layers.map(() => -1)
+
+  function tick() {
+    drawings.forEach(({ draw }, i) => {
+      if (ages[i] < 0 && (!arrowFinished(i) || (i && ages[i - 1] < 3))) return
+      draw(++ages[i])
+    })
+    timer = setTimeout(tick, frameTime)
+  }
+
+  function sync() {
+    clearTimeout(timer)
+    const still = reduce.matches || navigator.connection?.saveData
+    if (!visible || still) {
+      ages.fill(-1)
+      if (drawings) drawings.forEach(drawing => drawing.reset(still))
+      else layers.forEach(layer => { layer.style.visibility = still ? '' : 'hidden' })
+      return
+    }
+    if (document.hidden || document.querySelector('#viewer[open]')) return
+    if (ages[0] < 0) {
+      drawings ??= layers.map(eraDrawing)
+      drawings.forEach(drawing => drawing.reset(false))
+    }
+    tick()
+  }
+
+  sync()
+  new IntersectionObserver(entries => {
+    const entry = entries[entries.length - 1]
+    const play = entry.isIntersecting && (visible || entry.intersectionRatio >= .22)
+    if (visible === play) return
+    visible = play
+    sync()
+  }, { threshold: [0, .22] }).observe(row)
+  document.addEventListener('visibilitychange', sync)
+  reduce.addEventListener('change', sync)
+  const viewer = document.getElementById('viewer')
+  if (viewer) new MutationObserver(sync).observe(viewer, { attributes: true, attributeFilter: ['open'] })
 }
 
 if ('IntersectionObserver' in window) {
   if (sheet) observeSheet()
   const photos = document.getElementById('photo-studies')
-  if (photos) observePhotos(photos)
+  const arrowFinished = photos ? observePhotos(photos) : () => true
+  const eras = document.getElementById('era-studies')
+  if (eras) observeEras(eras, arrowFinished)
 }
