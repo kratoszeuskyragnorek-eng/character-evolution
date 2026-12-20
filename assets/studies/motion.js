@@ -501,7 +501,9 @@ function observeEras(row, arrowFinished) {
       drawings ??= layers.map(eraDrawing)
       drawings.forEach(drawing => drawing.reset(false))
     }
-    tick()
+    // Both rows can enter the viewport at once. Let the photo observer
+    // update the arrow state before deciding whether to skip the intro.
+    timer = setTimeout(tick, frameTime)
   }
 
   sync()
