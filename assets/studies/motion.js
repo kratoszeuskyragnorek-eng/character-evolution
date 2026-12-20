@@ -3,6 +3,7 @@ const sheet = document.getElementById('study-lines')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const frameTime = 1000 / 12
 const loopFrames = 96
+const sketchFrames = 15
 const clamp = t => Math.max(0, Math.min(1, t))
 
 function svgElement(tag, attributes) {
@@ -98,12 +99,31 @@ function makeScene() {
     paths.forEach((path, i) => cue(start + Math.floor(span * i / paths.length), 4, t => write(path, t)))
   }
 
+  // Lead each drawing with one long arc, then lay in the axes and shorter guides.
+  // Every pass finishes before the first ink stroke on that drawing.
+  function sketch(layer, start) {
+    const passes = [
+      [0, 5, 8], // start, stagger and stroke duration in frames
+      [5, 4, 5],
+      [8, 3, 4]
+    ]
+    all(layer, '[data-pass="construction"]').forEach((group, i) => {
+      const [offset, stagger, duration] = passes[i]
+      const marks = all(group, '[data-stroke="construction"]')
+      marks.forEach((mark, j) => {
+        const delay = Math.ceil(stagger * j / Math.max(1, marks.length - 1))
+        cue(start + offset + delay, duration, t => write(mark, t * (1.35 - .35 * t)))
+      })
+    })
+  }
+
   const takes = [0, 1, 2, 1, 3, 0, 2, 3]
   const drawings = [
     // Local units per pen movement differ between the four original view boxes.
     ['head', 0, 1.65], ['front', 5, 1.03], ['profile', 10, 1.04], ['model', 15, .66]
   ]
-  drawings.forEach(([name, start, weight], index) => {
+  drawings.forEach(([name, sketchStart, weight], index) => {
+    const start = sketchStart + sketchFrames
     const layer = sheet.querySelector('#drawing-' + name)
     const ink = all(layer, '[data-stroke="ink"]')
     const plan = all(layer, '[data-stroke="construction"]')
@@ -124,6 +144,7 @@ function makeScene() {
     if (name === 'model') {
       cue(start + 3, 13, paintModel())
     } else {
+      sketch(layer, sketchStart)
       follow(ink, start, 10)
       for (const mark of all(layer, '[data-scratch], [data-fill]')) {
         cue(start + (mark.hasAttribute('data-fill') ? 5 : 8), 4, t => {
@@ -147,7 +168,7 @@ function makeScene() {
       write(nib, t)
       for (const fibre of fibres) fibre.style.visibility = t < .85 ? 'hidden' : ''
     }
-    cue(9 + Math.floor(i * .68), 5, swipe)
+    cue(sketchFrames + 9 + Math.floor(i * .68), 5, swipe)
     beat(71 + Math.floor(i * .56), 5, swipe)
   })
 
@@ -175,7 +196,8 @@ function makeScene() {
       if (t === 1) intro.splice(i, 1)
     }
     for (const draw of pencil) draw(frame, finish)
-    for (const draw of rhythm) draw(frame % loopFrames)
+    const inkFrame = Math.max(0, frame - sketchFrames)
+    for (const draw of rhythm) draw(finish ? 0 : inkFrame % loopFrames)
   }
 }
 
