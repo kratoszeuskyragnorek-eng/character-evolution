@@ -5,6 +5,7 @@ const page = new URL('../index.html', import.meta.url)
 const html = readFileSync(page, 'utf8')
 let updated = html
 const drawings = [
+  ['florida-title', '../florida/title'],
   ['overview-title', 'overview'],
   ['study-title', 'title'], ['study-lines', 'linework'],
   ['era-studies', 'eras'], ['margin-notes', 'margins'],

@@ -70,23 +70,34 @@ h2 {
 #result h2 { text-shadow: .045em .045em #6d1835 }
 .cover {
   position: relative;
+  isolation: isolate;
   height: 66.18cqw;
   overflow: hidden;
 }
 .cover img { width: 100%; height: auto }
+/* The 750 × 240 window in TITLE 2 EXPORT is placed at 165% in PostCompose. */
 .cover .florida-title {
   position: absolute;
   z-index: 1;
-  left: 27.1875%;
-  top: 18.4375cqw;
-  width: 49.47917%;
+  left: 20.14453125%;
+  top: 17.33984375cqw;
+  width: 64.453125%;
+  height: auto;
   pointer-events: none;
+}
+.cover:not(.animated) .florida-title {
+  mask: url(assets/florida/still-mask.webp) center / 100% 100% no-repeat;
+}
+/* Prevent a flash of the completed lettering while the module loads.
+   The still also works if scripting is blocked or the network fails. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .cover:not(.typeset) .florida-title { animation: wait-for-type 0s 2s backwards }
+  @keyframes wait-for-type { from { visibility: hidden } }
 }
 .florida {
   position: absolute;
   inset: 0 0 auto;
   height: 56.25cqw;
-  isolation: isolate;
   background: linear-gradient(177.35deg, #bb4fb8, #fffdaa 53%, #ffadbd 54%, #53132c);
   visibility: hidden;
 }
@@ -98,10 +109,17 @@ h2 {
   mask-image: linear-gradient(to right, black 94%, transparent);
 }
 .florida [data-part="reflections"], .florida [data-part="pedestrian"] { overflow: hidden }
-.florida [data-part="sunlight"] { mix-blend-mode: overlay }
+.florida [data-part^="frond-"] { z-index: 2; pointer-events: none }
+.florida [data-part="sunlight"] {
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  transform-origin: 50.9562% 54.6563%;
+  transition: translate .42s ease-out, rotate .55s ease-out;
+}
 .cover::after {
   content: "";
   position: absolute;
+  z-index: 3;
   inset: 48.5cqw 0 0;
   background: linear-gradient(to bottom, transparent, rgb(53 4 22 / 14%) 23%, var(--wine) 44%);
   pointer-events: none;

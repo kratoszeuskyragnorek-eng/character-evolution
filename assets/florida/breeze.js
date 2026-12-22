@@ -1,4 +1,5 @@
 import { atlas, cuts, flight, fronds, palms } from './motion-data.js'
+import { lettering } from './lettering.js'
 
 // One static frame is enough before the header enters view or when motion is off.
 const cover = document.querySelector('.cover[data-layer="florida"]')
@@ -8,7 +9,7 @@ const units = pixels => (pixels / 19.2) + 'cqw'
 const percent = (pixels, size) => (100 * pixels / size).toFixed(5) + '%'
 const translate = (x, y, w, h) => 'translate(' + percent(x, w) + ', ' + percent(y, h) + ')'
 const texture = name => new URL('./' + name + '.webp', import.meta.url).href
-const textures = ['city', 'street', 'inlet', 'light', 'sprites', 'fronds', 'bay', 'walk', 'junction']
+const textures = ['city', 'street', 'inlet', 'sunburst', 'sprites', 'fronds', 'bay', 'walk', 'junction']
 
 // Interpolate the sampled poses once. The browser runs the resulting keyframes
 // on its own timeline, with no requestAnimationFrame loop or scroll handler.
@@ -29,7 +30,7 @@ function cycle(samples, duration, pose) {
   return keys
 }
 
-function compose() {
+function compose(title) {
   const stage = document.createElement('div')
   stage.className = 'florida'
   stage.setAttribute('aria-hidden', 'true')
@@ -187,6 +188,36 @@ function compose() {
   loop(light, flicker.map(key => ({ ...key, easing: 'steps(1, end)' })), 12)
   walk(0, 1003, 500, 1980, 17.7, 3.46)
 
+  // The uncropped flare in PostCompose pivots at (950, 484). Its scale,
+  // rotation and intensity have independent keys. Pointer offsets are additive.
+  const rays = plate('sunlight', 'sunburst', [532.669, 31.446, 819, 828])
+  const ease = 'cubic-bezier(.33333, 0, .66667, 1)'
+  const arrive = { iterations: 1, fill: 'both', easing: ease }
+  loop(rays, { scale: ['1.01', '2.53'] }, 49 / 24, 0, arrive)
+  loop(rays, { transform: ['rotate(-42deg)', 'rotate(0deg)'] }, 100 / 24, -2 / 24, arrive)
+  loop(rays, { opacity: [0, 1] }, 49 / 24, -1 / 24, arrive)
+  loop(rays, { transform: ['rotate(0deg)', 'rotate(-8deg)'], opacity: [1, .84] },
+    6.5, -102 / 24, { direction: 'alternate', easing: 'ease-in-out' })
+
+  function follow(event) {
+    if (!cover.classList.contains('animated')) return
+    const bounds = stage.getBoundingClientRect()
+    const x = (event.clientX - bounds.left) / bounds.width
+    const y = (event.clientY - bounds.top) / bounds.height
+    rays.style.translate = (x - .5) * 28 + '% ' + (y - .5) * 14 + '%'
+    rays.style.rotate = (x - .5) * 48 + (y - .5) * 12 + 'deg'
+    title.reflect(x)
+  }
+  function reset() {
+    rays.style.translate = ''
+    rays.style.rotate = ''
+    title.reflect(0)
+  }
+  cover.addEventListener('pointermove', follow, { passive: true })
+  cover.addEventListener('pointerdown', follow, { passive: true })
+  cover.addEventListener('pointerleave', reset)
+  cover.addEventListener('pointercancel', reset)
+
   // The leaves share an atlas but have separate timing and silhouettes.
   const leaves = [[0, 110, 952, 1100, 0, 0], [26, 490, 1144, 696, 0, 1132], [0, 735, 1140, 572, 0, 1860]]
   for (const i of [2, 1, 0]) {
@@ -194,12 +225,15 @@ function compose() {
     const [x, y, w, h] = rect
     const leaf = plate('frond-' + i, 'fronds', [x - 320, ...rect.slice(1)], [1184, 2464])
     leaf.style.transformOrigin = '0 0'
-    loop(leaf, cycle(fronds[i], 12, ([a, b, c, d, tx, ty]) =>
-      translate(tx + a*x + c*y - x, ty + b*x + d*y - y, w, h) +
-      ' matrix(' + [a, b, c, d, 0, 0].join(',') + ')'), 12, 2)
+    loop(leaf, cycle(fronds[i], 12, ([a, b, c, d, tx, ty]) => {
+      // With the lettering behind the palm, keep the F readable at peak sway.
+      // Both corrections vanish at the still frame's resting pose.
+      if (i === 0) tx -= .61 * Math.max(tx, 0)
+      if (i === 1) ty -= 490 * Math.min(b, 0)
+      return translate(tx + a*x + c*y - x, ty + b*x + d*y - y, w, h) +
+        ' matrix(' + [a, b, c, d, 0, 0].join(',') + ')'
+    }), 12, 2)
   }
-  plate('sunlight', 'light', [0, 0, 1920, 1080])
-
   cover.append(stage)
   return animations.map(([el, keys, settings]) => el.animate(keys, settings))
 }
@@ -208,12 +242,17 @@ if (cover && 'IntersectionObserver' in window && Element.prototype.animate) {
   let visible = false
   let loading = false
   let players
+  const title = lettering(cover)
   const viewer = document.getElementById('viewer')
   function sync() {
     const still = reduced.matches || connection?.saveData
     const play = visible && !document.hidden && !viewer?.open && !still
+    title.sync(play, still)
     if (players) {
-      for (const player of players) play ? player.play() : player.pause()
+      for (const player of players) {
+        if (player.playState === 'finished') continue
+        play ? player.play() : player.pause()
+      }
       cover.classList.toggle('animated', !still)
     } else if (play && !loading) {
       loading = true
@@ -222,10 +261,10 @@ if (cover && 'IntersectionObserver' in window && Element.prototype.animate) {
         image.src = texture(name)
         return image.decode()
       })).then(() => {
-        players = compose()
+        players = compose(title)
         sync()
       }).catch(() => {
-        // Leave the actual title-free AE frame visible if a texture is unavailable.
+        // The vector lettering still plays over the static landscape.
         cover.querySelector('.florida')?.remove()
       })
     }

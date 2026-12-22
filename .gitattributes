@@ -3,6 +3,7 @@
 *.js text eol=lf
 *.css text eol=lf
 *.svg binary
+assets/florida/title.svg -binary text diff merge eol=lf
 assets/studies/linework.svg -binary text diff merge eol=lf
 assets/studies/eras.svg -binary text diff merge eol=lf
 assets/studies/title.svg -binary text diff merge eol=lf
