@@ -1,0 +1,245 @@
+/* One day on the same ruled paper. The light travels with the chapters,
+   including when a visitor follows a direct link or scrolls back up. */
+:root {
+  --night-paper: #10132e;
+  --palm: url(assets/studies/palm-shadow.svg) no-repeat center / contain;
+}
+
+/* Warm light fans up from the existing sun behind the lettering. */
+.florida::after, .cover:not(.animated)::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 56.25cqw;
+  background:
+    radial-gradient(ellipse 29% 42% at 53% 37%, #fff8cc61, #ffbe731c 54%, transparent),
+    linear-gradient(#8261c429, transparent 26%, #ffb05116 53%, transparent 76%);
+}
+.florida [data-part="sunlight"]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: conic-gradient(from 278deg at 51% 54.6%,
+    transparent, #fff2aa6b 13deg, transparent 17deg 23deg,
+    #fff6cf91 25deg, transparent 34deg 68deg, #fffce358 78deg,
+    transparent 80deg 106deg, #fff5c18a 109deg, transparent 114deg,
+    #ffe49344 124deg, transparent 139deg 1turn);
+  mask-image: radial-gradient(ellipse 41% 32% at 51% 55%, transparent 6%, black 22%, transparent 90%);
+}
+.intro {
+  background:
+    radial-gradient(ellipse 57% 100% at 83% 108%, #b4473166, transparent),
+    radial-gradient(ellipse 43% 75% at 0% 99%, #9158aa35, transparent);
+}
+.intro::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(144deg, transparent 56%, #ffb56715 58% 64%,
+    transparent 66% 68%, #ffb56711 69% 85%, transparent 87%);
+  mask-image: linear-gradient(transparent, black 64%, transparent);
+}
+
+/* Low sunlight comes in through a window on the right. The long bars are
+   the window frame. Finer moving shadows belong to the palms outside. */
+.morning, .last-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.morning {
+  inset-block-start: 9cqw;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(ellipse 77% 55% at 100% 1%, #ffc66964, transparent),
+    linear-gradient(144deg,
+      #9681a784, #d3998f5e 19cqw, #ffdc9140 21cqw, #ffecb326 25cqw,
+      #a6787c54 26.4cqw, #b8817252 28cqw, #ffce8433 29cqw,
+      #fff0c51c 41cqw, #95618147 42.6cqw, #8b6b9545 45cqw,
+      #ffe6af3d 46cqw, #fff2be36 57cqw, #926f9147 59cqw,
+      #a99ac23b 72cqw, #ffd3963d 75cqw, #ffe9ba22 92cqw,
+      #c8b3bf4f 97cqw, #f8d59a52 117cqw, #ffeda647 124cqw, transparent),
+    linear-gradient(72deg, #9e95c653, transparent 58%);
+  mask-image: linear-gradient(transparent, black 5cqw, black 58%, transparent 100%);
+}
+.morning::before, .morning::after, .last-light::before, .last-light::after, #storyboard::after {
+  content: "";
+  position: absolute;
+  width: 47cqw;
+  height: 45cqw;
+  background: var(--palm);
+  transform-origin: 98% 4%;
+  pointer-events: none;
+  filter: blur(.5cqw);
+}
+.morning::before {
+  right: -9cqw;
+  top: -4cqw;
+  rotate: -9deg;
+  opacity: .21;
+}
+.morning::after {
+  left: -9cqw;
+  top: 63cqw;
+  scale: -1 1;
+  transform-origin: 50% 50%;
+  rotate: 14deg;
+  opacity: .15;
+  filter: blur(.8cqw);
+}
+
+/* The colour layers sit under the common binding, ruling and fibres.
+   Feather the evening over both ends of the long processing chapter. */
+.artbook { background: var(--night-paper) }
+#storyboard::before, #process::before, #behind::before, #result::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+#storyboard::before {
+  background:
+    linear-gradient(var(--paper), transparent 6cqw),
+    radial-gradient(ellipse 54% 92% at 85% 22%, #fff5cc, transparent 96%),
+    linear-gradient(123deg, #dbecf4, #fffef9 45%, #e8f3f6 76%, #d2e0fa);
+}
+#storyboard::after {
+  z-index: -2;
+  right: -17cqw;
+  top: -1cqw;
+  opacity: .094;
+  filter: blur(.95cqw);
+  mask-image: linear-gradient(transparent, black 14%, transparent 86%);
+}
+#storyboard .scene::before {
+  box-shadow: -.12cqw .22cqw .3cqw #1d19464f, -.26cqw .63cqw .83cqw #291d461a;
+}
+
+/* Sunset moves to the left, lengthening the shadows to the right. */
+#process::before {
+  top: -12cqw;
+  background:
+    radial-gradient(ellipse 78% 39% at 0% 18%, #fff8bd, #ffb25f8a 48%, transparent 93%),
+    radial-gradient(ellipse 84% 38% at 99% 44%, #dc728e99, transparent),
+    linear-gradient(#ffdaa6 5%, #ffcb94 18%, #f5ac96 39%, #dc8d9f 56%,
+      #967ba2 69%, #524475 81%, #292854 91%, var(--night-paper));
+  mask-image: linear-gradient(transparent, black 12cqw);
+}
+.last-light {
+  z-index: -2;
+  inset-block: -10cqw 0;
+  background:
+    linear-gradient(26deg, transparent 47%, #fff8ab18 54%, transparent 54.7%),
+    repeating-linear-gradient(15deg,
+      #99375423 0, #9b43551c 3cqw, #ffd47817 5.2cqw, #ffecae29 11.6cqw,
+      #fff3b946 12.5cqw, #98365723 14.15cqw, #99375423 15.1cqw);
+  mask-image: linear-gradient(transparent, black 13cqw, #0009 46%, transparent 82%);
+}
+.last-light::before {
+  width: 55cqw;
+  height: 53cqw;
+  left: -12cqw;
+  top: 5cqw;
+  scale: -1 1;
+  rotate: -13deg;
+  transform-origin: center;
+  opacity: .23;
+}
+.last-light::after {
+  width: 74cqw;
+  height: 71cqw;
+  right: -19cqw;
+  top: 40%;
+  rotate: -18deg;
+  opacity: .32;
+  filter: blur(.94cqw);
+}
+#process .frame {
+  background: linear-gradient(116deg, #fff8de, #fff5e0 40%, #f8ddc8);
+  box-shadow: 0 1px #976554, .15cqw .28cqw .4cqw #42152850,
+    .95cqw 1.24cqw 1.5cqw #59183254;
+}
+#process .process-row:nth-child(n+5) .frame {
+  background: linear-gradient(120deg, #ffe2cc, #faf0ef 54%, #e2d7ef);
+}
+#process .print-guide { color: #251320; opacity: .96 }
+.process-row:nth-child(n+6) .print-guide,
+.process-row:nth-child(n+6)::before, .process-row:nth-child(n+6)::after {
+  filter: invert(1);
+  mix-blend-mode: normal;
+}
+
+/* Moonlight. The blue pool under each device is also the no-script light. */
+#behind::before {
+  background:
+    radial-gradient(ellipse 58% 35% at 55% 34%, #42458b, #222755 60%, transparent),
+    radial-gradient(ellipse 49% 29% at 52% 75%, #512c68ab, transparent),
+    radial-gradient(ellipse 70% 44% at 0% 59%, #152659, transparent);
+}
+/* Extend the torn backing under all three dark initials. */
+:is(#behind-title, #illustrations-title) [data-scrap="0"] path { transform: scale(1.055, 1.14) }
+:is(#behind-title, #illustrations-title) [data-letters] > g:nth-child(n+4) { stroke: #f7f3ff }
+:is(#behind-title, #illustrations-title) [data-letters] > g:nth-child(n+4) path[stroke] { stroke: #4a3363 }
+:is(#behind-title, #illustrations-title) [data-flourish] path { stroke: #80caff }
+:is(#behind-title, #illustrations-title) [data-scrap="2"] path:first-child { fill: #9392e1 }
+:is(#behind-title, #illustrations-title) [data-flourish] {
+  filter: drop-shadow(0 1px 5px #55acff88);
+}
+.path-sketch, .loop figcaption {
+  mix-blend-mode: normal;
+  color: #382f29;
+  filter: invert(1) brightness(1.09);
+}
+.phone.interactive .clip-title { color: #e9ebff }
+.stylus {
+  filter: brightness(.81) sepia(.35) hue-rotate(188deg)
+    drop-shadow(-.24cqw .42cqw .25cqw #020416a1) drop-shadow(.03cqw 0 .4cqw #7ca4ff77);
+}
+.device {
+  box-shadow:
+    inset .08em -.08em .12em #0005, inset -.1em .12em .14em #fff9,
+    0 0 0 .11em #44385e, -.05em .26em 0 #848197, -.11em .49em 0 #242243,
+    -.3em 1.25em 1em #020316bf, 0 1em 4.6em #050019a1,
+    0 0 3em #909bff91, 0 0 9em #5471ff82, 0 0 17em #644af559;
+}
+.screen-spill {
+  position: absolute;
+  width: 175%;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-spill { display: none }
+}
+#behind .screen { box-shadow: inset 0 0 .9em #808bff61, 0 0 1.2em #9cbeff3d }
+#illustrations { --marker: #ffc073 }
+.deck-controls { color: #f1ecff; text-shadow: 0 1px 4px #180423 }
+.deck-controls button { filter: invert(1) brightness(1.2) }
+#result::before {
+  height: 36cqw;
+  background: radial-gradient(ellipse 82% 94% at 51% 100%, #f49284, #a35282 36%, #483269 62%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .morning::before, .morning::after, .last-light::before, .last-light::after,
+  #storyboard::after {
+    animation: palm-breeze 11s ease-in-out infinite alternate paused;
+  }
+  .morning::after, .last-light::before { animation-duration: 14s; animation-delay: -7s }
+  .lit::before, .lit::after, #storyboard.lit::after { animation-play-state: running }
+}
+@keyframes palm-breeze {
+  from { transform: translate(-1.4%, .5%) rotate(-2.2deg) skewX(-1deg) }
+  to { transform: translate(1.2%, -1.6%) rotate(2.4deg) skewX(2deg) }
+}

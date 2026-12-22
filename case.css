@@ -346,30 +346,29 @@ video {
   --margin: max(29px, 5.2cqw);
   position: relative;
   isolation: isolate;
-  background:
-    url(assets/storyboard/edge.svg) bottom / 100% max(14px, 2.65cqw) no-repeat,
-    linear-gradient(var(--paper), transparent 3cqw),
-    linear-gradient(90deg, #6c523425, #ad8e6114 1.6%, transparent 6%, transparent 96%, #866c4810),
-    linear-gradient(90deg, #cd7267a3 0 1px, transparent 1px 4px, #cd726751 4px 5px, transparent 5px) var(--margin) 0 / 6px 100% no-repeat,
-    repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px), #6394ac42 calc(var(--ruling) - 1px) var(--ruling)),
-    radial-gradient(ellipse at 75% 23%, #fffcf3, #faf5e8 78%, #f5eede);
+  background: var(--paper);
 }
 .artbook::before, .artbook::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: -1;
+  z-index: -2;
 }
 .artbook::before {
-  inset: 1cqw auto 2.5cqw 0;
-  width: var(--binding);
-  background: url(assets/storyboard/wire.svg) left top / 100% auto no-repeat round;
+  inset: 0;
+  background:
+    url(assets/storyboard/wire.svg) left top / var(--binding) auto no-repeat round,
+    linear-gradient(90deg, #36243a33, #64426616 1.6%, transparent 6%, transparent 96%, #3724430f),
+    linear-gradient(90deg, #cd726782 0 1px, transparent 1px 4px, #cd72674a 4px 5px, transparent 5px) var(--margin) 0 / 6px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px), #719ec23d calc(var(--ruling) - 1px) var(--ruling));
+  mask-image: linear-gradient(transparent, black 2.5cqw);
 }
 .artbook::after {
   inset: 0;
+  z-index: -1;
   background: url(assets/studies/fibres.svg) 0 0 / 124px 124px;
-  mix-blend-mode: multiply;
-  opacity: .042;
+  mix-blend-mode: soft-light;
+  opacity: .17;
   mask-image: linear-gradient(transparent, black 2.7cqw, black 95%, transparent 98%);
 }
 .artbook section {
