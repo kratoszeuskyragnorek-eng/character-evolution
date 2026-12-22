@@ -1,5 +1,5 @@
 import { atlas, cuts, fronds, palms } from './motion-data.js?v=2'
-import { weather } from './weather.js'
+import { weather } from './weather.js?v=2'
 import { lettering } from './lettering.js?v=3'
 
 // One static frame is enough before the header enters view or when motion is off.
@@ -160,13 +160,10 @@ function compose(title) {
   // The uncropped flare in PostCompose pivots at (950, 484). Its scale,
   // rotation and intensity have independent keys. Pointer offsets are additive.
   const rays = plate('sunlight', 'sunburst', [532.669, 31.446, 819, 828])
-  const ease = 'cubic-bezier(.33333, 0, .66667, 1)'
-  const arrive = { iterations: 1, fill: 'both', easing: ease }
-  loop(rays, { scale: ['1.01', '2.53'] }, 49 / 24, 0, arrive)
-  loop(rays, { transform: ['rotate(-42deg)', 'rotate(0deg)'] }, 100 / 24, -2 / 24, arrive)
-  loop(rays, { opacity: [0, 1] }, 49 / 24, -1 / 24, arrive)
-  loop(rays, { transform: ['rotate(0deg)', 'rotate(-8deg)'], opacity: [1, .84] },
-    6.5, -102 / 24, { direction: 'alternate', easing: 'ease-in-out' })
+  const drift = { direction: 'alternate', easing: 'ease-in-out' }
+  loop(rays, { scale: ['2.53', '2.64'] }, 19, 0, drift)
+  loop(rays, { transform: ['rotate(0deg)', 'rotate(-8deg)'], opacity: [1, .91] },
+    14, 0, drift)
 
   function follow(event) {
     if (!cover.classList.contains('animated')) return

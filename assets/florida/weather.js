@@ -106,85 +106,121 @@ function canopy(ctx, points, t, front) {
   ctx.restore()
 }
 
-// The reference crosses 540 scene units in 11 seconds. Take 55 seconds over
-// the same span and orient the fuselage along the tangent of a continuous arc.
-const velocity = 540 / 55
-const lifetime = 39
-const altitude = x => 158 + .000126 * (x - 932) ** 2 + 5 * sin(x / 188)
+// PostCompose in 1920 × 1080 coordinates. Track the aircraft through the
+// original key poses, using the vapour layer for the older, wider left bank.
+// Each row holds x, centre y, and the half-height of the expanded trail.
+const arc = [
+  [490, 570, 92], [600, 388, 78], [660, 340, 74], [720, 256, 61],
+  [762.37, 218.77, 55], [790.02, 202.85, 51], [841, 180.55, 45],
+  [875.86, 170, 40], [958.84, 158.23, 33], [1047.44, 163.6, 30],
+  [1089.44, 171.88, 27], [1128.3, 182.62, 22], [1194.22, 207.39, 19],
+  [1243.32, 231.29, 17], [1276.5, 250.36, 15], [1295.65, 262.71, 13],
+  [1302.73, 267.67, 12], [1440, 352, 9]
+]
+
+// Interpolate positions and widths with a shared tangent at each knot.
+function profile(x, column = 1) {
+  let i = 1
+  while (i < arc.length - 1 && x > arc[i][0]) i++
+  const a = arc[i - 1], b = arc[i]
+  const before = arc[i - 2] || a, after = arc[i + 1] || b
+  const dx = b[0] - a[0], t = (x - a[0]) / dx
+  const left = dx * (b[column] - before[column]) / (b[0] - before[0])
+  const right = dx * (after[column] - a[column]) / (after[0] - a[0])
+  return a[column] + t * t * (3 - 2 * t) * (b[column] - a[column]) +
+    t * (1 - t) * ((1 - t) * left - t * right)
+}
+
 const aircraft = new Path2D('M12 0Q11 -1.6 8 -1.6L3 -1.6 -3 -6 -5 -6 -2 -1.5 -8 -1.2 -11 -3.4 -12 -3 -10 .4 -12 1.3 -9 1.6 -2 1.55 -5 5.5 -3 5.5 3 1.55 9 1.45Q11 1.2 12 0Z')
 
-// A sample stays at the position where it was shed. Age determines its
-// diffusion radius, crosswind displacement and remaining optical density.
-function contrail(ctx, nose, time) {
-  const x = nose - 10
-  const gradient = ctx.createLinearGradient(x, 0, x - velocity * lifetime, 0)
-  gradient.addColorStop(0, 'rgba(255,251,224,.8)')
-  gradient.addColorStop(.14, 'rgba(255,244,218,.56)')
-  gradient.addColorStop(.45, 'rgba(255,230,205,.30)')
-  gradient.addColorStop(.77, 'rgba(255,234,217,.13)')
-  gradient.addColorStop(1, 'rgba(255,233,218,0)')
-  ctx.fillStyle = gradient
-  const wake = []
-  for (let i = 0; i <= 96; i++) {
-    const age = lifetime * i / 96
-    const px = x - velocity * age
-    const billow = sin(px * .07 - time * .28) + .42 * cos(px * .134 - time * .44)
-    const py = altitude(px) + age * (.15 * sin(px * .027 - time * .15) + .062 * billow - .17)
-    const radius = .64 + (.079 * age ** 1.45) * (1 + .14 * billow)
-    wake.push([px, py, radius])
+// Keep the large backlit arc from the first frame. The old vapour drifts
+// slowly in place, while new vapour leaves the tail as a fine bright line.
+function contrail(ctx, tail, time, size) {
+  const gradient = ctx.createLinearGradient(490, 0, tail, 0)
+  gradient.addColorStop(0, 'rgba(255,215,164,0)')
+  gradient.addColorStop(.16, 'rgba(247,199,164,.57)')
+  gradient.addColorStop(.45, 'rgba(238,193,174,.77)')
+  gradient.addColorStop(.69, 'rgba(250,214,199,.79)')
+  gradient.addColorStop(.91, 'rgba(255,235,215,.72)')
+  gradient.addColorStop(1, 'rgba(255,250,231,.93)')
+
+  const edge = []
+  for (let x = tail; x >= 490; x -= 4) {
+    const age = tail - x
+    const spread = 1 - Math.exp(-((age / 100) ** 1.65))
+    const roll = sin(.029 * x - time * .16) + .47 * sin(.057 * x + time * .19)
+    const eddy = sin(.13 * x - time * .36) + .6 * cos(.255 * x - time * .43)
+    const wind = 5 * sin(.012 * x + time * .09) + 2.4 * roll + .84 * eddy
+    const y = profile(x) + spread * wind
+    const radius = .72 * size + spread * profile(x, 2) * (1 + .058 * roll + .032 * eddy)
+    edge.push([x, y, radius])
   }
-  // Nested ribbons soften the edges as the vapour disperses.
-  for (const scale of [1.32, 1.08, .89, .73, .56, .39]) {
-    ctx.globalAlpha = .19
+  ctx.save()
+  ctx.fillStyle = gradient
+  // Feather the rim without a full-canvas blur. The highlights and silhouette
+  // use the same positions, including where the trail meets the tail.
+  for (const [scale, opacity] of [[1.38, .045], [1.1, .085], [1.02, .2], [.97, .35], [.89, .14]]) {
+    ctx.globalAlpha = opacity
     ctx.beginPath()
-    for (let i = 0; i < wake.length; i++) {
-      const [x, y, r] = wake[i]
-      ctx.lineTo(x, y - r * scale)
-    }
-    for (let i = wake.length - 1; i >= 0; i--) {
-      const [x, y, r] = wake[i]
-      ctx.lineTo(x, y + r * scale)
+    for (const [x, y, radius] of edge) ctx.lineTo(x, y - radius * scale)
+    for (let i = edge.length - 1; i >= 0; i--) {
+      const [x, y, radius] = edge[i]
+      ctx.lineTo(x, y + radius * scale)
     }
     ctx.fill()
   }
+
+  const core = ctx.createLinearGradient(tail - 100, 0, tail, 0)
+  core.addColorStop(0, 'rgba(255,244,218,0)')
+  core.addColorStop(1, 'rgba(255,252,239,.86)')
   ctx.globalAlpha = 1
+  ctx.strokeStyle = core
+  ctx.lineWidth = 1.25 * size
+  ctx.beginPath()
+  for (let i = 0; i <= 25; i++) ctx.lineTo(edge[i][0], edge[i][1])
+  ctx.stroke()
+  ctx.restore()
 }
 
 function flight(ctx, time) {
-  const span = 1960
-  const x = (1067 + time * velocity) % span - 20
-  contrail(ctx, x, time)
-  // Keep the previous wake dispersing off the right edge after the plane wraps.
-  if (x < lifetime * velocity) contrail(ctx, x + span, time)
+  // Start at the nine-second pose. Perspective foreshortens the remaining
+  // distance so the jet recedes without ever reversing or resetting onscreen.
+  const start = 1243.32, horizon = 1440
+  const depth = 1 / (1 + time * (540 / 55) / (horizon - start))
+  const x = horizon - (horizon - start) * depth
+  const size = .66 + .34 * depth
+  const angle = Math.atan((profile(x + 1) - profile(x - 1)) / 2)
+  contrail(ctx, x - 9.8 * size * cos(angle), time, size)
   ctx.save()
-  ctx.translate(x, altitude(x))
-  ctx.rotate(Math.atan((altitude(x + 1) - altitude(x - 1)) / 2))
+  ctx.translate(x, profile(x))
+  ctx.rotate(angle)
+  ctx.scale(size, size)
   ctx.fillStyle = '#fffaee'
   ctx.fill(aircraft)
   ctx.restore()
 }
 
-function surface(holder, top, height, maxWidth) {
+function surface(holder, top, height, maxWidth, left = 0, span = width) {
   const canvas = document.createElement('canvas')
   holder.append(canvas)
   const ctx = canvas.getContext('2d')
   function resize(cssWidth) {
-    const pixels = Math.min(maxWidth, Math.ceil(cssWidth * devicePixelRatio))
-    const rows = Math.ceil(pixels * height / width)
+    const pixels = Math.min(maxWidth, Math.ceil(cssWidth * devicePixelRatio * span / width))
+    const rows = Math.ceil(pixels * height / span)
     if (!pixels || (canvas.width === pixels && canvas.height === rows)) return
     canvas.width = pixels
     canvas.height = rows
-    ctx.setTransform(pixels / width, 0, 0, canvas.height / height, 0, -top * canvas.height / height)
+    ctx.setTransform(pixels / span, 0, 0, rows / height, -left * pixels / span, -top * rows / height)
   }
   function clear() {
-    ctx.clearRect(0, top, width, height)
+    ctx.clearRect(left, top, span, height)
     return ctx
   }
   return { resize, clear }
 }
 
 export function weather(box, stage) {
-  const jet = surface(box('aircraft', [0, 92, width, 270]), 92, 270, 2400)
+  const jet = surface(box('aircraft', [480, 60, 992, 510]), 60, 510, 1240, 480, 992)
   const sky = surface(box('clouds', [0, 0, width, 540]), 0, 540, 1536)
   let grove
   let pending, previous, time = 0
