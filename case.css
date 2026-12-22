@@ -73,7 +73,31 @@ h2 {
   height: 66.18cqw;
   overflow: hidden;
 }
-.cover img { position: absolute; width: 100.375%; left: -.365%; height: auto }
+.cover img { width: 100%; height: auto }
+.florida {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56.25cqw;
+  isolation: isolate;
+  background: linear-gradient(177.35deg, #bb4fb8, #fffdaa 53%, #ffadbd 54%, #53132c);
+  visibility: hidden;
+}
+.cover.animated .florida { visibility: visible }
+.cover.animated img { opacity: 0 }
+.florida [data-part] { position: absolute; background-repeat: no-repeat }
+.florida [data-part="contrail"] {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, black 94%, transparent);
+}
+.florida [data-part="reflections"], .florida [data-part="pedestrian"] { overflow: hidden }
+.florida [data-part="sunlight"] { mix-blend-mode: overlay }
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 48.5cqw 0 0;
+  background: linear-gradient(to bottom, transparent, rgb(53 4 22 / 14%) 23%, var(--wine) 44%);
+  pointer-events: none;
+}
 .intro {
   position: relative;
   margin-top: -4.06cqw;
