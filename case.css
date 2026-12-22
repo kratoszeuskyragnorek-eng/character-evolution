@@ -1222,7 +1222,7 @@ video {
 @keyframes settle-print { from { transform: var(--release) } }
 
 /* Keep the original palm, bush and statistics layout on the last sheet. */
-#result { overflow: clip; padding: 0 }
+#result { display: flow-root; overflow: clip; padding: 0 }
 .palms { position: relative; height: 32.42cqw; margin: .5cqw 0 -2px; z-index: 1; filter: url(#paint-edge) }
 /* Bleed the paint past the join so the rough edge cannot expose paper there. */
 .palms::before {
@@ -1251,6 +1251,7 @@ video {
   top: -34cqw;
   left: -73.2cqw;
   width: 246.4cqw;
+  aspect-ratio: 4731.14 / 3383.98;
   pointer-events: none;
 }
 .outcome p { max-width: max(39.1cqw, 485px); margin-top: .5cqw }
