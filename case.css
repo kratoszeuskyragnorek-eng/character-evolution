@@ -74,6 +74,14 @@ h2 {
   overflow: hidden;
 }
 .cover img { width: 100%; height: auto }
+.cover .florida-title {
+  position: absolute;
+  z-index: 1;
+  left: 27.1875%;
+  top: 18.4375cqw;
+  width: 49.47917%;
+  pointer-events: none;
+}
 .florida {
   position: absolute;
   inset: 0 0 auto;
@@ -83,7 +91,7 @@ h2 {
   visibility: hidden;
 }
 .cover.animated .florida { visibility: visible }
-.cover.animated img { opacity: 0 }
+.cover.animated img:first-child { opacity: 0 }
 .florida [data-part] { position: absolute; background-repeat: no-repeat }
 .florida [data-part="contrail"] {
   overflow: hidden;

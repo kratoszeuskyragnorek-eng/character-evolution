@@ -8,7 +8,7 @@ const units = pixels => (pixels / 19.2) + 'cqw'
 const percent = (pixels, size) => (100 * pixels / size).toFixed(5) + '%'
 const translate = (x, y, w, h) => 'translate(' + percent(x, w) + ', ' + percent(y, h) + ')'
 const texture = name => new URL('./' + name + '.webp', import.meta.url).href
-const textures = ['city', 'street', 'inlet', 'light', 'sprites', 'fronds', 'bay', 'walk']
+const textures = ['city', 'street', 'inlet', 'light', 'sprites', 'fronds', 'bay', 'walk', 'junction']
 
 // Interpolate the sampled poses once. The browser runs the resulting keyframes
 // on its own timeline, with no requestAnimationFrame loop or scroll handler.
@@ -101,15 +101,31 @@ function compose() {
   const water = box('reflections', [648, 570, 1000, 160])
   const strip = plate('ripples', 'bay', [0, 0, 1000, 160 * 24], undefined, water)
   loop(strip, { transform: ['translateY(0)', 'translateY(-100%)'] }, 2, 0, { easing: 'steps(24)' })
+  // All five bows point east. Reset out of view, behind the hotel and the leaves.
   const boats = { launch: 3.66, yacht: 2.25, cutter: 3.7, speedboat: 5.53, sailboat: 2.74 }
   for (const [name, speed] of Object.entries(boats)) {
-    const el = sprite(name)
-    const span = speed * 4
-    loop(el, [-1, 1].map(side => ({
-      transform: translate(side * span, 0, cuts[name][2], 1)
-    })), 12, 6, { direction: 'alternate', easing: 'ease-in-out' })
+    const [x, , width] = cuts[name]
+    const start = 64
+    const end = 1700
+    const route = [start, end].map(left => translate(left - x, 0, width, 1))
+    loop(sprite(name), { transform: route }, (end - start) / speed, (x - start) / speed)
   }
   plate('skyline', 'city', [0, 156, 1920, 924])
+
+  // The signal and the two waves of traffic share time in the source comp.
+  // Repeat the first junction sequence, adding an amber return to red.
+  const period = 9
+  const phase = 5.4
+  const junction = (name, rect) => plate(name, 'junction', rect, [608, 254])
+  const signal = (name, column, stops) => {
+    const lamp = junction(name, [902, 826, 136, 145, 8 + 152 * column, 8])
+    if (stops) loop(lamp, stops.map(([time, opacity]) =>
+      ({ offset: time / period, opacity })), period, phase)
+  }
+  signal('red', 0)
+  signal('red-amber', 1, [[0, 0], [3.125, 0], [3.71, 1], [5.05, 1], [5.1, 0], [9, 0]])
+  signal('green', 2, [[0, 0], [4.46, 0], [5.04, 1], [8.21, 1], [8.28, 0], [9, 0]])
+  signal('amber', 3, [[0, 0], [7.89, 0], [8.2, 1], [8.5, 1], [8.96, 0], [9, 0]])
 
   // The crown and the top of its trunk share the same moving joint.
   for (const [name, { duration, joint, base, keys }] of Object.entries(palms)) {
@@ -126,9 +142,32 @@ function compose() {
       translate(dx, dy, w, h) + ' rotate(' + angle + 'deg)'), duration, 5)
   }
 
-  const car = sprite('coupe')
-  loop(car, [{ transform: 'translateX(-20%)', offset: 0 },
-    { transform: 'translateX(265%)', offset: .22 }, { transform: 'translateX(265%)' }], 8, 7.35)
+  // X samples at sixteenths of each original eased pass. The two houses
+  // hide the cars while they return to their starting lane between signals.
+  const west = [1244,1242,1236,1224,1205,1175,1131,1068,986,904,839,794,764,745,733,726,724]
+  const east = [830,833,840,854,877,908,947,991,1032,1067,1095,1117,1133,1144,1151,1155,1156]
+  const leader = [830,832,840,853,873,900,933,971,1011,1048,1080,1106,1126,1140,1149,1155,1156]
+  const follower = [830,831,835,841,851,865,883,906,935,970,1010,1052,1090,1121,1141,1153,1156]
+  function drive(id, start, end, samples, y, width, height, u) {
+    const car = junction('car-' + id, [-width / 2, y, width, height, u, 169])
+    const key = (time, x, opacity) => ({
+      offset: time / period, transform: translate(x, 0, width, 1), opacity
+    })
+    const from = samples === west ? 1244 : 789
+    const to = samples.at(-1)
+    loop(car, [
+      key(0, from, 0), key(start - .27, from, 0), key(start - .26, from, 1),
+      ...samples.map((x, i) => key(start + (end - start) * i / (samples.length - 1), x, 1)),
+      key(end + .02, to, 0), key(period, to, 0)
+    ], period, phase)
+  }
+  drive(7, 1.19, 3.39, west, 999, 158, 77, 439)
+  drive(6, 1.08, 3.03, west, 991, 158, 77, 439)
+  drive(5, 2.01, 3.96, west, 997, 135, 65, 288)
+  drive(4, 4.96, 6.38, leader, 1006, 129, 65, 8)
+  drive(3, 4.96, 6.58, follower, 999, 119, 61, 153)
+  drive(2, 6.17, 7.67, east, 1006, 129, 65, 8)
+  drive(1, 6.75, 8.21, east, 999, 129, 65, 8)
   function walk(id, y, from, to, seconds, phase) {
     const frames = id === 2 ? 14 : 19
     const body = box('pedestrian', [from - 64, y - 60, 128, 120])
