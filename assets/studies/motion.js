@@ -65,11 +65,15 @@ function penPass(...roots) {
   const cues = []
   const takes = []
   for (const root of roots) {
-    const title = root.id === 'study-title' || root.id === 'overview-title'
-    if (root.id === 'study-title') {
+    const cutout = root.id === 'study-title' || root.hasAttribute('data-cutout')
+    const title = cutout || root.id === 'overview-title'
+    if (cutout) {
       const letters = [...root.querySelector('[data-letters]').children]
+      // Keep the three scraps on the same beat and fit longer words into the same pen pass.
+      const step = Math.min(1, 8 / (letters.length - 4))
       letters.forEach((letter, i) => {
-        letter.dataset.pen = (i < 3 ? i * 2 : i + 3) + ' 2 3'
+        const start = i < 3 ? i * 2 : 6 + Math.round((i - 3) * step)
+        letter.dataset.pen = start + ' 2 3'
       })
       root.querySelector('[data-flourish]').dataset.pen = '15 4 4'
     }
@@ -209,6 +213,7 @@ function observeLettering() {
   const overview = document.querySelector('#overview-title')
   watch(overview, overviewPass(overview))
   watch(document.querySelector('#study-title'))
+  for (const heading of document.querySelectorAll('svg[data-cutout]')) watch(heading)
   const caption = document.querySelector('.study-heading p')
   watch(caption, captionPass(caption))
   watch(document.querySelector('.heading-ruling'))

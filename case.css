@@ -319,13 +319,14 @@ video {
   position: relative;
   padding: 2.7cqw 4.7% 5.4cqw 8%;
 }
-#board-heading img {
-  width: 33.5cqw;
-  height: auto;
-  margin: 0 auto 3.45cqw;
-  rotate: -1.6deg;
-  mix-blend-mode: multiply;
+.artbook svg[data-cutout] {
+  display: block;
+  width: 100%;
+  height: 6.8cqw;
+  overflow: visible;
+  pointer-events: none;
 }
+#board-title { margin-bottom: 3.45cqw }
 .board-intro, .board-rough, .fade-out {
   position: absolute;
   pointer-events: none;
@@ -595,9 +596,7 @@ video {
   display: grid;
   grid-template-columns: 1fr 46cqw 1fr;
   align-items: center;
-  mix-blend-mode: multiply;
 }
-#process-heading img { width: 100%; height: auto; rotate: -1deg }
 #process-heading::before, #process-heading::after {
   content: "";
   height: 7.6cqw;
@@ -747,13 +746,7 @@ video {
 }
 /* The glass, cameras and rims use one em per hundredth of the device width. */
 #behind { padding-bottom: 7cqw }
-#behind-heading img {
-  width: 49cqw;
-  height: auto;
-  margin: 0 auto 4.65cqw;
-  rotate: -1.5deg;
-  mix-blend-mode: multiply;
-}
+#behind-title { margin-bottom: 3.75cqw }
 .tablet-layout { position: relative }
 .path-sketch {
   position: absolute;
@@ -1029,30 +1022,12 @@ video {
   padding-bottom: max(46px, 6cqw);
   overflow: clip;
 }
-#illustrations-heading {
-  position: relative;
-  width: fit-content;
-  margin: 0 auto 4.7cqw;
-  rotate: -1.7deg;
-  letter-spacing: .015em;
-  font-size: 6.5cqw;
+/* Tuck the empty space above the palms behind the print controls. */
+#illustrations:has(.print-deck.stacked) {
+  margin-bottom: min(-64px, -13.6cqw);
+  z-index: 3;
 }
-#illustrations-heading::before, #illustrations-heading::after {
-  content: "";
-  position: absolute;
-  background: var(--marker);
-}
-#illustrations-heading::before {
-  left: -.83em;
-  top: 10%;
-  width: .74em;
-  height: 66%;
-  clip-path: polygon(75% 55%,43% 5%,51% 0,81% 51%,100% 100%,20% 99%,18% 91%,77% 90%,2% 48%,5% 39%,85% 85%);
-}
-#illustrations-heading::after {
-  inset: 95% -4% -6%;
-  clip-path: polygon(0 60%,25% 24%,78% 0,100% 32%,56% 100%,72% 54%,32% 60%);
-}
+#illustrations-title { margin-bottom: 5.13cqw }
 .print-deck {
   container-type: inline-size;
   width: min(100%, max(68cqw, 123svh));
@@ -1256,7 +1231,7 @@ video {
 }
 .outcome p { max-width: max(39.1cqw, 485px); margin-top: .5cqw }
 dl {
-  margin: max(42px, 15.8cqw) auto 0;
+  margin: max(24px, 4.5cqw) auto 0;
   max-width: 77.1%;
   display: flex;
   gap: 3.49cqw 2.60cqw;
@@ -1325,8 +1300,8 @@ html:has(dialog[open]) { overflow: hidden }
 @media (max-width: 900px) {
   .intro p, #process > p, .outcome p { margin-top: 12px; width: min(88%, 580px) }
   .study-heading p { font-size: 15px; max-width: 58% }
-  #illustrations-heading { font-size: 8.5cqw; margin-bottom: 6.4cqw }
-  dl { margin-top: 10cqw }
+  .artbook svg[data-cutout] { height: 9.5cqw }
+  #illustrations-title { margin-bottom: 6.4cqw }
 }
 @media (min-width: 681px) and (max-width: 1000px) {
   .process-row .print-note { min-height: 24px; font-size: 15px }
@@ -1366,7 +1341,8 @@ html:has(dialog[open]) { overflow: hidden }
   #character-heading { font-size: clamp(36px, 10.8cqw, 52px) }
   #era-dates > g > * { transform-origin: 0 0; scale: 1.75; translate: 0 32px }
   #storyboard { padding: 6cqw 4.5% 35cqw max(11%, 38px) }
-  #board-heading img { width: 66cqw; margin-bottom: 4cqw }
+  .artbook svg[data-cutout] { height: 12cqw }
+  #board-title { margin-bottom: 4cqw }
   .board-intro { position: relative; inset: auto; height: 13.5cqw; margin-bottom: 6cqw; font-size: 4cqw }
   .fade-in { width: 36cqw; padding: 2.5cqw 2cqw 0 11cqw }
   .colour-keys { width: 34cqw; padding: .3cqw 3cqw 0 0 }
@@ -1403,7 +1379,7 @@ html:has(dialog[open]) { overflow: hidden }
   .composite .print-note { font-size: 4.1cqw; height: 7cqw }
   .effect { font-size: 3.45cqw }
   #behind { padding: 3cqw 4% 12cqw 10% }
-  #behind-heading img { width: 81cqw; margin-bottom: 7cqw }
+  #behind-title { margin-bottom: 5cqw }
   .tablet { font-size: .83cqw }
   .path-sketch { display: none }
   .stylus { top: auto; bottom: -29.5cqw; right: 48%; width: 2.73cqw; rotate: 88deg; pointer-events: none }
@@ -1418,7 +1394,7 @@ html:has(dialog[open]) { overflow: hidden }
   .print-deck:not(.stacked) .deck-card { width: 100% }
   .print-deck.stacked .prints { aspect-ratio: 1.53; --spread: 14.5% }
   .print-deck .deck-controls { font-size: 21px; gap: 3cqw }
-  dl { max-width: 96%; gap: 6cqw 2cqw; margin-top: 44px }
+  dl { max-width: 96%; gap: 6cqw 2cqw }
   dl div { flex-basis: 30cqw }
   dt { font-size: 4.3cqw }
   dd { font-size: 10cqw }

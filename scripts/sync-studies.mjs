@@ -7,7 +7,9 @@ let updated = html
 const drawings = [
   ['overview-title', 'overview'],
   ['study-title', 'title'], ['study-lines', 'linework'],
-  ['era-studies', 'eras'], ['margin-notes', 'margins']
+  ['era-studies', 'eras'], ['margin-notes', 'margins'],
+  ['board-title', '../storyboard/heading'], ['process-title', '../process/heading'],
+  ['behind-title', '../behind/heading'], ['illustrations-title', '../illustrations/heading']
 ]
 for (const [id, file] of drawings) {
   const svg = readFileSync(new URL('../assets/studies/' + file + '.svg', import.meta.url), 'utf8').trim()
