@@ -1,5 +1,5 @@
 import { atlas, cuts, fronds, palms } from './motion-data.js?v=2'
-import { weather } from './weather.js?v=2'
+import { weather } from './weather.js?v=3'
 import { lettering } from './lettering.js?v=3'
 
 // One static frame is enough before the header enters view or when motion is off.

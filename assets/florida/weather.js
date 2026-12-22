@@ -107,10 +107,10 @@ function canopy(ctx, points, t, front) {
 }
 
 // PostCompose in 1920 × 1080 coordinates. Track the aircraft through the
-// original key poses, using the vapour layer for the older, wider left bank.
+// original key poses. Extend the old vapour in a smooth arc behind the palm.
 // Each row holds x, centre y, and the half-height of the expanded trail.
 const arc = [
-  [490, 570, 92], [600, 388, 78], [660, 340, 74], [720, 256, 61],
+  [360, 505, 26], [455, 441, 78], [500, 399, 88], [600, 307, 75], [690, 251, 64],
   [762.37, 218.77, 55], [790.02, 202.85, 51], [841, 180.55, 45],
   [875.86, 170, 40], [958.84, 158.23, 33], [1047.44, 163.6, 30],
   [1089.44, 171.88, 27], [1128.3, 182.62, 22], [1194.22, 207.39, 19],
@@ -136,16 +136,17 @@ const aircraft = new Path2D('M12 0Q11 -1.6 8 -1.6L3 -1.6 -3 -6 -5 -6 -2 -1.5 -8 
 // Keep the large backlit arc from the first frame. The old vapour drifts
 // slowly in place, while new vapour leaves the tail as a fine bright line.
 function contrail(ctx, tail, time, size) {
-  const gradient = ctx.createLinearGradient(490, 0, tail, 0)
+  const start = arc[0][0]
+  const gradient = ctx.createLinearGradient(start, 0, tail, 0)
   gradient.addColorStop(0, 'rgba(255,215,164,0)')
-  gradient.addColorStop(.16, 'rgba(247,199,164,.57)')
-  gradient.addColorStop(.45, 'rgba(238,193,174,.77)')
-  gradient.addColorStop(.69, 'rgba(250,214,199,.79)')
+  gradient.addColorStop(.18, 'rgba(255,218,182,.58)')
+  gradient.addColorStop(.48, 'rgba(248,203,178,.72)')
+  gradient.addColorStop(.72, 'rgba(250,214,199,.74)')
   gradient.addColorStop(.91, 'rgba(255,235,215,.72)')
   gradient.addColorStop(1, 'rgba(255,250,231,.93)')
 
   const edge = []
-  for (let x = tail; x >= 490; x -= 4) {
+  for (let x = tail; x >= start; x -= 4) {
     const age = tail - x
     const spread = 1 - Math.exp(-((age / 100) ** 1.65))
     const roll = sin(.029 * x - time * .16) + .47 * sin(.057 * x + time * .19)
@@ -159,7 +160,7 @@ function contrail(ctx, tail, time, size) {
   ctx.fillStyle = gradient
   // Feather the rim without a full-canvas blur. The highlights and silhouette
   // use the same positions, including where the trail meets the tail.
-  for (const [scale, opacity] of [[1.38, .045], [1.1, .085], [1.02, .2], [.97, .35], [.89, .14]]) {
+  for (const [scale, opacity] of [[1.23, .025], [1.11, .06], [1.02, .11], [.94, .12], [.84, .075], [.72, .04]]) {
     ctx.globalAlpha = opacity
     ctx.beginPath()
     for (const [x, y, radius] of edge) ctx.lineTo(x, y - radius * scale)
@@ -220,8 +221,9 @@ function surface(holder, top, height, maxWidth, left = 0, span = width) {
 }
 
 export function weather(box, stage) {
-  const jet = surface(box('aircraft', [480, 60, 992, 510]), 60, 510, 1240, 480, 992)
   const sky = surface(box('clouds', [0, 0, width, 540]), 0, 540, 1536)
+  // Keep drifting cloud edges from cutting through the pale left end.
+  const jet = surface(box('aircraft', [352, 60, 1120, 510]), 60, 510, 1240, 352, 1120)
   let grove
   let pending, previous, time = 0
   function paint() {
