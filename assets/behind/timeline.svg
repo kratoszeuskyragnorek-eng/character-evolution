@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 50">
+  <defs>
+    <pattern id="time" width="50" height="48" patternUnits="userSpaceOnUse">
+      <path d="M1 5V17M11 5V11M21 5V11M31 5V11M41 5V11" stroke="#777883" stroke-width="1.5"/>
+    </pattern>
+    <path id="key" d="M-8 32L0 24L8 32L0 40Z"/>
+  </defs>
+  <path fill="url(#time)" d="M0 0H1200V20H0Z"/>
+  <path d="M0 32H1200" stroke="#44454d" stroke-width="2"/>
+  <path d="M0 32H425" stroke="#9993f7" stroke-width="2"/>
+  <g fill="#c1b8ff">
+    <use href="#key" x="55"/><use href="#key" x="210"/><use href="#key" x="320"/>
+  </g>
+  <g fill="#888993">
+    <use href="#key" x="488"/><use href="#key" x="570"/><use href="#key" x="735"/><use href="#key" x="866"/><use href="#key" x="934"/><use href="#key" x="1112"/>
+  </g>
+  <path d="M416 2H434V12L427 19V48H423V19L416 12Z" fill="#ff8049"/>
+</svg>

@@ -1,3 +1,5 @@
+import { traceLabel } from './handwriting.js'
+
 // The paper and the pen marks share a twelve-exposure-per-second timeline.
 const sheet = document.getElementById('study-lines')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -42,6 +44,199 @@ function write(path, fraction) {
   path.style.strokeDasharray = fraction > 0 && fraction < 1 ? fraction + ' 2' : ''
 }
 
+// A compound path contains several pen lifts. Normalise each stroke separately.
+function splitStrokes(path) {
+  const strokes = path.getAttribute('d').split(/(?=M)/)
+  path.setAttribute('pathLength', 1)
+  path.removeAttribute('data-pen')
+  if (strokes.length === 1) return [path]
+  const marks = strokes.map(d => {
+    const mark = path.cloneNode(false)
+    mark.setAttribute('d', d)
+    return mark
+  })
+  path.replaceWith(...marks)
+  return marks
+}
+
+// data-pen = first exposure, stagger across the strokes, length of one stroke.
+// The intro is consumed once. Afterwards only the changing pencil takes run.
+function penPass(...roots) {
+  const cues = []
+  const takes = []
+  for (const root of roots) {
+    const title = root.id === 'study-title' || root.id === 'overview-title'
+    if (root.id === 'study-title') {
+      const letters = [...root.querySelector('[data-letters]').children]
+      letters.forEach((letter, i) => {
+        letter.dataset.pen = (i < 3 ? i * 2 : i + 3) + ' 2 3'
+      })
+      root.querySelector('[data-flourish]').dataset.pen = '15 4 4'
+    }
+    for (const scrap of root.querySelectorAll('[data-scrap]')) {
+      scrap.style.opacity = '0'
+      cues.push({ start: Number(scrap.dataset.scrap), duration: 2, paint: t => {
+        scrap.style.opacity = t === 1 ? '' : String(t)
+      } })
+    }
+    for (const item of root.querySelectorAll('[data-pen]')) {
+      const [first, span, duration] = item.dataset.pen.split(' ').map(Number)
+      const paths = item.matches('path') ? [item] : [...item.querySelectorAll('path')]
+      const marks = paths.flatMap(splitStrokes)
+      marks.forEach((mark, i) => {
+        write(mark, 0)
+        const start = first + Math.ceil(span * i / marks.length)
+        cues.push({ start, duration, paint: t => write(mark, t) })
+      })
+      // Grid lines stay straight once drawn. Handwriting moves in local glyph units.
+      if (root.closest('#margin-notes') || title) {
+        const amount = title ? 1.6 : item.querySelector('title') ? .24 : .78
+        takes.push({ begin: first + span + duration, draw: pencilTakes(marks, amount) })
+      }
+    }
+  }
+  const order = [0, 1, 2, 1, 3, 0, 2, 3, 1, 2, 0, 3]
+  return (frame, finish = false) => {
+    for (let i = cues.length - 1; i >= 0; i--) {
+      const { start, duration, paint } = cues[i]
+      if (frame < start && !finish) continue
+      const t = finish ? 1 : clamp((frame - start + 1) / duration)
+      paint(t)
+      if (t === 1) cues.splice(i, 1)
+    }
+    takes.forEach(({ draw, begin }, i) => {
+      if (frame < begin && !finish) return
+      const exposure = Math.floor((frame + i * 3) / (2 + i % 2))
+      draw(finish ? 0 : order[exposure % order.length])
+    })
+    return cues.length > 0 || takes.length > 0
+  }
+}
+
+// White marker on the opening spread. Each pair takes off one exposure later.
+// Lift is a percentage of the letter height, with the feet fixed during squash.
+function overviewPass(root) {
+  const ink = penPass(root)
+  const letters = [...root.querySelector('[data-letters]').children]
+  const [left, right] = root.querySelector('[data-impact]').children
+  const lift = [0, 0, 12, 24, 30, 31, 26, 16, 0, 0, 7, 9, 5, 0, 0, 0, 0, 0]
+  const stretch = [1, .9, 1.09, 1.05, 1.01, 1, 1, 1.06, .86, .96, 1.03, 1, 1, .96, 1, 1, 1, 1]
+  return (frame, finish) => {
+    ink(frame, finish)
+    const beat = frame - 10
+    letters.forEach((letter, i) => {
+      const age = beat - Math.floor(i / 2)
+      if (finish || age < 0) {
+        letter.style.transform = ''
+        return
+      }
+      const pose = age % lift.length
+      const y = lift[pose] * (i % 2 ? .94 : 1.06)
+      const sy = stretch[pose]
+      const tilt = (i % 2 ? 1 : -1) * y / 9
+      letter.style.transform = `translateY(${-y}%) rotate(${tilt}deg) scale(${1 / Math.sqrt(sy)}, ${sy})`
+    })
+    const landing = beat % lift.length
+    left.style.opacity = !finish && (landing === 8 || landing === 9) ? '1' : '0'
+    right.style.opacity = !finish && (landing === 11 || landing === 12) ? '1' : '0'
+    return true
+  }
+}
+
+// Keep the paragraph in normal text flow while the ink lands a few words at a time.
+function captionPass(paragraph) {
+  const copy = paragraph.textContent
+  const words = []
+  paragraph.replaceChildren(...copy.split(/(\s+)/).map(token => {
+    if (!token.trim()) return token
+    const word = document.createElement('span')
+    word.textContent = token
+    word.style.opacity = '0'
+    words.push(word)
+    return word
+  }))
+  let written = 0
+  return (frame, finish) => {
+    if (written === words.length) return false
+    const count = finish ? words.length : Math.round(words.length * clamp((frame - 4) / 13))
+    while (written < count) words[written++].style.opacity = ''
+    if (written < words.length) return true
+    paragraph.textContent = copy
+    return false
+  }
+}
+
+function observeLettering() {
+  const notes = document.querySelector('#margin-notes')
+  for (const label of notes.querySelectorAll('text')) traceLabel(label, svgElement)
+
+  const parts = new Map()
+  let timer
+  function tick() {
+    timer = null
+    let running = false
+    for (const part of parts.values()) {
+      if (!part.visible) continue
+      if (part.draw(part.frame++)) running = true
+    }
+    if (running) timer = setTimeout(tick, frameTime)
+  }
+  function sync() {
+    const still = reduce.matches || navigator.connection?.saveData
+    if (still || document.hidden || document.querySelector('#viewer[open]')) {
+      clearTimeout(timer)
+      timer = null
+      if (still) for (const part of parts.values()) part.draw(0, true)
+      return
+    }
+    if (!timer) tick()
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const part = parts.get(entry.target)
+      // A quick scroll or a deep link must never leave half a word on the page.
+      if (!entry.isIntersecting && (part.visible || entry.boundingClientRect.bottom < 0)) {
+        part.draw(0, true)
+      }
+      part.visible = entry.isIntersecting
+    }
+    sync()
+  })
+  function watch(target, draw = penPass(target)) {
+    parts.set(target, { draw, visible: false, frame: 0 })
+    observer.observe(target)
+  }
+  const overview = document.querySelector('#overview-title')
+  watch(overview, overviewPass(overview))
+  watch(document.querySelector('#study-title'))
+  const caption = document.querySelector('.study-heading p')
+  watch(caption, captionPass(caption))
+  watch(document.querySelector('.heading-ruling'))
+  for (const id of ['header-marks', 'edge-hatching', 'footer-notes']) watch(notes.querySelector('#' + id))
+
+  // Reveal the ruled paper in short bands so the lower lines wait for the scroll.
+  const paper = document.querySelector('.book-ruling')
+  const [lines, redLine] = paper.querySelectorAll('path')
+  const rows = lines.getAttribute('d').split(/(?=M)/)
+  for (let i = 0; i < rows.length; i += 7) {
+    const band = svgElement('g', {})
+    const path = lines.cloneNode(false)
+    path.setAttribute('d', rows.slice(i, i + 7).join(''))
+    band.append(path)
+    paper.append(band)
+    watch(band)
+  }
+  lines.remove()
+  const margin = svgElement('g', {})
+  margin.append(redLine)
+  paper.append(margin)
+  watch(margin)
+  document.addEventListener('visibilitychange', sync)
+  reduce.addEventListener('change', sync)
+  new MutationObserver(sync).observe(document.querySelector('#viewer'), { attributes: true, attributeFilter: ['open'] })
+  sync()
+}
+
 // Reveal the original outlines and pigment together with one marker edge.
 function paintModel(model, id = 'moving-nib', placement = '') {
   const clip = svgElement('clipPath', { id })
@@ -63,6 +258,11 @@ function paintModel(model, id = 'moving-nib', placement = '') {
 
 function makeScene() {
   const pencil = []
+  const notes = penPass(
+    document.querySelector('.sheet-ruling'),
+    document.querySelector('#character [data-layer="guides"]'),
+    document.querySelector('#page-notes')
+  )
   const intro = []
   const rhythm = []
   const all = (root, selector) => [...root.querySelectorAll(selector)]
@@ -178,6 +378,7 @@ function makeScene() {
   }
 
   return (frame, finish = false) => {
+    notes(frame, finish)
     for (let i = intro.length - 1; i >= 0; i--) {
       const { start, duration, paint } = intro[i]
       if (frame < start) continue
@@ -205,6 +406,7 @@ function observeSheet() {
   pages.append(trigger, frames)
   let paperReady = false
   let visible = false
+  let unfolded = false
   let render
   let timer
   let frame = 0
@@ -231,25 +433,21 @@ function observeSheet() {
   function sync() {
     clearTimeout(timer)
     const still = reduce.matches || navigator.connection?.saveData
-    if (!still && !frames.src) {
+    if (!still && !unfolded && !frames.src) {
       frames.onload = () => frames.decode().then(startWhenReady, startWhenReady)
       frames.onerror = startWhenReady
       frames.src = new URL('./unfold.webp', import.meta.url)
     }
     if (!visible || still) {
-      if (render) {
-        // Restore the authored, fully painted frame, including after a mid-swipe exit.
-        render(loopFrames, true)
-        render = null
-        frame = 0
-      }
-      if (still) delete book.dataset.unfold
+      if (still) unfolded = true
+      if (render) render(loopFrames, true)
+      if (unfolded) delete book.dataset.unfold
       else book.dataset.unfold = 'waiting'
       return
     }
     if (document.hidden || document.querySelector('#viewer[open]')) return
     if (!render) {
-      if (!paperReady) {
+      if (!unfolded && !paperReady) {
         // Hold the lightweight first pose while the full strip downloads.
         // An image error resumes immediately. Guard against stalled requests.
         book.dataset.unfold = 'loading'
@@ -257,22 +455,26 @@ function observeSheet() {
         timer = setTimeout(startWhenReady, 8000)
         return
       }
-      frame = frames.complete && frames.naturalWidth ? -paperFrames : 0
       render = makeScene()
+      if (unfolded) render(loopFrames, true)
+      else frame = frames.complete && frames.naturalWidth ? -paperFrames : 0
     }
+    if (unfolded) frame = Math.max(frame, loopFrames)
     tick()
   }
 
   sync()
-  // Start near the two paper balls, even in a short viewport. Only reset
-  // after both sheets have left the screen, including their outer edges.
+  // Start near the two paper balls. On return, keep the page open and resume
+  // just the pencil variations, even if the viewer left during the first pose.
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.target === trigger && entry.isIntersecting && !visible) {
         visible = true
         sync()
-      } else if (entry.target === pages && !entry.isIntersecting && visible) {
+      } else if (entry.target === pages && !entry.isIntersecting &&
+        (visible || entry.boundingClientRect.bottom < 0)) {
         visible = false
+        unfolded = true
         sync()
       }
     }
@@ -303,6 +505,7 @@ function observePhotos(section) {
   let usePoses = false
   let visible = false
   let canDraw = false
+  let settled = false
   let frame = 0
   let pen = 0
   let timer
@@ -353,6 +556,7 @@ function observePhotos(section) {
         write(tip, clamp((age - duration) / 2))
       })
       if (done) {
+        settled = true
         reset(true)
         return
       }
@@ -371,7 +575,8 @@ function observePhotos(section) {
   function sync() {
     clearTimeout(timer)
     const still = reduce.matches || navigator.connection?.saveData
-    if (!visible || still) return reset(still)
+    if (still) settled = true
+    if (!visible || settled) return reset(settled)
     if (document.hidden || document.querySelector('#viewer[open]')) return
     if (!ready) {
       section.dataset.turn = 'loading'
@@ -385,7 +590,7 @@ function observePhotos(section) {
   // Warm the atlas during the previous section. No image or timers are
   // required for a static visit, including when reduced motion is enabled.
   function prepare() {
-    if (atlas.src || reduce.matches || navigator.connection?.saveData) return
+    if (settled || atlas.src || reduce.matches || navigator.connection?.saveData) return
     atlas.onload = () => atlas.decode().then(start, start)
     atlas.onerror = start
     atlas.fetchPriority = 'high'
@@ -406,8 +611,10 @@ function observePhotos(section) {
         visible = true
         prepare()
         sync()
-      } else if (entry.target === section && !entry.isIntersecting && visible) {
+      } else if (entry.target === section && !entry.isIntersecting &&
+        (visible || entry.boundingClientRect.bottom < 0)) {
         visible = false
+        settled = true
         sync()
       }
     }
@@ -474,6 +681,7 @@ function eraDrawing(layer, index) {
 
 function observeEras(row, arrowFinished) {
   const layers = [...row.querySelectorAll('[data-layer]')]
+  const dates = [...document.querySelectorAll('#era-dates > g')].map(date => penPass(date))
   let drawings
   let visible = false
   let timer
@@ -483,6 +691,8 @@ function observeEras(row, arrowFinished) {
     drawings.forEach(({ draw }, i) => {
       if (ages[i] < 0 && (!arrowFinished(i) || (i && ages[i - 1] < 3))) return
       draw(++ages[i])
+      // Start the year just before the marker reaches the bottom of its figure.
+      if (ages[i] >= 13) dates[i](ages[i] - 13)
     })
     timer = setTimeout(tick, frameTime)
   }
@@ -491,15 +701,19 @@ function observeEras(row, arrowFinished) {
     clearTimeout(timer)
     const still = reduce.matches || navigator.connection?.saveData
     if (!visible || still) {
-      ages.fill(-1)
-      if (drawings) drawings.forEach(drawing => drawing.reset(still))
-      else layers.forEach(layer => { layer.style.visibility = still ? '' : 'hidden' })
+      const complete = still || !!drawings || ages[0] >= 0
+      if (complete) {
+        ages.fill(loopFrames)
+        dates.forEach(date => date(0, true))
+      }
+      if (drawings) drawings.forEach(drawing => drawing.reset(complete))
+      else layers.forEach(layer => { layer.style.visibility = complete ? '' : 'hidden' })
       return
     }
     if (document.hidden || document.querySelector('#viewer[open]')) return
-    if (ages[0] < 0) {
-      drawings ??= layers.map(eraDrawing)
-      drawings.forEach(drawing => drawing.reset(false))
+    if (!drawings) {
+      drawings = layers.map(eraDrawing)
+      drawings.forEach(drawing => drawing.reset(ages[0] >= 0))
     }
     // Both rows can enter the viewport at once. Let the photo observer
     // update the arrow state before deciding whether to skip the intro.
@@ -510,7 +724,8 @@ function observeEras(row, arrowFinished) {
   new IntersectionObserver(entries => {
     const entry = entries[entries.length - 1]
     const play = entry.isIntersecting && (visible || entry.intersectionRatio >= .22)
-    if (visible === play) return
+    if (!entry.isIntersecting && entry.boundingClientRect.bottom < 0) ages.fill(loopFrames)
+    else if (visible === play) return
     visible = play
     sync()
   }, { threshold: [0, .22] }).observe(row)
@@ -521,6 +736,7 @@ function observeEras(row, arrowFinished) {
 }
 
 if ('IntersectionObserver' in window) {
+  observeLettering()
   if (sheet) observeSheet()
   const photos = document.getElementById('photo-studies')
   const arrowFinished = photos ? observePhotos(photos) : () => true

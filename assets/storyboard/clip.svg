@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 110" fill="none" stroke-linecap="round">
+  <defs>
+    <linearGradient id="silver">
+      <stop stop-color="#736961"/><stop offset=".1" stop-color="#ccc6bd"/><stop offset=".3" stop-color="#fcfaf5"/>
+      <stop offset=".58" stop-color="#a8a39c"/><stop offset=".8" stop-color="#efede5"/><stop offset="1" stop-color="#8f8985"/>
+    </linearGradient>
+    <path id="wire" d="M9 19C9 -1 39 -2 39 20L38 85C38 107 14 106 14 86L15 34C15 21 31 21 31 35V76"/>
+  </defs>
+  <use href="#wire" stroke="#514b48" stroke-width="5.7"/>
+  <use href="#wire" stroke="url(#silver)" stroke-width="4"/>
+  <path d="M37.5 77V18Q37 6 25 6M16 62V36M30 43V70" stroke="white" opacity=".84" stroke-width="1.3"/>
+</svg>

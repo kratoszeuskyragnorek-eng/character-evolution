@@ -7,15 +7,21 @@ A static portfolio page by Lex Guardian. GitHub Pages serves the root of `main`.
 ## Page structure
 
 - `index.html` follows the published case. Each section has a permanent ID for deep linking.
-- `case.css` defines the responsive layout. The character notebook and the palm silhouettes use a 1920-unit reference width. One unit equals `100cqw / 1920`.
+- `case.css` defines the responsive layout. The character notebook uses a 1920-unit reference width. One unit equals `100cqw / 1920`.
 - `case.js` handles video playback and the picture viewer. The full film starts muted when half the player is visible. Its native controls handle sound, seeking and pause. Scrolling away pauses the film. Returning resumes only silent playback that the page paused. All automatic playback respects reduced motion and data saving preferences.
 - In the galleries, the WebP thumbnails link to full-resolution PNG files. Keep the two formats together when replacing a frame.
+- In `#storyboard`, each `.scene` pairs one colour key with its pencil sketches in `.drafts`. Hover, keyboard focus or a first tap unfolds the sheets. Click, press Enter or tap again to enlarge the colour key. The paper animation uses the blank right sheet from `assets/studies/unfold.webp`.
+- In `#process`, hover a comparison, focus a print or tap once to reveal the illustration and shading. The side prints return beneath the composite when the pointer leaves the row or you tap outside. The dashed outlines in `assets/process/outline.svg` stay on the page while the prints tilt in small steps. Reduced motion removes the tilt and slide. Without JavaScript, the three prints stay visible. Keep links in production order for keyboard and gallery navigation.
+- In `#behind`, the tablet contains the nine layer-control stills. A landscape phone centred beneath the tablet plays the city and smoke breakdowns in sequence, then repeats. Both clips share a pause button and keep their original aspect ratios. Without JavaScript, each has native playback controls.
+- In `#illustrations`, the top print loops its scene using a single muted player with the film's original source. Each `.deck-card` specifies its cut in seconds with `data-in` and `data-out`. The `data-cover` print starts on top. Use the exposed photos, arrows, arrow keys or a horizontal swipe to turn the stack. The centre opens the full-size PNG. Without JavaScript, the ten prints appear as individual links.
+- In `#result`, the [sunset](assets/result/sunset.svg) and [heading](assets/result/heading.svg) frame five hand-lettered statistics. When updating a value, change the summary, the text inside its `dd` and the matching SVG digit references. The ink appears once on scroll. Without JavaScript or with reduced motion, the drawing is already complete.
+- The Overview heading uses [white marker strokes](assets/studies/overview.svg). The lettering draws once, then `overviewPass` in `assets/studies/motion.js` moves the letters in pairs over 18 frames. The paragraph stays in normal flow.
 
 ## Notebook line work
 
 [The editable SVG](assets/studies/linework.svg) contains the portrait, front view, profile, colour model and palette on one transparent drawing surface. The original PNGs remain as references. The page embeds the SVG directly so the drawing stays visible without JavaScript and every stroke is available in the DOM.
 
-Edit `assets/studies/linework.svg` and run `node scripts/sync-studies.mjs` to refresh the copy in `index.html`. Run with `--check` to verify the two copies match.
+The notebook artwork lives in `assets/studies/`. Edit `title.svg` for the marker lettering, `linework.svg` for the model sheet, `eras.svg` for the five colour studies and `margins.svg` for the annotations. Run `node scripts/sync-studies.mjs` to refresh the inline copies in `index.html`. Run with `--check` to verify they match.
 
 - Use `#study-lines [data-layer="front"] [data-part="eyes"]` for the front view's eyes. The other layers are `head-study`, `profile`, `model` and `palette`.
 - Each `[data-stroke]` is one continuous path with a stable ID and `pathLength="1"`. Select a pass with `ink`, `construction`, `hatch`, `swatch` or `accent`. To animate a new hatch, group the strokes under `[data-slot="hatch"] > [data-part]`.
@@ -25,7 +31,9 @@ Edit `assets/studies/linework.svg` and run `node scripts/sync-studies.mjs` to re
 
 [Open the animated drawing](https://kratoszeuskyragnorek-eng.github.io/character-evolution/#study-lines). The playback code lives in `assets/studies/motion.js`. Timings are in frames at 12 frames per second. The one-time drawing and colour pass runs on entry. The 96-frame sequence alternates pencil drawings and adds short bursts of hatching, marker swipes and silhouettes. Edit the timing list in `makeScene` alongside the corresponding `accent-*` groups in the SVG.
 
-Leaving the drawing resets it for the next visit. Opening the gallery or hiding the tab suspends playback. Reduced motion and data saving keep the finished drawing still. The paper grain in `fibres.svg` is a static overlay.
+The [title and notebook](https://kratoszeuskyragnorek-eng.github.io/character-evolution/#character) draw once per page load. Returning to a section keeps it complete and resumes the small pencil variations. Opening the gallery or hiding the tab suspends playback. Reduced motion and data saving keep the finished drawing still.
+
+The three numbers in `data-pen` control the start frame, the spread of stroke starts and the duration of a stroke. Each absolute SVG `M` starts a new stroke. The notes use handwritten centre lines from `handwriting.js` with SVG text as a fallback. The notebook and sheet images supply the paper texture. Their ruling lives in the matching inline SVG overlays in `index.html`.
 
 ## Adding motion
 

@@ -1,10 +1,15 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-// Keep both SVGs editable as files and their strokes accessible in the DOM.
+// Keep the artwork editable as files and its strokes accessible in the DOM.
 const page = new URL('../index.html', import.meta.url)
 const html = readFileSync(page, 'utf8')
 let updated = html
-for (const [id, file] of [['study-lines', 'linework'], ['era-studies', 'eras']]) {
+const drawings = [
+  ['overview-title', 'overview'],
+  ['study-title', 'title'], ['study-lines', 'linework'],
+  ['era-studies', 'eras'], ['margin-notes', 'margins']
+]
+for (const [id, file] of drawings) {
   const svg = readFileSync(new URL('../assets/studies/' + file + '.svg', import.meta.url), 'utf8').trim()
   const start = '    <!-- ' + id + ':start -->\n'
   const end = '    <!-- ' + id + ':end -->'

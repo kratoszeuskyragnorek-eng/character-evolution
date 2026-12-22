@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 150" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <defs>
+    <g id="swipe" stroke="currentColor">
+      <path d="M8 6L1 46L17 4L12 47L25 6L21 45L36 5L31 43" stroke-width="9"/>
+      <path d="M9 0L-4 48M17 2L8 44M22 1L12 52M28 3L22 48M36 8L30 49M43 3L36 40M9 12L3 41" stroke-width="2.7"/>
+      <path d="M2 5L-5 34M21 -1L13 44M44 9L35 48M26 50L35 6" stroke-width="1.2"/>
+      <path d="M5 38L11 9M12 49L16 24M35 5L28 34M26 10L24 25M32 46L34 32" stroke="#fff9eb" opacity=".38" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <use href="#swipe" color="#ffb238" transform="translate(18 70) rotate(-4)"/>
+  <use href="#swipe" color="#f36a43" transform="translate(76 64) rotate(2)"/>
+  <use href="#swipe" color="#d7376b" transform="translate(128 65) rotate(-2)"/>
+  <use href="#swipe" color="#842c9f" transform="translate(186 63) rotate(5)"/>
+  <use href="#swipe" color="#482892" transform="translate(239 64) rotate(-2)"/>
+  <use href="#swipe" color="#172053" transform="translate(296 62) rotate(1)"/>
+  <g stroke="#292424">
+    <path d="M94 51Q144 47 238 48M135 54Q196 48 256 49M320 10L303 42L336 20L299 24L329 42Z" stroke-width="2.6"/>
+    <path d="M319 8L302 39M346 48L357 25L361 51L342 34L367 35ZM61 29L76 42M46 42L65 49" stroke-width="2"/>
+  </g>
+</svg>

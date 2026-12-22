@@ -17,9 +17,9 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/bangers.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/geologica.woff2">
-  <link rel="stylesheet" href="case.css?v=9">
-  <script defer src="case.js?v=2"></script>
-  <script type="module" src="assets/studies/motion.js?v=8"></script>
+  <link rel="stylesheet" href="case.css?v=23">
+  <script defer src="case.js?v=9"></script>
+  <script type="module" src="assets/studies/motion.js?v=10"></script>
 </head>
 <body>
 <a href="#film" class="skip">Skip to film</a>
@@ -30,7 +30,61 @@
       <img src="assets/florida.png" fetchpriority="high" width="2065" height="1828" alt="Somewhere in Florida, 2016. A pink city skyline framed by palm trees at dusk.">
     </div>
     <div class="intro">
-      <h2>Overview</h2>
+      <h2 id="overview-heading">
+        <span class="sr-only">Overview</span>
+    <!-- overview-title:start -->
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" id="overview-title" viewBox="-6 0 488 124" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round">
+      <title>Overview</title>
+      <!-- Broad white nib, followed by the broken lines at either edge. -->
+      <g data-letters="">
+        <g data-pen="0 2 4">
+          <path d="M51 31C34 23 14 77 25 88C41 102 61 64 57 40Q55 28 46 31"/>
+          <path d="M19 89C10 74 26 30 44 24M30 81Q23 64 41 42M38 97Q56 92 64 60" stroke-width="2.5"/>
+          <path d="M21 64L27 46M52 77L59 58M46 30L37 34" stroke="#5b1630" stroke-width="1.3" opacity=".53"/>
+        </g>
+        <g data-pen="1 2 3">
+          <path d="M82 24L81 55L83 91Q98 62 117 21" stroke-width="16"/>
+          <path d="M74 20L72 63L77 98M89 33L88 65M92 92L118 44L125 23" stroke-width="2.4"/>
+          <path d="M78 32L78 50M100 55L89 78" stroke="#601a32" stroke-width="1.5" opacity=".5"/>
+        </g>
+        <g data-pen="2 2 3">
+          <path d="M168 29L137 32L123 91L156 86M129 62L157 57"/>
+          <path d="M131 26L151 25L173 22M139 38L164 34M114 94L119 70M122 99L151 93L160 92" stroke-width="2.4"/>
+          <path d="M130 53L135 37M132 90L148 87" stroke="#5b1630" stroke-width="1.3" opacity=".54"/>
+        </g>
+        <g data-pen="3 2 3">
+          <path d="M175 94L189 29M182 30C232 17 223 52 187 60Q203 75 211 94"/>
+          <path d="M166 97L180 32M190 43L184 79M195 53C216 46 217 30 201 34M202 94L182 62" stroke-width="2.5"/>
+          <path d="M182 77L177 89M215 31Q222 42 208 51" stroke="#601a32" stroke-width="1.25" opacity=".54"/>
+        </g>
+        <g data-pen="4 2 3">
+          <path d="M243 25Q239 55 241 89L256 65L278 22" stroke-width="16"/>
+          <path d="M234 22L231 62L234 93M247 60L251 29M252 88L274 49" stroke-width="2.6"/>
+          <path d="M237 37L236 57M258 67L249 80" stroke="#5b1630" stroke-width="1.3" opacity=".5"/>
+        </g>
+        <g data-pen="5 2 3">
+          <path d="M304 24L297 58L288 92" stroke-width="17"/>
+          <path d="M294 28L284 65M314 20L305 68L296 97" stroke-width="2.2"/>
+          <path d="M294 82L301 52" stroke="#601a32" stroke-width="1.2" opacity=".55"/>
+        </g>
+        <g data-pen="6 2 3">
+          <path d="M370 27L335 31L321 88L357 84M327 60L356 56"/>
+          <path d="M330 24L364 21M343 36L363 34M315 97L336 94L360 90M315 74L326 36" stroke-width="2.5"/>
+          <path d="M329 67L324 82M335 58L347 55" stroke="#5b1630" stroke-width="1.4" opacity=".56"/>
+        </g>
+        <g data-pen="7 2 3">
+          <path d="M391 23L383 90L420 33L414 89Q433 63 454 20" stroke-width="16"/>
+          <path d="M382 28L375 69L373 97M400 26L395 53M400 79L413 60M422 94L440 67L462 19" stroke-width="2.5"/>
+          <path d="M388 30L386 53M418 55L415 75M439 56L452 32" stroke="#5b1630" stroke-width="1.3" opacity=".55"/>
+        </g>
+      </g>
+      <g data-impact="" stroke-width="3.3" stroke-linecap="round">
+        <path opacity="0" d="M11 79L-2 71M8 90L-11 89M9 99L1 104"/>
+        <path opacity="0" d="M451 80L467 70M454 91L475 88M450 99L462 104"/>
+      </g>
+    </svg>
+    <!-- overview-title:end -->
+      </h2>
       <p>This animation is a visual tribute to XXXTENTACION, built around the emotional contrast of his image, music, and legacy. The project combines expressive character design, dynamic motion, and atmospheric visual storytelling to reflect the tension between vulnerability, chaos, and inner strength. Through stylized animation, dramatic pacing, and carefully selected visual details, the video captures the mood of an artist whose presence continues to resonate with a wide audience.</p>
     </div>
   </header>
@@ -41,32 +95,115 @@
     </video>
   </section>
 
-  <section id="scenes" aria-labelledby="scenes-heading">
-    <h2 id="scenes-heading">Scenes</h2>
-    <figure data-layer="ride" class="loop">
-      <video muted loop playsinline controls preload="none" aria-label="Driving through the city" poster="assets/film/ride.webp" src="assets/film/ride.mp4"></video>
-    </figure>
-    <figure data-layer="sunset" class="loop split">
-      <video muted loop playsinline controls preload="none" aria-label="Sunflowers and a car at sunset" poster="assets/film/sunset.webp" src="assets/film/sunset.mp4"></video>
-    </figure>
-    <figure data-layer="night-drive" class="loop">
-      <video muted loop playsinline controls preload="none" aria-label="A night drive under neon lights" poster="assets/film/night-drive.webp" src="assets/film/night-drive.mp4"></video>
-    </figure>
-    <figure data-layer="stage" class="loop split">
-      <video muted loop playsinline controls preload="none" aria-label="On stage and back in the studio" poster="assets/film/stage.webp" src="assets/film/stage.mp4"></video>
-    </figure>
-  </section>
-
   <section id="character" aria-labelledby="character-heading">
     <div class="study-heading">
-      <h2 id="character-heading">XXXTENTACION</h2>
+      <svg aria-hidden="true" class="heading-ruling" viewBox="0 0 1920 100" preserveAspectRatio="none">
+        <path data-pen="0 6 8" stroke="#6f8797" opacity=".25" d="M74 1H1882M74 21H1882M74 41H1882M74 61H1882M74 81H1882"/>
+        <path data-pen="0 0 7" stroke="#a76665" opacity=".42" d="M61 0V90"/>
+      </svg>
+      <h2 id="character-heading">
+        <span class="sr-only">XXXTENTACION</span>
+    <!-- study-title:start -->
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" id="study-title" viewBox="0 0 650 130" fill="none" stroke="#181415" stroke-linejoin="round">
+      <title>XXXTENTACION</title>
+      <!-- Three scraps, one strip of masking tape. -->
+      <g stroke="none">
+        <g data-scrap="0" transform="rotate(-5 108 62)">
+          <path fill="#442422" opacity=".16" d="M11 17L214 16L218 97L118 106L14 110Z"/>
+          <path fill="#edeae0" d="M7 14L27 15L37 12L56 14L60 13L96 15L122 13L156 15L184 13L211 14L215 41L212 46L214 56L211 78L216 95L188 96L179 94L111 102L79 101L62 104L34 102L13 106L15 86L11 77L13 50L8 32L11 26Z"/>
+          <path stroke="#bdbab1" opacity=".5" stroke-width="1.2" d="M12 38L213 35M14 59L212 56M12 80L214 77M23 15L26 104"/>
+          <path fill="#fff" opacity=".6" d="M49 16L59 13L72 100L63 102ZM146 17L158 15L151 95L147 95Z"/>
+        </g>
+        <g data-scrap="1" transform="rotate(3 126 60)">
+          <path fill="#a69d8f" opacity=".4" d="M85 9L161 12L158 115L90 112Z"/>
+          <path fill="#fffcf2" d="M81 7L120 5L122 7L160 6L157 103L159 111L116 109L112 111L84 108L86 67L83 57Z"/>
+          <path fill="#201d1c" d="M87 11L119 12L154 10L152 31L154 36L151 73L154 93L152 105L91 104L89 63L90 30Z"/>
+          <path stroke="#ece6d8" opacity=".38" stroke-width="1" d="M91 46L102 16M92 37L97 19M140 100L151 67M146 98L151 83M113 101L150 99M91 17L120 14"/>
+        </g>
+        <g data-scrap="2">
+          <path fill="#eac478" opacity=".66" d="M162 26L208 21L254 21L294 15L322 15L320 18L324 20L321 23L324 26L321 28L323 31L319 35L322 38L299 37L234 45L198 44L162 48L164 44L161 41L164 38L161 36L164 32Z"/>
+          <path stroke="#fff9dc" stroke-width="2" opacity=".55" d="M167 29L215 24L278 21L319 17M214 39L268 37"/>
+        </g>
+      </g>
+      <!-- The heavy strokes and the stray hairs of the marker share a pen pass. -->
+      <g data-letters="" stroke-width="14">
+        <g transform="rotate(-6 49 64)">
+          <path d="M27 29Q39 54 74 95M24 99Q46 60 75 28" stroke-width="17"/>
+          <path d="M17 95L39 66M66 27L80 15M28 42L19 24M48 75L72 104M41 78L24 105" stroke-width="2.4"/>
+          <path d="M32 37L46 58M71 32L55 52M41 73L33 86" stroke="#fff9ee" stroke-width="1.1" opacity=".45"/>
+        </g>
+        <g stroke="#fffaf0" transform="rotate(4 120 59)">
+          <path d="M101 25L118 56L142 92M143 24Q126 48 98 93" stroke-width="13"/>
+          <path d="M96 23L115 57L140 96M103 89L149 20M96 28L122 25M128 92L149 90M94 94L111 93M131 26L147 23" stroke-width="2.6"/>
+          <path d="M112 38L120 54M105 87L118 65M145 91L130 75" stroke="#332d28" stroke-width="1.6"/>
+        </g>
+        <g>
+          <path d="M176 22Q186 55 212 92M216 22L191 55L165 96" stroke-width="15"/>
+          <path d="M169 17L186 59M203 91L213 101M165 84L195 47L218 17M200 84L214 99" stroke-width="2.6"/>
+          <path d="M177 29L184 45M202 50L220 27M175 89L187 71" stroke="#fff9ee" opacity=".52" stroke-width="1.4"/>
+        </g>
+        <g>
+          <path d="M232 36Q255 32 275 34M256 33L246 94" stroke-width="16"/>
+          <path d="M227 31L267 29M263 39L257 70L252 97M238 88L247 48" stroke-width="2"/>
+        </g>
+        <g>
+          <path d="M316 30L289 34L280 86L310 82M283 60L308 57"/>
+          <path d="M276 91L288 31L319 25M296 36L286 79M277 94L302 90" stroke-width="2"/>
+        </g>
+        <g>
+          <path d="M323 93L331 30L351 84L361 22"/>
+          <path d="M316 96L324 35M339 29L351 71M356 88L361 59L367 20" stroke-width="2.4"/>
+        </g>
+        <g>
+          <path d="M370 32L413 29M393 30Q390 61 384 92" stroke-width="16"/>
+          <path d="M376 29L417 24M400 36L391 96M383 47L377 90" stroke-width="2"/>
+        </g>
+        <g>
+          <path d="M404 92L432 26L443 87M409 69L447 65" stroke-width="13"/>
+          <path d="M411 89L432 34M439 27L450 92M410 73L450 69" stroke-width="2.3"/>
+        </g>
+        <g>
+          <path d="M493 42C493 17 472 22 464 46C451 84 465 103 489 68" stroke-width="15"/>
+          <path d="M501 38C492 1 455 26 453 71Q452 101 477 89M476 35Q461 60 469 77" stroke-width="2.1"/>
+        </g>
+        <g>
+          <path d="M517 24L506 88" stroke-width="15"/>
+          <path d="M524 21L518 63M507 48L499 94" stroke-width="2.1"/>
+        </g>
+        <g>
+          <path d="M555 27C536 23 521 78 538 83C561 91 580 22 552 26" stroke-width="15"/>
+          <path d="M532 85C518 69 539 9 561 20M558 35C567 54 546 83 540 74M548 91L559 85L572 65" stroke-width="1.9"/>
+        </g>
+        <g>
+          <path d="M580 89L590 25L610 82L624 18" stroke-width="15"/>
+          <path d="M571 91L585 25M596 22L611 64M615 90L633 14M625 44L634 10" stroke-width="2"/>
+          <path d="M588 45L583 74M613 80L619 54" stroke="#fff9ee" opacity=".55" stroke-width="1.3"/>
+        </g>
+      </g>
+      <g data-flourish="" stroke-linecap="round">
+        <path d="M205 109Q292 95 436 98L607 94L554 100Q467 100 380 110" stroke="#df6529" stroke-width="4.3"/>
+        <path d="M222 112Q391 91 593 98M251 112L353 104L322 110" stroke="#ed8a38" stroke-width="1.7"/>
+        <path d="M605 105L620 97M612 111L631 98M626 112L637 103" stroke-width="2.3"/>
+      </g>
+    </svg>
+    <!-- study-title:end -->
+      </h2>
       <p>The goal was to recreate the artist’s most iconic looks and eras through animation to increase engagement and views on social media.</p>
     </div>
     <div class="sketchbook" role="img" aria-label="Character design notebook. Head studies, colour palette and three views of the model. Five reference photographs lead to the corresponding character designs from 2016 to 2018.">
     <div data-layer="notebook" class="layer" style="left:0cqw;top:8.10352cqw;width:100cqw;height:166.82292cqw">
-      <img alt="" loading="lazy" decoding="async" src="assets/studies/notebook.svg?v=3" style="inset:-0.55% 0 -9.79%;height:110.34%">
+      <img alt="" loading="lazy" decoding="async" src="assets/studies/notebook.svg?v=4" style="inset:-0.55% 0 -9.79%;height:110.34%">
+        <svg aria-hidden="true" class="book-ruling" viewBox="0 0 1920 3534.19" preserveAspectRatio="none" fill="none">
+          <path data-pen="0 9 9" opacity="0.25" d="M74 157.677L1882 157.977M74 221.677L1882 221.977M74 285.677L1882 285.977M74 349.677L1882 349.977M74 413.677L1882 413.977M74 477.677L1882 477.977M74 541.677L1882 541.977M74 605.677L1882 605.977M74 669.677L1882 669.977M74 733.677L1882 733.977M74 797.677L1882 797.977M74 861.677L1882 861.977M74 925.677L1882 925.977M74 989.677L1882 989.977M74 1053.68L1882 1053.98M74 1117.68L1882 1117.98M74 1181.68L1882 1181.98M74 1245.68L1882 1245.98M74 1309.68L1882 1309.98M74 1373.68L1882 1373.98M74 1437.68L1882 1437.98M74 1501.68L1882 1501.98M74 1565.68L1882 1565.98M74 1629.68L1882 1629.98M74 1693.68L1882 1693.98M74 1757.68L1882 1757.98M74 1821.68L1882 1821.98M74 1885.68L1882 1885.98M74 1949.68L1882 1949.98M74 2013.68L1882 2013.98M74 2077.68L1882 2077.98M74 2141.68L1882 2141.98M74 2205.68L1882 2205.98M74 2269.68L1882 2269.98M74 2333.68L1882 2333.98M74 2397.68L1882 2397.98M74 2461.68L1882 2461.98M74 2525.68L1882 2525.98M74 2589.68L1882 2589.98M74 2653.68L1882 2653.98M74 2717.68L1882 2717.98M74 2781.68L1882 2781.98M74 2845.68L1882 2845.98M74 2909.68L1882 2909.98M74 2973.68L1882 2973.98M74 3037.68L1882 3037.98M74 3101.68L1882 3101.98M74 3165.68L1882 3165.98M74 3229.68L1882 3229.98M74 3293.68L1882 3293.98M74 3357.68L1882 3357.98M74 3421.68L1882 3421.98" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke="#6F8797"/>
+          <path data-pen="0 0 16" opacity="0.42" d="M61 89.6766L61.4 3474.68" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="#A76665"/>
+        </svg>
       <div class="layer loose-pages">
-        <img class="flat-pages" alt="" loading="lazy" decoding="async" src="assets/studies/sheets.svg">
+        <img class="flat-pages" alt="" loading="lazy" decoding="async" src="assets/studies/sheets.svg?v=2">
+        <svg aria-hidden="true" class="sheet-ruling flat-pages" viewBox="0 348 1920 1248" preserveAspectRatio="none" fill="none">
+          <path data-pen="0 12 6" opacity="0.35" d="M70 482.677V1519.68M104 482.677V1519.68M138 482.677V1519.68M172 482.677V1519.68M206 482.677V1519.68M240 482.677V1519.68M274 482.677V1519.68M308 482.677V1519.68M342 482.677V1519.68M376 482.677V1519.68M410 482.677V1519.68M444 482.677V1519.68M478 482.677V1519.68M512 482.677V1519.68M546 482.677V1519.68M580 482.677V1519.68M614 482.677V1519.68M648 482.677V1519.68M682 482.677V1519.68M64 482.677H691M64 516.677H691M64 550.677H691M64 584.677H691M64 618.677H691M64 652.677H691M64 686.677H691M64 720.677H691M64 754.677H691M64 788.677H691M64 822.677H691M64 856.677H691M64 890.677H691M64 924.677H691M64 958.677H691M64 992.677H691M64 1026.68H691M64 1060.68H691M64 1094.68H691M64 1128.68H691M64 1162.68H691M64 1196.68H691M64 1230.68H691M64 1264.68H691M64 1298.68H691M64 1332.68H691M64 1366.68H691M64 1400.68H691M64 1434.68H691M64 1468.68H691M64 1502.68H691" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" stroke="#7B8F9E"/>
+          <path data-pen="1 12 7" opacity="0.36" d="M737 462.677H1865M737 501.677H1865M737 540.677H1865M737 579.677H1865M737 618.677H1865M737 657.677H1865M737 696.677H1865M737 735.677H1865M737 774.677H1865M737 813.677H1865M737 852.677H1865M737 891.677H1865M737 930.677H1865M737 969.677H1865M737 1008.68H1865M737 1047.68H1865M737 1086.68H1865M737 1125.68H1865M737 1164.68H1865M737 1203.68H1865M737 1242.68H1865M737 1281.68H1865M737 1320.68H1865M737 1359.68H1865M737 1398.68H1865M737 1437.68H1865M737 1476.68H1865" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round" stroke="#7590A4"/>
+          <path data-pen="0 0 8" opacity="0.26" d="M772 445.677L771.4 1484.68" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#AB706D"/>
+        </svg>
       </div>
     </div>
     <div class="paper-edge top"><img alt="" loading="lazy" decoding="async" src="assets/studies/tear-top.svg"></div>
@@ -2606,7 +2743,7 @@
     </svg>
     <!-- study-lines:end -->
     <div data-layer="guides" class="layer" style="left:40.98958cqw;top:33.93686cqw;width:54.58333cqw;height:47.39583cqw">
-<img alt="" loading="lazy" decoding="async" src="assets/studies/guides.svg">
+      <svg aria-hidden="true" class="fill" viewBox="0 0 1048 911" preserveAspectRatio="none"><path data-pen="6 8 6" d="M0 0.5H1048M0 131.5H1048M0 241.5H1048M0 507.5H1048M0 641.5H1048M0 796.5H1048M0 910.5H1048" stroke="black" opacity=".26"/></svg>
     </div>
     <div class="layer" id="photo-studies">
       <div data-layer="references" class="layer" style="left:5.98958cqw;top:2.48062cqw;width:87.5cqw;height:20.20833cqw">
@@ -4570,407 +4707,559 @@
       </g>
     </svg>
     <!-- era-studies:end -->
-    <div class="years" data-layer="years"><span>2016</span><span>2017</span><span>2017</span><span>2018</span><span>2018</span></div>
-    <span class="layer note sheet-note" style="left:80cqw;top:28.62436cqw;width:6.69837cqw;height:1.99106cqw">development</span>
-    <div data-layer="notes" class="layer" style="left:0cqw;top:8.10352cqw;width:100cqw;height:166.82292cqw">
-      <div class="layer sheet-note centered" style="height:1.89911cqw;left:4.73854cqw;top:22.34375cqw;width:5.71667cqw">
-        <div style="flex:none;transform:rotate(4deg)">
-          <div class="relative" style="height:1.51042cqw;width:5.625cqw">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/collage-worn-masking-tape.svg">
-          </div>
-        </div>
-      </div>
-      <div class="layer sheet-note centered" style="height:2.11682cqw;left:90.98958cqw;top:19.85625cqw;width:5.95188cqw">
-        <div style="transform:rotate(-5deg);flex:none">
-          <div class="relative" style="height:1.61458cqw;width:5.83333cqw">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/collage-worn-masking-tape1.svg">
-          </div>
-        </div>
-      </div>
-      <div class="layer sheet-note centered" style="height:2.27359cqw;left:5.52135cqw;top:23.125cqw;width:5.77286cqw">
-        <div style="flex:none;transform:rotate(3deg)">
-          <p class="relative" style="font-family:Caveat;line-height:normal;opacity:0.8;color:#292727;font-size:1.5625cqw;white-space:nowrap">head study</p>
-        </div>
-      </div>
-      <div class="layer sheet-note centered" style="height:2.13703cqw;left:43.33333cqw;top:20.51875cqw;width:9.09568cqw">
-        <div style="transform:rotate(-1deg);flex:none">
-          <p class="relative" style="font-family:Caveat;line-height:normal;opacity:0.8;color:#292727;font-size:1.5625cqw;white-space:nowrap">rough + line work</p>
-        </div>
-      </div>
-      <div class="layer sheet-note centered" style="height:2.24339cqw;left:7.39896cqw;top:54.53125cqw;width:6.18625cqw">
-        <div style="flex:none;transform:rotate(3deg)">
-          <p class="relative" style="font-family:Caveat;line-height:normal;opacity:0.8;color:#292727;font-size:1.51042cqw;white-space:nowrap">colour notes</p>
-        </div>
-      </div>
-      <div class="layer sheet-note centered" style="height:2.2749cqw;left:69.41198cqw;top:75.72917cqw;width:10.06115cqw">
-        <div style="flex:none;transform:rotate(2deg)">
-          <p class="relative" style="font-family:Caveat;line-height:normal;opacity:0.8;color:#292727;font-size:1.51042cqw;white-space:nowrap">shape / proportions</p>
-        </div>
-      </div>
-      <div class="layer centered" style="height:3.00807cqw;left:7.41458cqw;top:157.96875cqw;width:16.16938cqw">
-        <div style="flex:none;transform:rotate(2deg)">
-          <p class="relative" style="font-family:Caveat;font-weight:700;line-height:normal;opacity:0.78;color:#292727;font-size:1.92708cqw;white-space:nowrap">from rough to character</p>
-        </div>
-      </div>
-      <div class="layer centered" style="height:2.64771cqw;left:81.77083cqw;top:157.81979cqw;width:8.82646cqw">
-        <div style="transform:rotate(-2deg);flex:none">
-          <p class="relative" style="font-family:Caveat;line-height:normal;opacity:0.72;color:#292727;font-size:1.875cqw;white-space:nowrap">2016 — 2018</p>
-        </div>
-      </div>
-      <div class="layer centered doodle" style="height:2.19531cqw;left:8.7cqw;top:12.65625cqw;width:5.08344cqw">
-        <div style="flex:none;transform:rotate(5deg)">
-          <p class="relative" style="font-family:Marker;line-height:normal;opacity:0.72;color:#292727;font-size:1.19792cqw;white-space:nowrap">STUDIES</p>
-        </div>
-      </div>
-      <div class="layer doodle" style="height:3.4375cqw;left:7.86458cqw;top:7.65625cqw;width:8.69792cqw">
-        <div class="layer" style="inset:-2.42% -0.96%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/ink-artist-xxx-marks.svg">
-        </div>
-      </div>
-      <div class="layer sheet-underlines" style="height:137.86458cqw;left:5.52083cqw;top:22.5cqw;width:87.5cqw">
-        <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/ink-loose-heading-underlines.svg">
-      </div>
-      <div class="layer sheet-note" style="height:4.20349cqw;left:14.63542cqw;top:22.98385cqw;width:2.66943cqw">
-        <div class="layer" style="inset:-0.9% -1.41% -3.13% -1.41%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/note-arrow-head-construction.svg">
-        </div>
-      </div>
-      <div class="layer sheet-note" style="height:3.23854cqw;left:15.78125cqw;top:55.35521cqw;width:1.87104cqw">
-        <div class="layer" style="inset:-1.17% -2.02% -3.22% -2.02%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/note-arrow-colour-palette.svg">
-        </div>
-      </div>
-      <div class="layer" style="height:2.23255cqw;left:0.41458cqw;top:20.43073cqw;width:3.22911cqw">
-        <div class="layer" style="inset:-0.99% -0.69%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/graphite-upper-left-edge-hatching.svg">
-        </div>
-      </div>
-      <div class="layer sheet-note" style="height:2.14698cqw;left:96.7526cqw;top:55.9901cqw;width:2.6401cqw">
-        <div class="layer" style="inset:-0.97% -0.79%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/graphite-model-sheet-side-hatching.svg">
-        </div>
-      </div>
-      <div class="layer" style="height:3.19724cqw;left:0.87031cqw;top:152.1974cqw;width:5.19891cqw">
-        <div class="layer" style="inset:-0.69% -0.43%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/graphite-notebook-lower-left-scuff.svg">
-        </div>
-      </div>
-      <div class="layer doodle" style="height:2.29432cqw;left:84.8349cqw;top:13.07656cqw;width:4.15943cqw">
-        <div class="layer" style="inset:-0.91% -0.5%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/graphite-notebook-header-scratch.svg">
-        </div>
-      </div>
-      <div class="layer doodle" style="height:3.95833cqw;left:90.72917cqw;top:12.86458cqw;width:3.75cqw">
-        <div class="layer" style="inset:-0.89% -0.94%">
-          <img class="fill" alt="" loading="lazy" decoding="async" src="assets/studies/pencil/ink-bare-branch-notebook-sketch.svg">
-        </div>
-      </div>
-    </div>
+    <!-- margin-notes:start -->
+    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" id="margin-notes" viewBox="0 0 1920 3203" fill="none" stroke="#292726" stroke-linecap="round" stroke-linejoin="round" text-anchor="middle">
+      <g id="header-marks" class="doodle">
+        <path transform="translate(149 145)" data-pen="2 7 3" opacity="0.86" d="M4.60006 11.6001L49.6001 65.6001M48.6001 8.6001L1.60006 67.6001M63.6001 8.6001L106.6 61.6001M107.6 4.6001L61.6001 64.6001M123.6 5.6001L168.6 58.6001M166.6 1.6001L121.6 62.6001" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke="#222021"/>
+        <text data-pen="9 6 3" x="216" y="273" textLength="103" transform="rotate(5 216 273)" font-family="Marker" font-size="24">STUDIES</text>
+        <path transform="translate(1628 250)" data-pen="4 7 2" opacity="0.34" d="M2.24381 25.0705L13.0978 13.4929M52.7769 13.1963L59.27 6.27031M21.4371 13.8415L30.6088 4.05827M31.7752 30.8772L47.1186 14.5109M0.400001 30.0459L22.466 6.50879M29.2883 17.7854L45.5871 0.400001M23.8637 12.4303L30.594 5.2513M4.82878 41.6803L20.1253 25.364M37.853 25.4555L52.959 9.34241M22.7248 44.1914L43.0025 22.5618M58.746 43.1874L80.2614 20.2377M10.6717 26.6094L18.7555 17.9866M12.2443 38.0898L22.048 27.6324M41.1649 41.6545L61.5639 19.8955M18.2883 38.1833L31.5315 24.0573M4.04449 30.9782L19.0175 15.007M21.7293 43.6194L43.184 20.7343M46.753 42.4776L62.5646 25.6118M28.186 44.4507L38.6065 33.3355M63.8966 41.7519L70.113 35.1211M54.5035 31.1185L73.3812 10.9823M21.8684 30.0036L36.4669 14.4319M41.7821 25.2269L62.4501 3.181" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#292726"/>
+        <path transform="translate(1741 246)" data-pen="8 9 3" opacity="0.68" d="M34.6751 76.6751L37.6751 45.6751L37.4292 40.5112M37.4292 40.5112L36.768 26.6266M37.4292 40.5112L37.6751 40.6751M37.4292 40.5112L13.6751 24.6751M36.768 26.6266L35.6751 3.67512M36.768 26.6266L36.6751 26.6751M36.768 26.6266L59.6751 14.6751M13.6751 24.6751L6.6751 11.6751M13.6751 24.6751L0.675095 26.6751M59.6751 14.6751L67.6751 0.675116M59.6751 14.6751L71.6751 18.6751M37.6751 54.6751L60.6751 39.6751L72.6751 36.6751" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke="#312D2C"/>
+      </g>
+      <g id="edge-hatching">
+        <path transform="translate(7 392)" data-pen="0 7 3" opacity="0.47" d="M13.6462 42.6887L32.9282 22.1213M40.4115 31.3003L54.7468 16.0093M31.6957 15.9799L39.7369 7.40263M29.745 20.8711L38.2576 11.791M16.5151 19.1803L29.4859 5.34477M11.2977 31.624L21.0598 21.2111M28.9541 26.1117L51.7706 1.77412M5.42142 28.409L25.8544 6.61377M5.14124 36.3691L14.2309 26.6734M28.2366 25.636L36.5767 16.7399M29.1938 34.6412L45.4585 17.2922M0.425001 27.1572L15.7022 10.8615M16.7209 25.1495L33.808 6.92325M12.8183 31.4129L31.3478 11.6481M19.7016 23.3645L33.9736 8.14112M15.0792 24.6182L34.7765 3.6078M17.7294 19.5295L35.6398 0.425001M24.7266 36.6347L34.9747 25.7034M30.0694 35.3606L48.5617 15.6355M19.6575 31.1024L31.4713 18.501M23.2091 28.1403L38.4194 11.9161M2.061 24.6858L10.5135 15.6698M2.4414 40.1257L24.2124 16.9033M46.3878 24.2636L62.4236 7.15878M14.2336 43.2899L38.1467 17.7826M18.7217 18.3514L26.4414 10.117M32.145 36.8616L52.0051 15.6775M13.2838 36.4436L27.525 21.2529M26.9998 23.8485L38.6329 11.4399M36.9723 35.2803L51.6478 19.6265" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" stroke="#292726"/>
+      </g>
+      <g id="page-notes" class="sheet-note">
+        <g fill="#dccb9e" stroke="none" opacity=".42">
+          <path data-scrap="0" transform="rotate(4 145 448) translate(91 433)" d="M0 3L21.6 0L54 2L97.2 0L108 4L107 26L84.24 29L43.2 27L2 29Z"/>
+          <path data-scrap="2" transform="rotate(-5 1804 402) translate(1748 386)" d="M0 3L22.4 0L56 2L100.8 0L112 4L111 28L87.36 31L44.8 29L2 31Z"/>
+        </g>
+        <text data-pen="2 8 3" x="175" y="465" textLength="120" transform="rotate(2 175 465)">head study</text>
+        <path data-pen="12 0 4" transform="translate(106 436)" d="M0.650045 42.65L42.65 38.65L104.65 40.65L148.65 36.65" opacity=".72" stroke-width="1.5"/>
+        <g transform="translate(280 440)" stroke-width="1.6" opacity=".76">
+          <path data-pen="13 0 6" d="M1 4C68 -15 66 50 9 81"/>
+          <path data-pen="19 0 2" d="M11 74L9 81L16 83"/>
+        </g>
+        <text data-pen="5 11 3" x="957" y="422" textLength="202" transform="rotate(-1 957 422)">rough + line work</text>
+        <path data-pen="17 0 5" transform="translate(106 432)" d="M725.65 3.65001L836.65 1.65001L948.65 4.65001L1039.65 0.650012" opacity=".72" stroke-width="1.5"/>
+        <text data-pen="11 9 3" x="1599" y="417" textLength="147" transform="rotate(-2 1599 417)">development</text>
+        <text data-pen="19 8 3" x="209" y="1067" textLength="136" transform="rotate(2 209 1067)">colour notes</text>
+        <path data-pen="29 0 4" transform="translate(106 432)" d="M40.65 651.65L101.65 649.65L172.65 646.65" opacity=".72" stroke-width="1.5"/>
+        <g transform="translate(304 1060)" stroke-width="1.6" opacity=".76">
+          <path data-pen="28 0 6" d="M3 1C52 -3 46 35 1 63"/>
+          <path data-pen="34 0 2" d="M3 56L1 63L8 64"/>
+        </g>
+        <text data-pen="21 12 3" x="1465" y="1472" textLength="218" transform="rotate(1 1465 1472)">shape / proportions</text>
+        <path data-pen="34 0 4" transform="translate(106 432)" d="M1232.65 1056.65L1362.65 1053.65L1497.65 1056.65" opacity=".72" stroke-width="1.5"/>
+        <path transform="translate(1857 1074)" data-pen="21 8 2" opacity="0.43" d="M31.9478 36.3237L51.0897 15.9058M8.87566 23.2748L18.2893 13.2336M23.994 21.8089L34.8827 10.1943M5.28557 24.1236L12.8974 16.0044M13.7752 19.6254L22.3576 10.4708M32.2516 17.9166L38.5783 11.1682M34.0006 37.4213L46.597 23.9852M5.05972 36.7329L26.1979 14.1855M27.9759 31.9512L40.6078 18.4771M17.5942 32.8842L37.9662 11.1541M23.741 34.6333L35.5489 22.0383M11.3509 31.2293L21.5592 20.3403M19.2736 40.881L41.5645 17.104M30.5063 34.7948L44.6289 19.7307M2.58786 26.689L25.7477 1.98516M31.7356 24.3439L48.1053 6.88287M0.400001 36.9392L20.4609 15.5409M5.56777 20.0996L13.2953 11.8569M35.2024 23.8469L49.2081 8.90738M34.5163 32.0432L46.0918 19.6961M24.1838 37.4089L37.1834 23.5426M7.00156 33.2195L26.7302 12.1756M13.7141 20.8601L27.4123 6.24868M27.5615 25.3664L50.9675 0.400001M23.1598 28.4919L33.7573 17.188M12.8072 37.8954L34.204 15.0721M7.28617 37.364L21.276 22.4415M25.7909 35.2557L41.8329 18.1442M26.5048 22.9519L41.2 7.27704M17.4944 39.7728L37.6724 18.2496M28.8224 22.6314L46.8449 3.40735M34.1902 30.0268L48.0232 15.2716M17.6046 41.6217L38.7665 19.049" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="#292726"/>
+      </g>
+      <g id="era-dates" data-layer="years">
+        <g transform="translate(217 2860)"><text data-pen="0 4 2" textLength="65">2016</text></g>
+        <g transform="translate(588 2860)"><text data-pen="0 4 2" textLength="65">2017</text></g>
+        <g transform="translate(959 2860)"><text data-pen="0 4 2" textLength="65">2017</text></g>
+        <g transform="translate(1344 2860)"><text data-pen="0 4 2" textLength="65">2018</text></g>
+        <g transform="translate(1707 2860)"><text data-pen="0 4 2" textLength="65">2018</text></g>
+      </g>
+      <g id="footer-notes">
+        <path transform="translate(16 2922)" data-pen="0 10 2" opacity="0.33" d="M29.7457 27.5761L44.091 12.2745M21.9401 34.2609L45.8135 8.79589M77.439 41.0676L100.244 16.7418M13.8956 47.8749L33.4466 27.0204M28.7225 55.0661L44.1718 38.5868M78.0426 22.9593L99.1685 0.425001M14.541 24.5497L26.4955 11.7983M57.2544 36.5187L74.708 17.9016M79.2957 52.7194L94.9572 36.0138M47.9425 23.4843L59.3773 11.2872M15.4664 51.9822L38.1281 27.8096M75.014 24.5293L87.7818 10.9104M64.5095 31.5617L80.113 14.918M39.3719 36.5954L53.9268 21.0702M20.6532 43.1462L31.7382 31.3221M25.8684 46.8832L47.4715 23.84M19.0005 20.3359L35.757 2.46231M29.0913 43.4736L36.8916 35.1531M61.7996 25.074L84.6608 0.688734M11.6795 33.8576L33.7173 10.3506M16.431 21.9634L29.4762 8.04858M68.236 61.8125L89.6415 38.98M22.8062 41.2149L30.7744 32.7155M27.7214 24.7646L48.1708 2.95191M38.4663 60.5573L59.1541 38.4902M51.2831 34.9827L74.0365 10.7124M82.3125 24.0017L92.4011 13.2405M3.19317 22.1447L22.8283 1.20059M21.7947 19.709L31.7044 9.13875M58.3352 46.5644L77.2794 26.3574M75.1268 24.5863L86.446 12.5125M33.7009 21.9613L48.1437 6.5556M76.4928 58.0655L97.1018 36.0826M0.425001 35.0404L20.0927 14.0614M56.2503 50.4133L69.8196 35.9394M72.2074 28.6414L91.3378 8.23569M80.2329 55.9161L90.8075 44.6366" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" stroke="#292726"/>
+        <text data-pen="0 14 3" x="323" y="3058" textLength="364" transform="rotate(1 323 3058)" font-size="37">from rough to character</text>
+        <path data-pen="15 0 5" transform="translate(106 432)" d="M39.65 2645.65L204.65 2642.65L408.65 2647.65L574.65 2639.65" opacity=".72" stroke-width="1.5"/>
+        <text data-pen="5 9 3" x="1678" y="3057" textLength="190" transform="rotate(-2 1678 3057)" font-size="36">2016 — 2018</text>
+        <path data-pen="16 0 5" transform="translate(106 432)" d="M1461.65 2647.65L1557.65 2643.65L1680.65 2646.65" opacity=".72" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <!-- margin-notes:end -->
     </div>
   </section>
 
+  <div class="artbook">
   <section id="storyboard" aria-labelledby="board-heading">
-    <h2 id="board-heading">Storyboard</h2>
-    <div class="board sketches" data-gallery="Storyboard">
-      <a class="frame" data-layer="frame-01" href="assets/storyboard/01.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 1 of 16" src="assets/storyboard/01.webp"></a>
-      <a class="frame" data-layer="frame-02" href="assets/storyboard/02.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 2 of 16" src="assets/storyboard/02.webp"></a>
-      <a class="frame" data-layer="frame-03" href="assets/storyboard/03.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 3 of 16" src="assets/storyboard/03.webp"></a>
-      <a class="frame" data-layer="frame-04" href="assets/storyboard/04.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 4 of 16" src="assets/storyboard/04.webp"></a>
-      <a class="frame" data-layer="frame-05" href="assets/storyboard/05.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 5 of 16" src="assets/storyboard/05.webp"></a>
-      <a class="frame" data-layer="frame-06" href="assets/storyboard/06.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 6 of 16" src="assets/storyboard/06.webp"></a>
-      <a class="frame" data-layer="frame-07" href="assets/storyboard/07.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 7 of 16" src="assets/storyboard/07.webp"></a>
-      <a class="frame" data-layer="frame-08" href="assets/storyboard/08.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 8 of 16" src="assets/storyboard/08.webp"></a>
-      <a class="frame" data-layer="frame-09" href="assets/storyboard/09.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 9 of 16" src="assets/storyboard/09.webp"></a>
-      <a class="frame" data-layer="frame-10" href="assets/storyboard/10.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 10 of 16" src="assets/storyboard/10.webp"></a>
-      <a class="frame" data-layer="frame-11" href="assets/storyboard/11.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 11 of 16" src="assets/storyboard/11.webp"></a>
-      <a class="frame" data-layer="frame-12" href="assets/storyboard/12.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 12 of 16" src="assets/storyboard/12.webp"></a>
-      <a class="frame" data-layer="frame-13" href="assets/storyboard/13.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 13 of 16" src="assets/storyboard/13.webp"></a>
-      <a class="frame" data-layer="frame-14" href="assets/storyboard/14.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 14 of 16" src="assets/storyboard/14.webp"></a>
-      <a class="frame" data-layer="frame-15" href="assets/storyboard/15.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 15 of 16" src="assets/storyboard/15.webp"></a>
-      <a class="frame" data-layer="frame-16" href="assets/storyboard/16.png"><img loading="lazy" decoding="async" alt="Storyboard sketch 16 of 16" src="assets/storyboard/16.webp"></a>
+    <h2 id="board-heading"><img src="assets/storyboard/heading.svg" width="700" height="142" alt="Storyboard"></h2>
+    <div class="board-intro" aria-hidden="true">
+      <div class="fade-in">fade in</div>
+      <div class="colour-keys">colour keys</div>
     </div>
-    <div class="board colors" data-gallery="Colour studies">
-      <a class="frame" data-layer="frame-01" href="assets/color-keys/01.png"><img loading="lazy" decoding="async" alt="Colour study · The Florida skyline at dusk" src="assets/color-keys/01.webp"></a>
-      <a class="frame" data-layer="frame-02" href="assets/color-keys/02.png"><img loading="lazy" decoding="async" alt="Colour study · Opening titles in a violet studio" src="assets/color-keys/02.webp"></a>
-      <a class="frame" data-layer="frame-03" href="assets/color-keys/03.png"><img loading="lazy" decoding="async" alt="Colour study · Close-up of the artist" src="assets/color-keys/03.webp" style="height:111%;left:-.04%;top:-11%;width:100.08%"></a>
-      <a class="frame" data-layer="frame-04" href="assets/color-keys/04.png"><img loading="lazy" decoding="async" alt="Colour study · Riding past a city storefront" src="assets/color-keys/04.webp" style="height:100.07%;left:-5.91%;top:-.04%;width:117.05%"></a>
-      <a class="frame" data-layer="frame-05" href="assets/color-keys/05.png"><img loading="lazy" decoding="async" alt="Colour study · A field of sunflowers at sunset" src="assets/color-keys/05.webp"></a>
-      <a class="frame" data-layer="frame-06" href="assets/color-keys/06.png"><img loading="lazy" decoding="async" alt="Colour study · Running towards a sports car" src="assets/color-keys/06.webp"></a>
-      <a class="frame" data-layer="frame-07" href="assets/color-keys/07.png"><img loading="lazy" decoding="async" alt="Colour study · Profile in the passenger seat" src="assets/color-keys/07.webp" style="height:119.15%;left:-.05%;top:-7.45%;width:106.83%"></a>
-      <a class="frame" data-layer="frame-08" href="assets/color-keys/08.png"><img loading="lazy" decoding="async" alt="Colour study · The dashboard glowing purple" src="assets/color-keys/08.webp" style="height:100.06%;top:-.03%;width:105.15%"></a>
-      <a class="frame" data-layer="frame-09" href="assets/color-keys/09.png"><img loading="lazy" decoding="async" alt="Colour study · A performance at Rolling Loud" src="assets/color-keys/09.webp"></a>
-      <a class="frame" data-layer="frame-10" href="assets/color-keys/10.png"><img loading="lazy" decoding="async" alt="Colour study · A moment alone in the studio" src="assets/color-keys/10.webp"></a>
+    <div class="board" data-gallery="Storyboard">
+      <div class="scene">
+        <a class="frame" data-layer="frame-01" href="assets/color-keys/01.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · The Florida skyline at dusk" src="assets/color-keys/01.webp"></span>
+          <span class="print-note" aria-hidden="true">Florida at dusk</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="01"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/01.webp"></span>
+          <span class="draft" data-number="02"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/02.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-02" href="assets/color-keys/02.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · Opening titles in a violet studio" src="assets/color-keys/02.webp"></span>
+          <span class="print-note" aria-hidden="true">In the studio</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="03"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/03.webp"></span>
+          <span class="draft" data-number="04"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/04.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-03" href="assets/color-keys/03.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · Close-up of the artist" src="assets/color-keys/03.webp" style="height:111%;left:-.04%;top:-11%;width:100.08%"></span>
+          <span class="print-note" aria-hidden="true">Close-up</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="05"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/05.webp"></span>
+          <span class="draft" data-number="06"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/06.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-04" href="assets/color-keys/04.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · Palm trees along the city road" src="assets/color-keys/04.webp" style="height:100.07%;left:-5.91%;top:-.04%;width:117.05%"></span>
+          <span class="print-note" aria-hidden="true">City palms</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="07"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/07.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-05" href="assets/color-keys/05.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · A field of sunflowers at sunset" src="assets/color-keys/05.webp"></span>
+          <span class="print-note" aria-hidden="true">Sunflowers</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="08"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/08.webp"></span>
+          <span class="draft" data-number="09"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/09.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-06" href="assets/color-keys/06.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · Running towards a sports car" src="assets/color-keys/06.webp"></span>
+          <span class="print-note" aria-hidden="true">Run to the car</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="10"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/10.webp"></span>
+          <span class="draft" data-number="11"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/11.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-07" href="assets/color-keys/07.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · The driver in profile" src="assets/color-keys/07.webp" style="height:119.15%;left:-.05%;top:-7.45%;width:106.83%"></span>
+          <span class="print-note" aria-hidden="true">At the wheel</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="12"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/12.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-08" href="assets/color-keys/08.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · A night drive seen from the back seat" src="assets/color-keys/08.webp" style="height:100.06%;top:-.03%;width:105.15%"></span>
+          <span class="print-note" aria-hidden="true">Night drive</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="13"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/13.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-09" href="assets/color-keys/09.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · A performance at Rolling Loud" src="assets/color-keys/09.webp"></span>
+          <span class="print-note" aria-hidden="true">Rolling Loud</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="14"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/14.webp"></span>
+        </div>
+      </div>
+      <div class="scene">
+        <a class="frame" data-layer="frame-10" href="assets/color-keys/10.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Colour study · A moment alone in the studio" src="assets/color-keys/10.webp"></span>
+          <span class="print-note" aria-hidden="true">Back in the studio</span>
+        </a>
+        <div class="drafts" aria-hidden="true">
+          <span class="draft" data-number="15"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/15.webp"></span>
+          <span class="draft" data-number="16"><img loading="lazy" decoding="async" alt="" src="assets/storyboard/16.webp"></span>
+        </div>
+      </div>
+      <div class="board-rough" aria-hidden="true">
+        <img loading="lazy" decoding="async" src="assets/storyboard/14.webp" alt="" width="800" height="599">
+        rough sketch
+      </div>
+      <div class="fade-out" aria-hidden="true">fade out</div>
     </div>
   </section>
 
   <section id="process" aria-labelledby="process-heading">
-    <h2 id="process-heading">Post processing</h2>
-    <p>The animation was shaded and composited in After Effects, with glow, lens flares and vignetting added to create a cinematic effect.</p>
+    <h2 id="process-heading"><img src="assets/process/heading.svg" width="1040" height="142" alt="Post processing"></h2>
+    <p>Each shot starts in greyscale, then takes on colour and shading. In After&nbsp;Effects, glow, lens flares and vignettes guide the eye through the final frame.</p>
     <div class="process-grid" data-gallery="Post processing">
-      <h3>Base illustration</h3>
-      <h3>Base shading</h3>
-      <h3>Compositing</h3>
-      <img class="divider" loading="lazy" src="assets/process/divider.svg" alt="">
-      <img class="divider" loading="lazy" src="assets/process/divider.svg" alt="">
-      <a class="frame" data-layer="frame-01" href="assets/process/01-art.png"><img loading="lazy" decoding="async" alt="Base illustration · The Florida skyline at dusk" src="assets/process/01-art.webp"></a>
-      <a class="frame" data-layer="frame-02" href="assets/process/01-shading.png"><img loading="lazy" decoding="async" alt="Base shading · The Florida skyline at dusk" src="assets/process/01-shading.webp"></a>
-      <a class="frame" data-layer="frame-03" href="assets/process/01-composite.png"><img loading="lazy" decoding="async" alt="Compositing · The Florida skyline at dusk" src="assets/process/01-composite.webp"></a>
-      <a class="frame" data-layer="frame-04" href="assets/process/02-art.png"><img loading="lazy" decoding="async" alt="Base illustration · Opening titles in a violet studio" src="assets/process/02-art.webp"></a>
-      <a class="frame" data-layer="frame-05" href="assets/process/02-shading.png"><img loading="lazy" decoding="async" alt="Base shading · Opening titles in a violet studio" src="assets/process/02-shading.webp"></a>
-      <a class="frame" data-layer="frame-06" href="assets/process/02-composite.png"><img loading="lazy" decoding="async" alt="Compositing · Opening titles in a violet studio" src="assets/process/02-composite.webp"></a>
-      <a class="frame" data-layer="frame-07" href="assets/process/03-art.png"><img loading="lazy" decoding="async" alt="Base illustration · Riding past a city storefront" src="assets/process/03-art.webp"></a>
-      <a class="frame" data-layer="frame-08" href="assets/process/03-shading.png"><img loading="lazy" decoding="async" alt="Base shading · Riding past a city storefront" src="assets/process/03-shading.webp"></a>
-      <a class="frame" data-layer="frame-09" href="assets/process/03-composite.png"><img loading="lazy" decoding="async" alt="Compositing · Riding past a city storefront" src="assets/process/03-composite.webp"></a>
-      <a class="frame" data-layer="frame-10" href="assets/process/04-art.png"><img loading="lazy" decoding="async" alt="Base illustration · Running towards a sports car" src="assets/process/04-art.webp"></a>
-      <a class="frame" data-layer="frame-11" href="assets/process/04-shading.png"><img loading="lazy" decoding="async" alt="Base shading · Running towards a sports car" src="assets/process/04-shading.webp"></a>
-      <a class="frame" data-layer="frame-12" href="assets/process/04-composite.png"><img loading="lazy" decoding="async" alt="Compositing · Running towards a sports car" src="assets/process/04-composite.webp"></a>
-      <a class="frame" data-layer="frame-13" href="assets/process/05-art.png"><img loading="lazy" decoding="async" alt="Base illustration · The dashboard glowing purple" src="assets/process/05-art.webp"></a>
-      <a class="frame" data-layer="frame-14" href="assets/process/05-shading.png"><img loading="lazy" decoding="async" alt="Base shading · The dashboard glowing purple" src="assets/process/05-shading.webp"></a>
-      <a class="frame" data-layer="frame-15" href="assets/process/05-composite.png"><img loading="lazy" decoding="async" alt="Compositing · The dashboard glowing purple" src="assets/process/05-composite.webp"></a>
-      <a class="frame" data-layer="frame-16" href="assets/process/06-art.png"><img loading="lazy" decoding="async" alt="Base illustration · A performance at Rolling Loud" src="assets/process/06-art.webp"></a>
-      <a class="frame" data-layer="frame-17" href="assets/process/06-shading.png"><img loading="lazy" decoding="async" alt="Base shading · A performance at Rolling Loud" src="assets/process/06-shading.webp"></a>
-      <a class="frame" data-layer="frame-18" href="assets/process/06-composite.png"><img loading="lazy" decoding="async" alt="Compositing · A performance at Rolling Loud" src="assets/process/06-composite.webp"></a>
-      <a class="frame" data-layer="frame-19" href="assets/process/07-art.png"><img loading="lazy" decoding="async" alt="Base illustration · A moment alone in the studio" src="assets/process/07-art.webp"></a>
-      <a class="frame" data-layer="frame-20" href="assets/process/07-shading.png"><img loading="lazy" decoding="async" alt="Base shading · A moment alone in the studio" src="assets/process/07-shading.webp"></a>
-      <a class="frame" data-layer="frame-21" href="assets/process/07-composite.png"><img loading="lazy" decoding="async" alt="Compositing · A moment alone in the studio" src="assets/process/07-composite.webp"></a>
+      <div class="process-row" role="group" aria-label="The Florida skyline at dusk">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-01" href="assets/process/01-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · The Florida skyline at dusk" src="assets/process/01-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-02" href="assets/process/01-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · The Florida skyline at dusk" src="assets/process/01-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-03" href="assets/process/01-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · The Florida skyline at dusk" src="assets/process/01-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">Backlight on the skyline</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="Opening titles in a violet studio">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-04" href="assets/process/02-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · Opening titles in a violet studio" src="assets/process/02-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-05" href="assets/process/02-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · Opening titles in a violet studio" src="assets/process/02-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-06" href="assets/process/02-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · Opening titles in a violet studio" src="assets/process/02-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">A glow around the title</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="Riding past a city storefront">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-07" href="assets/process/03-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · Riding past a city storefront" src="assets/process/03-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-08" href="assets/process/03-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · Riding past a city storefront" src="assets/process/03-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-09" href="assets/process/03-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · Riding past a city storefront" src="assets/process/03-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">Soft edges frame the rider</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="Running towards a sports car">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-10" href="assets/process/04-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · Running towards a sports car" src="assets/process/04-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-11" href="assets/process/04-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · Running towards a sports car" src="assets/process/04-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-12" href="assets/process/04-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · Running towards a sports car" src="assets/process/04-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">Sun flare over the car</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="The dashboard glowing purple">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-13" href="assets/process/05-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · The dashboard glowing purple" src="assets/process/05-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-14" href="assets/process/05-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · The dashboard glowing purple" src="assets/process/05-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-15" href="assets/process/05-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · The dashboard glowing purple" src="assets/process/05-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">Neon across the dashboard</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="A performance at Rolling Loud">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-16" href="assets/process/06-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · A performance at Rolling Loud" src="assets/process/06-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-17" href="assets/process/06-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · A performance at Rolling Loud" src="assets/process/06-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-18" href="assets/process/06-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · A performance at Rolling Loud" src="assets/process/06-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">Stage lights from the left</span></span>
+        </a>
+      </div>
+      <div class="process-row" role="group" aria-label="A moment alone in the studio">
+        <div class="print-slot base">
+          <a class="frame" data-layer="frame-19" href="assets/process/07-art.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base illustration · A moment alone in the studio" src="assets/process/07-art.webp"></span>
+            <span class="print-note" data-stage="01"><span aria-hidden="true">Base illustration</span></span>
+          </a>
+        </div>
+        <div class="print-slot shading">
+          <a class="frame" data-layer="frame-20" href="assets/process/07-shading.png">
+            <span class="print-image"><img loading="lazy" decoding="async" alt="Base shading · A moment alone in the studio" src="assets/process/07-shading.webp"></span>
+            <span class="print-note" data-stage="02"><span aria-hidden="true">Base shading</span></span>
+          </a>
+        </div>
+        <a class="frame composite" data-layer="frame-21" href="assets/process/07-composite.png">
+          <span class="print-image"><img loading="lazy" decoding="async" alt="Final composite · A moment alone in the studio" src="assets/process/07-composite.webp"></span>
+          <span class="print-note" data-stage="03"><span aria-hidden="true">Final composite</span><span class="effect">A flash through the window</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section id="behind" aria-labelledby="behind-heading">
-    <h2 id="behind-heading">Behind the scenes</h2>
-    <div class="breakdown" data-gallery="Behind the scenes">
-      <a class="frame" data-layer="frame-01" href="assets/behind/01.png"><img loading="lazy" decoding="async" alt="Compositing layers · The Florida skyline at dusk" src="assets/behind/01.webp"></a>
-      <a class="frame" data-layer="frame-02" href="assets/behind/02.png"><img loading="lazy" decoding="async" alt="Compositing layers · Studio keyboard" src="assets/behind/02.webp"></a>
-      <a class="frame" data-layer="frame-03" href="assets/behind/03.png"><img loading="lazy" decoding="async" alt="Compositing layers · Close-up of the artist" src="assets/behind/03.webp"></a>
-      <a class="frame" data-layer="frame-04" href="assets/behind/04.png"><img loading="lazy" decoding="async" alt="Compositing layers · Riding past a city storefront" src="assets/behind/04.webp"></a>
-      <a class="frame" data-layer="frame-05" href="assets/behind/05.png"><img loading="lazy" decoding="async" alt="Compositing layers · A field of sunflowers at sunset" src="assets/behind/05.webp"></a>
-      <a class="frame" data-layer="frame-06" href="assets/behind/06.png"><img loading="lazy" decoding="async" alt="Compositing layers · The dashboard glowing purple" src="assets/behind/06.webp"></a>
-      <a class="frame" data-layer="frame-07" href="assets/behind/07.png"><img loading="lazy" decoding="async" alt="Compositing layers · A performance at Rolling Loud" src="assets/behind/07.webp"></a>
-      <a class="frame" data-layer="frame-08" href="assets/behind/08.png"><img loading="lazy" decoding="async" alt="Compositing layers · Stage effects" src="assets/behind/08.webp"></a>
-      <a class="frame" data-layer="frame-09" href="assets/behind/09.png"><img loading="lazy" decoding="async" alt="Compositing layers · A moment alone in the studio" src="assets/behind/09.webp"></a>
+    <h2 id="behind-heading"><img src="assets/behind/heading.svg" width="1180" height="142" alt="Behind the scenes"></h2>
+    <div class="tablet-layout">
+      <div class="path-sketch" aria-hidden="true">motion paths</div>
+      <div class="device tablet">
+        <span class="side-buttons" aria-hidden="true"></span>
+        <div class="screen">
+          <div class="tablet-bar">
+            <h3>Layer controls</h3>
+            <span>9 frames</span>
+          </div>
+          <div class="breakdown" data-gallery="Behind the scenes">
+            <a class="frame" data-layer="frame-01" href="assets/behind/01.png"><img loading="lazy" decoding="async" alt="Compositing layers · The Florida skyline at dusk" src="assets/behind/01.webp"></a>
+            <a class="frame" data-layer="frame-02" href="assets/behind/02.png"><img loading="lazy" decoding="async" alt="Compositing layers · Studio keyboard" src="assets/behind/02.webp"></a>
+            <a class="frame" data-layer="frame-03" href="assets/behind/03.png"><img loading="lazy" decoding="async" alt="Compositing layers · Close-up of the artist" src="assets/behind/03.webp"></a>
+            <a class="frame" data-layer="frame-04" href="assets/behind/04.png"><img loading="lazy" decoding="async" alt="Compositing layers · Riding past a city storefront" src="assets/behind/04.webp"></a>
+            <a class="frame" data-layer="frame-05" href="assets/behind/05.png"><img loading="lazy" decoding="async" alt="Compositing layers · A field of sunflowers at sunset" src="assets/behind/05.webp"></a>
+            <a class="frame" data-layer="frame-06" href="assets/behind/06.png"><img loading="lazy" decoding="async" alt="Compositing layers · The dashboard glowing purple" src="assets/behind/06.webp"></a>
+            <a class="frame" data-layer="frame-07" href="assets/behind/07.png"><img loading="lazy" decoding="async" alt="Compositing layers · A performance at Rolling Loud" src="assets/behind/07.webp"></a>
+            <a class="frame" data-layer="frame-08" href="assets/behind/08.png"><img loading="lazy" decoding="async" alt="Compositing layers · Stage effects" src="assets/behind/08.webp"></a>
+            <a class="frame" data-layer="frame-09" href="assets/behind/09.png"><img loading="lazy" decoding="async" alt="Compositing layers · A moment alone in the studio" src="assets/behind/09.webp"></a>
+          </div>
+          <div class="keyframes" aria-hidden="true"></div>
+        </div>
+      </div>
+      <img class="stylus" src="assets/behind/pencil.svg" width="36" height="660" loading="lazy" alt="">
     </div>
-    <figure data-layer="ride-breakdown" class="loop">
-      <video muted loop playsinline controls preload="none" aria-label="Building the city sequence layer by layer" poster="assets/film/ride-breakdown.webp" src="assets/film/ride-breakdown.mp4"></video>
-    </figure>
-    <figure data-layer="smoke-breakdown" class="loop">
-      <video muted loop playsinline controls preload="none" aria-label="Smoke, lighting and compositing breakdown" poster="assets/film/smoke-breakdown.webp" src="assets/film/smoke-breakdown.mp4"></video>
+    <figure class="loop">
+      <figcaption>Scene breakdowns</figcaption>
+      <div class="device phone">
+        <span class="side-buttons" aria-hidden="true"></span>
+        <div class="screen">
+          <div class="clip-track" aria-hidden="true"><i></i><i></i></div>
+          <div class="take" data-layer="ride-breakdown">
+            <div class="clip-title"><span>01</span> City ride</div>
+            <video muted playsinline controls preload="none" aria-label="Building the city sequence layer by layer" poster="assets/film/ride-breakdown.webp" src="assets/film/ride-breakdown.mp4"></video>
+          </div>
+          <div class="take" data-layer="smoke-breakdown">
+            <div class="clip-title"><span>02</span> Smoke &amp; light</div>
+            <video muted playsinline controls preload="none" aria-label="Smoke, lighting and compositing breakdown" poster="assets/film/smoke-breakdown.webp" src="assets/film/smoke-breakdown.mp4"></video>
+          </div>
+        </div>
+      </div>
     </figure>
   </section>
 
   <section id="illustrations" aria-labelledby="illustrations-heading">
-    <h2 id="illustrations-heading">Final illustration</h2>
-    <div class="final-grid" data-gallery="Final illustration">
-      <a class="frame" data-layer="frame-01" href="assets/illustrations/01.png"><img loading="lazy" decoding="async" alt="The Florida skyline at dusk" src="assets/illustrations/01.webp"></a>
-      <a class="frame" data-layer="frame-02" href="assets/illustrations/02.png"><img loading="lazy" decoding="async" alt="Opening titles in a violet studio" src="assets/illustrations/02.webp"></a>
-      <a class="frame" data-layer="frame-03" href="assets/illustrations/03.png"><img loading="lazy" decoding="async" alt="Close-up of the artist" src="assets/illustrations/03.webp"></a>
-      <a class="frame" data-layer="frame-04" href="assets/illustrations/04.png"><img loading="lazy" decoding="async" alt="Riding past a city storefront" src="assets/illustrations/04.webp"></a>
-      <a class="frame" data-layer="frame-05" href="assets/illustrations/05.png"><img loading="lazy" decoding="async" alt="A field of sunflowers at sunset" src="assets/illustrations/05.webp"></a>
-      <a class="frame" data-layer="frame-06" href="assets/illustrations/06.png"><img loading="lazy" decoding="async" alt="Running towards a sports car" src="assets/illustrations/06.webp"></a>
-      <a class="frame" data-layer="frame-07" href="assets/illustrations/07.png"><img loading="lazy" decoding="async" alt="Profile in the passenger seat" src="assets/illustrations/07.webp"></a>
-      <a class="frame" data-layer="frame-08" href="assets/illustrations/08.png"><img loading="lazy" decoding="async" alt="The dashboard glowing purple" src="assets/illustrations/08.webp"></a>
-      <a class="frame" data-layer="frame-09" href="assets/illustrations/09.png"><img loading="lazy" decoding="async" alt="A performance at Rolling Loud" src="assets/illustrations/09.webp"></a>
-      <a class="frame" data-layer="frame-10" href="assets/illustrations/10.png"><img loading="lazy" decoding="async" alt="A moment alone in the studio" src="assets/illustrations/10.webp"></a>
+    <h2 id="illustrations-heading">Final illustrations</h2>
+    <div class="print-deck" role="group" aria-label="Illustration prints">
+      <div class="prints" data-gallery="Final illustrations">
+        <figure class="deck-card" data-in="0.22" data-out="2.4" data-rate="0.85">
+          <a class="frame" data-layer="frame-01" href="assets/illustrations/01.png">
+            <img loading="lazy" decoding="async" alt="The Florida skyline at dusk" src="assets/illustrations/01.webp">
+          </a>
+          <figcaption>Florida <span>#01</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="11.22" data-out="15.85">
+          <a class="frame" data-layer="frame-02" href="assets/illustrations/02.png">
+            <img loading="lazy" decoding="async" alt="Opening titles in a violet studio" src="assets/illustrations/02.webp">
+          </a>
+          <figcaption>Opening titles <span>#02</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="20.8" data-out="21.88" data-rate="0.65">
+          <a class="frame" data-layer="frame-03" href="assets/illustrations/03.png">
+            <img loading="lazy" decoding="async" alt="Close-up of the artist" src="assets/illustrations/03.webp">
+          </a>
+          <figcaption>Close-up <span>#03</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="22.76" data-out="26.68">
+          <a class="frame" data-layer="frame-04" href="assets/illustrations/04.png">
+            <img loading="lazy" decoding="async" alt="Riding past a city storefront" src="assets/illustrations/04.webp">
+          </a>
+          <figcaption>City ride <span>#04</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="28.52" data-out="32.65" data-cover>
+          <a class="frame" data-layer="frame-05" href="assets/illustrations/05.png">
+            <img loading="lazy" decoding="async" alt="A field of sunflowers at sunset" src="assets/illustrations/05.webp">
+          </a>
+          <figcaption>Sunflowers <span>#05</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="34" data-out="37.78">
+          <a class="frame" data-layer="frame-06" href="assets/illustrations/06.png">
+            <img loading="lazy" decoding="async" alt="Running towards a sports car" src="assets/illustrations/06.webp">
+          </a>
+          <figcaption>Sunset <span>#06</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="38.8" data-out="42.22">
+          <a class="frame" data-layer="frame-07" href="assets/illustrations/07.png">
+            <img loading="lazy" decoding="async" alt="Profile in the passenger seat" src="assets/illustrations/07.webp">
+          </a>
+          <figcaption>Behind the wheel <span>#07</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="43.41" data-out="47.38">
+          <a class="frame" data-layer="frame-08" href="assets/illustrations/08.png">
+            <img loading="lazy" decoding="async" alt="The dashboard glowing purple" src="assets/illustrations/08.webp">
+          </a>
+          <figcaption>Night drive <span>#08</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="48.84" data-out="53.42">
+          <a class="frame" data-layer="frame-09" href="assets/illustrations/09.png">
+            <img loading="lazy" decoding="async" alt="A performance at Rolling Loud" src="assets/illustrations/09.webp">
+          </a>
+          <figcaption>Rolling Loud <span>#09</span></figcaption>
+        </figure>
+        <figure class="deck-card" data-in="57.86" data-out="62.2">
+          <a class="frame" data-layer="frame-10" href="assets/illustrations/10.png">
+            <img loading="lazy" decoding="async" alt="A moment alone in the studio" src="assets/illustrations/10.webp">
+          </a>
+          <figcaption>After the show <span>#10</span></figcaption>
+        </figure>
+      </div>
+      <div class="deck-controls" hidden>
+        <button type="button" class="back" aria-label="Previous print"></button>
+        <span aria-live="polite" aria-atomic="true"><span class="deck-count"></span> <b>/</b> 10</span>
+        <button type="button" class="forward" aria-label="Next print"></button>
+      </div>
     </div>
   </section>
 
   <section id="result" aria-labelledby="result-heading">
-    <div class="palms" aria-hidden="true">
-      <div class="layer contents" style="inset:60.93% -7.62% -16.94% -4.52%">
-        <div class="layer contents" style="inset:60.93% -7.62% -16.94% -4.52%">
-          <div class="layer" style="inset:79.51% 0 -1.64% 0">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/connected-lower-field.svg">
-          </div>
-          <div class="layer" style="inset:60.93% 92.47% 1.91% -4.52%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush01.svg">
-          </div>
-          <div class="layer" style="inset:70.22% 81.75% -2.46% 7.79%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush02.svg">
-          </div>
-          <div class="layer" style="inset:81.42% 75.64% -2.19% 17.63%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush03.svg">
-          </div>
-          <div class="layer" style="inset:89.34% 72.1% -4.64% 22.94%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush04.svg">
-          </div>
-          <div class="layer" style="inset:87.98% 67.05% -5.46% 27.28%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush05.svg">
-          </div>
-          <div class="layer" style="inset:74.32% 57.57% -8.2% 31.44%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush06.svg">
-          </div>
-          <div class="layer" style="inset:83.33% 52.79% -2.46% 41.01%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush07.svg">
-          </div>
-          <div class="layer" style="inset:81.97% 46.94% -6.56% 45.08%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush08.svg">
-          </div>
-          <div class="layer" style="inset:72.4% 36.76% -9.56% 51.2%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush01.svg">
-          </div>
-          <div class="layer" style="inset:82.24% 30.65% -2.46% 62.8%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush10.svg">
-          </div>
-          <div class="layer" style="inset:91.26% 27.1% -6.56% 67.94%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush04.svg">
-          </div>
-          <div class="layer" style="inset:93.44% 23.47% -9.84% 71.21%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush12.svg">
-          </div>
-          <div class="layer" style="inset:79.23% 10.98% -16.94% 76.79%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush13.svg">
-          </div>
-          <div class="layer" style="inset:73.5% 5.93% -2.46% 84.68%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush14.svg">
-          </div>
-          <div class="layer" style="inset:60.93% -7.62% -12.29% 90.97%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush15.svg">
-          </div>
-        </div>
-      </div>
-      <div class="layer contents" style="inset:28.96% 2.48% 3.83% 3.07%">
-        <div class="layer contents" style="inset:30.66% 81.78% 18.52% 3.07%" data-layer="palm-left-large">
-          <div class="layer" style="inset:48.42% 89.4% 18.52% 7.68%">
-            <div class="layer" style="inset:-8.27% -30.31%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:30.66% 89.08% 52.4% 8.12%">
-            <div class="layer" style="inset:-23.39% -45.7% -23.39% -45.83%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:39.37% 89.31% 52.67% 3.07%">
-            <div class="layer" style="inset:-51.53% -17.44% -51.52% -17.45%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:47.19% 89.4% 43.66% 4.76%">
-            <div class="layer" style="inset:-43.26% -21.97% -43.27% -21.98%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:43.51% 81.78% 50.21% 10.78%">
-            <div class="layer" style="inset:-67.49% -18.45% -67.48% -18.45%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:47.87% 85.27% 37.37% 10.69%">
-            <div class="layer" style="inset:-25.93% -30.79% -25.93% -30.74%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:58.74% 68.11% 6.01% 23.12%" data-layer="palm-left-small">
-          <div class="layer" style="inset:68.85% 71.72% 6.01% 27.81%">
-            <div class="layer" style="inset:-8.7% -150% -8.7% -150.03%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:58.74% 70.5% 31.15% 27.44%">
-            <div class="layer" style="inset:-25.68% -40.92% -25.68% -40.91%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:65.08% 72.45% 30.87% 23.12%">
-            <div class="layer" style="inset:-70.83% -21% -70.84% -21%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.4% 72.45% 22.68% 24.45%">
-            <div class="layer" style="inset:-34.48% -28.57%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:65.02% 68.11% 31.15% 27.72%">
-            <div class="layer" style="inset:-74.82% -22.34%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.11% 69.62% 24.04% 27.81%">
-            <div class="layer" style="inset:-39.91% -34.48%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower1.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:56.05% 19.35% 3.83% 68.44%" data-layer="palm-right-small">
-          <div class="layer" style="inset:69.95% 24.02% 3.83% 74.67%">
-            <div class="layer" style="inset:-8.86% -57.49% -8.86% -57.5%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:56.05% 25.4% 30.6% 71.2%">
-            <div class="layer" style="inset:-23.54% -29.91%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:64.81% 25.51% 30.6% 68.44%">
-            <div class="layer" style="inset:-71.66% -17.56% -71.51% -17.56%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:70.22% 25.51% 21.22% 70.26%">
-            <div class="layer" style="inset:-38.28% -25.13% -38.29% -25.13%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:62.54% 19.35% 30.6% 74.58%">
-            <div class="layer" style="inset:-49.8% -18.24% -49.82% -18.24%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.35% 20.83% 23.38% 74.67%">
-            <div class="layer" style="inset:-46.96% -24.62% -47.01% -24.62%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower2.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:28.96% 2.48% 22.95% 81.4%" data-layer="palm-right-large">
-          <div class="layer" style="inset:43.99% 9.12% 22.95% 89.28%">
-            <div class="layer" style="inset:-7.44% -49.77% -7.44% -49.78%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:28.96% 7.44% 55.74% 89.16%">
-            <div class="layer" style="inset:-25.9% -37.77% -25.9% -37.75%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:40.54% 10.72% 54.37% 81.4%">
-            <div class="layer" style="inset:-77.84% -16.3% -77.84% -16.29%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:44.54% 10.72% 39.62% 84.68%">
-            <div class="layer" style="inset:-25.01% -27.89% -25% -27.88%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:37.97% 2.48% 55.74% 89.46%">
-            <div class="layer" style="inset:-67.38% -17.04% -67.27% -17.03%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:44.54% 4.96% 44.26% 89.46%">
-            <div class="layer" style="inset:-36.59% -23.82% -36.6% -23.81%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower3.svg">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <img class="sunset" loading="lazy" src="assets/result/sunset.svg" alt="" width="1600" height="800">
     <div class="outcome">
-      <img class="shade" loading="lazy" src="assets/result/shade.svg" alt="">
-      <h2 id="result-heading">Result</h2>
-      <p>The published animation reached 172K views and received 32.4K likes, 5K saves, 3.6K reposts and 3.5K shares on Instagram.</p>
-      <dl>
-      <div data-layer="likes"><dt>Likes</dt><dd>32.4K</dd></div>
-      <div data-layer="saves"><dt>Saves</dt><dd>5K</dd></div>
-      <div data-layer="reposts"><dt>Reposts</dt><dd>3.6K</dd></div>
-      <div data-layer="shares"><dt>Shares</dt><dd>3.5K</dd></div>
-      <div data-layer="views"><dt>Views</dt><dd>172K</dd></div>
+      <h2 id="result-heading"><img src="assets/result/heading.svg" loading="lazy" width="490" height="142" alt="Result"></h2>
+      <p>The published animation reached 172K&nbsp;views and received 32.4K&nbsp;likes, 5K&nbsp;saves, 3.6K&nbsp;reposts and 3.5K&nbsp;shares on Instagram.</p>
+
+      <!-- Each number uses the same marker strokes, with the printed value available to screen readers. -->
+      <svg width="0" height="0" aria-hidden="true" class="marker-stamps">
+        <defs>
+          <g id="mark-1">
+            <path d="M4 36L31 15L28 88"/>
+            <path stroke-width="2.5" d="M2 25L33 2M42 22L37 90M18 86L21 48"/>
+            <path stroke="var(--fibre)" stroke-width="1.5" d="M27 67L27 36M10 28L19 20"/>
+          </g>
+          <g id="mark-2">
+            <path d="M8 36C7 8 56 1 49 34C45 56 14 64 6 84L58 82"/>
+            <path stroke-width="2.4" d="M1 22Q20 -8 48 7M59 21Q65 42 39 61M-1 75L30 48M17 94L52 90"/>
+            <path stroke="var(--fibre)" stroke-width="1.6" d="M10 27Q17 16 24 16M38 43L20 60M32 79L48 79"/>
+          </g>
+          <g id="mark-3">
+            <path d="M6 24C32 9 56 8 48 28C45 36 32 45 21 49C33 46 58 43 51 65C45 87 12 95 5 70"/>
+            <path stroke-width="2.5" d="M1 15Q29 -1 46 4M58 14Q63 27 47 39M59 49C74 78 35 104 11 92M15 40L28 36"/>
+            <path stroke="var(--fibre)" stroke-width="1.4" d="M17 20L33 15M56 59L51 70M18 80L26 82"/>
+          </g>
+          <g id="mark-4">
+            <path d="M35 10L6 62L64 58M51 25L49 91"/>
+            <path stroke-width="2.3" d="M24 7L5 40M21 71L67 67M57 89L61 29M38 79L39 66"/>
+            <path stroke="var(--fibre)" stroke-width="1.5" d="M27 30L15 51M52 39L52 76"/>
+          </g>
+          <g id="mark-5">
+            <path d="M55 13L15 16L10 48C32 35 57 42 50 65C44 86 13 95 4 72"/>
+            <path stroke-width="2.4" d="M7 6L53 3M5 8L0 43M27 31Q59 26 61 54M54 81Q24 108 4 88"/>
+            <path stroke="var(--fibre)" stroke-width="1.6" d="M25 14L44 11M11 30L10 41M44 74L49 64"/>
+          </g>
+          <g id="mark-6">
+            <path d="M44 12C14 26 -6 76 21 85C45 92 64 55 43 48Q26 43 10 60"/>
+            <path stroke-width="2.4" d="M39 2Q5 21 0 52M6 88Q29 107 52 82M31 38Q60 30 63 58"/>
+            <path stroke="var(--fibre)" stroke-width="1.6" d="M30 18Q16 32 11 47M50 68L45 75"/>
+          </g>
+          <g id="mark-7">
+            <path d="M0 21L54 12Q30 49 17 89"/>
+            <path stroke-width="2.5" d="M2 10L40 3M7 86L23 43M57 26L39 59M28 92L32 75"/>
+            <path stroke="var(--fibre)" stroke-width="1.4" d="M8 20L25 16M43 32L29 59"/>
+          </g>
+          <g id="mark-k">
+            <path d="M13 10L9 90M58 13L12 53L57 87"/>
+            <path stroke-width="2.3" d="M1 77L5 9M24 14L22 32M32 21L53 4M43 64L61 80M19 72L43 92"/>
+            <path stroke="var(--fibre)" stroke-width="1.6" d="M12 32L10 70M46 20L31 36M29 70L47 82"/>
+          </g>
+          <path id="mark-dot" stroke-linecap="round" stroke-width="19" d="M7 84L8 80"/>
+        </defs>
+      </svg>
+
+      <dl class="results">
+        <div data-layer="views">
+          <svg class="orbit" viewBox="0 0 500 314" fill="none" aria-hidden="true">
+            <g stroke="#f5652a" stroke-linecap="round">
+              <path class="ring" pathLength="1" stroke-width="5" d="M366 44C223 3 6 60 17 171C28 290 266 305 397 242C562 164 464 6 257 30"/>
+              <path class="ring" pathLength="1" stroke-width="2.6" d="M318 32C169 6 8 91 24 188C45 299 345 322 452 198C518 121 416 25 279 24M485 128Q486 93 444 68M64 257Q27 236 15 205"/>
+              <path stroke-width="4" d="M45 77L20 64M64 57L48 39M79 44L76 33M447 228L471 244M433 241L447 269M416 255L422 276"/>
+            </g>
+            <g fill="#ffbb37" stroke="#29172a" stroke-width="3.7" stroke-linejoin="round">
+              <path d="M438 12Q436 56 403 61Q438 63 440 97Q444 65 473 57Q439 55 438 12Z"/>
+              <path d="M84 220Q77 257 47 260Q80 258 82 297Q86 260 111 256Q85 255 84 220Z"/>
+            </g>
+            <path stroke="#29172a" stroke-width="3.5" d="M475 22L481 48M492 32L465 38M27 272L38 293M22 288L45 275"/>
+          </svg>
+          <dt>
+            <svg viewBox="0 0 60 50" aria-hidden="true"><path d="M3 29Q27 -4 57 26Q30 52 3 29Z" fill="#fffbec"/><circle cx="30" cy="27" r="11" fill="#ffab23"/><path d="M12 14L7 9M24 10L22 3M36 9L38 2M48 13L53 7M30 25L29 29" stroke-width="4"/></svg>
+            Views
+          </dt>
+          <dd><span class="sr-only">172K</span>
+            <svg class="figure-ink" viewBox="0 0 275 104" aria-hidden="true">
+              <g transform="translate(15 1) skewX(-9)">
+                <use href="#mark-1"/><use href="#mark-7" x="48" y="1"/><use href="#mark-2" x="117"/><use href="#mark-k" x="188" y="-1"/>
+              </g>
+            </svg>
+          </dd>
+        </div>
+        <div data-layer="likes">
+          <dt>
+            <svg viewBox="0 0 60 50" aria-hidden="true"><path fill="#fa4972" d="M30 47C12 34 -2 23 5 11Q16 -3 30 14C44 -7 68 10 50 29Z"/><path stroke="#fff1d2" stroke-width="2.5" d="M9 22Q7 9 18 10"/><path stroke-width="2" d="M31 42L51 25M44 4L54 8M3 23L13 37"/></svg>
+            Likes
+          </dt>
+          <dd><span class="sr-only">32.4K</span>
+            <svg class="figure-ink" viewBox="0 0 324 104" aria-hidden="true">
+              <g transform="translate(21 1) skewX(-9)">
+                <use href="#mark-3"/><use href="#mark-2" x="67" y="2"/><use href="#mark-dot" x="135"/><use href="#mark-4" x="157" y="-2"/><use href="#mark-k" x="234"/>
+              </g>
+            </svg>
+          </dd>
+        </div>
+        <div data-layer="saves">
+          <dt>
+            <svg viewBox="0 0 60 50" aria-hidden="true"><path fill="#ffb628" d="M13 4L46 3L47 47L29 34L12 46Z"/><path stroke-width="2" d="M16 40L34 28M34 33L44 26M37 37L43 33M17 13L26 7M17 19L34 7M49 10L50 35"/></svg>
+            Saves
+          </dt>
+          <dd><span class="sr-only">5K</span>
+            <svg class="figure-ink" viewBox="0 0 158 104" aria-hidden="true">
+              <g transform="translate(20 2) skewX(-9)">
+                <use href="#mark-5"/><use href="#mark-k" x="68" y="-2"/>
+              </g>
+            </svg>
+          </dd>
+        </div>
+        <div data-layer="reposts">
+          <dt>
+            <svg viewBox="0 0 60 50" aria-hidden="true"><path stroke="#f88a26" stroke-width="9" d="M13 28L14 12L45 11M48 25L47 39L14 40"/><path d="M10 28L12 10L48 8M39 2L50 8L40 17M50 23L49 39L11 42M20 33L9 42L21 48"/></svg>
+            Reposts
+          </dt>
+          <dd><span class="sr-only">3.6K</span>
+            <svg class="figure-ink" viewBox="0 0 247 104" aria-hidden="true">
+              <g transform="translate(21 2) skewX(-9)">
+                <use href="#mark-3"/><use href="#mark-dot" x="66"/><use href="#mark-6" x="89" y="-1"/><use href="#mark-k" x="157" y="-1"/>
+              </g>
+            </svg>
+          </dd>
+        </div>
+        <div data-layer="shares">
+          <dt>
+            <svg viewBox="0 0 60 50" aria-hidden="true"><path fill="#ff8756" d="M3 16L56 3L37 47L27 34L17 43L18 26Z"/><path d="M17 27L53 6L24 30L28 35M17 42L24 30M29 14L14 18" stroke-width="2.5"/></svg>
+            Shares
+          </dt>
+          <dd><span class="sr-only">3.5K</span>
+            <svg class="figure-ink" viewBox="0 0 247 104" aria-hidden="true">
+              <g transform="translate(21 2) skewX(-9)">
+                <use href="#mark-3"/><use href="#mark-dot" x="66"/><use href="#mark-5" x="89" y="1"/><use href="#mark-k" x="157" y="-2"/>
+              </g>
+            </svg>
+          </dd>
+        </div>
       </dl>
     </div>
   </section>
+  </div>
 </main>
 
 <dialog id="viewer" aria-label="Enlarged artwork">

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="76" viewBox="0 0 64 76">
+  <defs>
+    <radialGradient id="hole" cx=".28" cy=".2" r=".75">
+      <stop stop-color="#14100f"/><stop offset=".76" stop-color="#403931"/><stop offset=".92" stop-color="#716a5f"/><stop offset="1" stop-color="#ab9e8d"/>
+    </radialGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#1f1d1b"/><stop offset=".18" stop-color="#5a5650"/><stop offset=".3" stop-color="#9f9b94"/>
+      <stop offset=".41" stop-color="#575553"/><stop offset=".65" stop-color="#191817"/><stop offset="1" stop-color="#383433"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-90%" width="180%" height="300%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <path id="loop" d="M-5 28C4 22 30 23 37 37Q39 40 38 42"/>
+  </defs>
+  <ellipse cx="38" cy="41" rx="11" ry="10" fill="#fffffb" stroke="#bcae97" stroke-width="1"/>
+  <ellipse cx="38" cy="40" rx="10.6" ry="9.5" fill="url(#hole)"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#loop" stroke="#4d3627" stroke-width="9" opacity=".38" transform="translate(-1 6)" filter="url(#blur)"/>
+    <use href="#loop" stroke="#211f1e" stroke-width="7.5"/>
+    <use href="#loop" stroke="url(#steel)" stroke-width="6.6"/>
+    <path d="M-3 25Q14 19 29 28" stroke="#bbb6aa" stroke-width="1.2"/>
+    <path d="M35 32Q39 36 39 40" stroke="#a29f98" stroke-width="1.2"/>
+  </g>
+</svg>

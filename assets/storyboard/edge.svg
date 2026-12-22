@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" preserveAspectRatio="none">
+  <defs>
+    <path id="edge" d="M-1 16L26 14L32 16L49 14L55 15L86 13L93 15L110 14L124 16L144 13L155 14L162 10L169 13L191 12L203 15L220 10L247 13L254 11L301 14L308 9L310 12L330 9L364 11L402 10L405 12L422 11L433 15L448 12L462 15L506 12L529 14L533 10L556 14L576 12L585 9L597 11L611 11L616 8L634 11L663 9L693 12L712 7L721 10L739 8L742 11L756 12L792 8L808 11L815 9L834 14L851 12L860 14L868 12L899 16L906 13L938 15L961 10L969 12L999 10L1012 12L1021 11L1028 15L1044 13L1059 14L1080 9L1083 11L1112 8L1127 12L1165 9L1184 14L1201 11V36H-1Z"/>
+    <filter id="soft" x="-5%" y="-50%" width="110%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect y="20" width="1200" height="12" fill="white"/>
+  <use href="#edge" fill="white"/>
+  <use href="#edge" fill="#795539" opacity=".36" transform="translate(0 3)" filter="url(#soft)"/>
+  <use href="#edge" fill="#e1d7c8" stroke="#fffefb" stroke-width="2.3"/>
+  <use href="#edge" fill="white" transform="translate(0 2.8)"/>
+</svg>

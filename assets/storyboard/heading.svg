@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 142" fill="none" stroke="#1b1719" stroke-linejoin="round">
+  <title>Storyboard</title>
+  <!-- Marker, with the dry strokes along the sides of the nib. -->
+  <g transform="translate(14 6) skewX(-10)" stroke-width="15">
+    <g transform="translate(0 0)">
+      <path d="M92 36C90 11 47 30 55 48C61 60 91 56 85 76C78 97 48 101 44 79"/>
+      <path d="M45 51C36 30 75 4 94 22M95 37L99 29M56 50C60 55 83 54 88 71M38 85Q50 119 86 90M82 58L70 53" stroke-width="2.3"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M50 46Q49 36 61 29M69 93L77 87"/>
+    </g>
+    <g transform="translate(7 0)">
+      <path d="M98 30L153 24M127 28L122 95"/>
+      <path d="M101 20L145 16M118 33L111 90M131 73L134 41M117 97L128 96" stroke-width="2"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M123 42L119 76"/>
+    </g>
+    <g transform="translate(12 0)">
+      <path d="M180 24C153 20 141 87 160 91C190 99 205 24 179 24"/>
+      <path d="M167 102Q147 103 143 84M142 76C140 47 159 14 178 15M204 44Q203 81 181 94" stroke-width="2.4"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M175 89Q189 76 192 51"/>
+    </g>
+    <g transform="translate(14 0)">
+      <path d="M219 23L215 95M211 30C273 9 265 57 220 63L258 98"/>
+      <path d="M206 89L209 43M223 68L254 90M247 20Q282 38 241 61M221 25L235 24M237 92L220 76" stroke-width="2.2"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M216 39L214 54"/>
+    </g>
+    <g transform="translate(23 0)">
+      <path d="M265 21L290 62L315 18M289 55L284 95"/>
+      <path d="M257 27L277 61M276 91L280 65M294 69L293 90M304 56L321 24" stroke-width="2.6"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M275 41L288 61"/>
+    </g>
+    <g transform="translate(23 0)">
+      <path d="M336 20L330 94M327 28C384 6 385 48 333 56C389 43 377 96 326 90"/>
+      <path d="M320 84L325 47M347 15Q390 10 372 42M343 65L361 59M375 65Q380 88 352 96M328 100L343 99" stroke-width="2.3"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M333 42L329 77"/>
+    </g>
+    <g transform="translate(32 0)">
+      <path d="M411 22C389 16 369 84 391 90C419 98 439 21 410 22"/>
+      <path d="M372 78Q371 34 398 17M420 15C443 19 434 67 418 85M408 89L392 99" stroke-width="2"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M380 72L384 56"/>
+    </g>
+    <g transform="translate(38 0)">
+      <path d="M437 94L463 22L474 94M433 71L480 66"/>
+      <path d="M428 89L455 20M472 24L480 55M484 90L480 67M442 94L450 74" stroke-width="2.4"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M466 27L470 54"/>
+    </g>
+    <g transform="translate(41 0)">
+      <path d="M500 20L496 91M494 26C551 8 543 50 502 58L535 92"/>
+      <path d="M487 87L489 48M516 16L498 17M545 35Q544 50 525 57M519 68L541 88M503 76L504 95" stroke-width="2"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M499 41L498 70"/>
+    </g>
+    <g transform="translate(44 0)">
+      <path d="M557 18L551 95M548 24C617 10 598 87 547 89"/>
+      <path d="M543 79L546 37M573 15C618 16 601 84 569 92M566 38L562 66M546 99L565 95" stroke-width="2.1"/>
+      <path stroke="#fff9ee" stroke-width="1.5" opacity=".58" d="M572 84L583 72"/>
+    </g>
+  </g>
+  <g transform="scale(1.09 1)" stroke="#e96232" stroke-linecap="round">
+    <path d="M57 124Q218 109 501 114L586 117Q395 111 240 130" stroke-width="5.6"/>
+    <path d="M83 129Q260 110 580 120M188 115L270 111M568 121Q401 118 206 134L373 117M112 123L31 130" stroke-width="1.8"/>
+    <path d="M20 70L1 66M29 56L6 40M44 39L29 16M606 71L636 61M608 56L632 31M597 40L605 14" stroke-width="5"/>
+  </g>
+  <path transform="translate(49 0)" d="M570 127L589 115M580 132L599 118M590 134L608 121" stroke-width="3" stroke-linecap="round"/>
+</svg>
