@@ -1,4 +1,5 @@
-import { atlas, cuts, flight, fronds, palms } from './motion-data.js'
+import { atlas, cuts, fronds, palms } from './motion-data.js?v=2'
+import { weather } from './weather.js'
 import { lettering } from './lettering.js'
 
 // One static frame is enough before the header enters view or when motion is off.
@@ -9,7 +10,7 @@ const units = pixels => (pixels / 19.2) + 'cqw'
 const percent = (pixels, size) => (100 * pixels / size).toFixed(5) + '%'
 const translate = (x, y, w, h) => 'translate(' + percent(x, w) + ', ' + percent(y, h) + ')'
 const texture = name => new URL('./' + name + '.webp', import.meta.url).href
-const textures = ['city', 'street', 'inlet', 'sunburst', 'sprites', 'fronds', 'bay', 'walk', 'junction']
+const textures = ['buildings', 'street', 'inlet', 'sunburst', 'coast', 'fronds', 'bay', 'walk', 'crossing']
 
 // Interpolate the sampled poses once. The browser runs the resulting keyframes
 // on its own timeline, with no requestAnimationFrame loop or scroll handler.
@@ -54,47 +55,14 @@ function compose(title) {
     })
     return el
   }
-  const sprite = name => plate(name, 'sprites', cuts[name], atlas)
+  const sprite = name => plate(name, 'coast', cuts[name], atlas)
   function loop(el, keys, seconds, phase = 0, options = {}) {
     animations.push([el, keys, {
       duration: seconds * 1000, delay: -phase * 1000, iterations: Infinity, ...options
     }])
   }
 
-  // Slide a feathered window past the trail, keeping the trail fixed in the sky.
-  const [left, , width, height, u, v] = cuts.trail
-  const reveal = box('contrail', cuts.trail)
-  const trail = plate('trail', 'sprites', [0, 0, width, height, u, v], atlas, reveal)
-  const jet = sprite('jet')
-  const tracks = []
-  const smoke = []
-  const anchor = []
-  for (const [t, x, y, angle] of flight) {
-    const offset = (t - 1) / 18
-    const transform = translate(x - 1047.44, y - 163.6, 36, 19) + ' rotate(' + (angle - 23.3) + 'deg)'
-    tracks.push({ offset, transform, opacity: Math.min(1, (t - 1) / 1.5, (12 - t) / 2) })
-    const shift = x - left - width - 7
-    smoke.push({ offset, transform: translate(shift, 0, width, 1), opacity: Math.min(1, (t - 1) / 2) })
-    anchor.push({ offset, transform: translate(-shift, 0, width, 1) })
-  }
-  tracks.push({ ...tracks.at(-1), offset: 1 })
-  smoke.push({ ...smoke.at(-1), offset: .86, opacity: 0 }, { ...smoke[0], offset: 1 })
-  anchor.push({ ...anchor.at(-1), offset: .86 }, { ...anchor[0], offset: 1 })
-  loop(reveal, smoke, 18, 5)
-  loop(trail, anchor, 18, 5)
-  loop(jet, tracks, 18, 5)
-
-  // Each cloud bank has its own drift rate. The edge clouds include overscan.
-  const drift = { cloudH: 4.72, cloudG: 0, cloudF: 5.89, cloudE: 3.22,
-    cloudD: 9.32, cloudC: 7.8, cloudB: 8.4, cloudA: 2.96 }
-  for (const [name, speed] of Object.entries(drift)) {
-    const el = sprite(name)
-    if (!speed) continue
-    const distance = speed * 7
-    loop(el, [-1, 1].map(side => ({
-      transform: translate(side * distance, 0, cuts[name][2], 1)
-    })), 21, 10.5, { direction: 'alternate', easing: 'ease-in-out' })
-  }
+  const wind = weather(box, stage)
   sprite('sun')
   plate('inlet', 'inlet', [0, 570, 1920, 160])
   // Only the visible water moves. The last eight source frames are blended
@@ -111,15 +79,16 @@ function compose(title) {
     const route = [start, end].map(left => translate(left - x, 0, width, 1))
     loop(sprite(name), { transform: route }, (end - start) / speed, (x - start) / speed)
   }
-  plate('skyline', 'city', [0, 156, 1920, 924])
+  plate('skyline', 'buildings', [0, 156, 1920, 646])
+  wind.plant()
 
   // The signal and the two waves of traffic share time in the source comp.
   // Repeat the first junction sequence, adding an amber return to red.
   const period = 9
   const phase = 5.4
-  const junction = (name, rect) => plate(name, 'junction', rect, [608, 254])
+  const junction = (name, rect) => plate(name, 'crossing', rect, [608, 353])
   const signal = (name, column, stops) => {
-    const lamp = junction(name, [902, 826, 136, 145, 8 + 152 * column, 8])
+    const lamp = junction(name, [910, 836, 116, 244, 8 + 132 * column, 8])
     if (stops) loop(lamp, stops.map(([time, opacity]) =>
       ({ offset: time / period, opacity })), period, phase)
   }
@@ -150,7 +119,7 @@ function compose(title) {
   const leader = [830,832,840,853,873,900,933,971,1011,1048,1080,1106,1126,1140,1149,1155,1156]
   const follower = [830,831,835,841,851,865,883,906,935,970,1010,1052,1090,1121,1141,1153,1156]
   function drive(id, start, end, samples, y, width, height, u) {
-    const car = junction('car-' + id, [-width / 2, y, width, height, u, 169])
+    const car = junction('car-' + id, [-width / 2, y, width, height, u, 268])
     const key = (time, x, opacity) => ({
       offset: time / period, transform: translate(x, 0, width, 1), opacity
     })
@@ -235,7 +204,9 @@ function compose(title) {
     }), 12, 2)
   }
   cover.append(stage)
-  return animations.map(([el, keys, settings]) => el.animate(keys, settings))
+  const players = animations.map(([el, keys, settings]) => el.animate(keys, settings))
+  wind.mount()
+  return [...players, wind]
 }
 
 if (cover && 'IntersectionObserver' in window && Element.prototype.animate) {
