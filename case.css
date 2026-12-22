@@ -529,6 +529,11 @@ video {
   filter: drop-shadow(-.08cqw .12cqw .08cqw #24130780);
 }
 .scene:nth-child(8) .frame::after { left: 7%; rotate: -8deg }
+
+.board:has(.preview) .scene:not(.preview) .print-image {
+  filter: grayscale(1) contrast(.82) brightness(.9);
+}
+
 /* The colour key and its single pencil study share the photograph's bounds.
    Keep the full 4:3 drawing on paper within the 16:9 print. */
 .draft {
@@ -553,6 +558,7 @@ video {
   filter: brightness(.7) contrast(2.5);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .board .print-image { transition: filter .16s ease-out }
   /* Overscan just the blank margins of the folded sheet, never the sketch. */
   .paper-ready .preview .draft.ready::before {
     inset: -10% -7% -12%;
