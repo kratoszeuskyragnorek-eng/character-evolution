@@ -7,6 +7,7 @@ A static portfolio page by Lex Guardian. GitHub Pages serves the root of `main`.
 ## Page structure
 
 - The Florida cover layers [vector lettering](assets/florida/title.svg) between the skyline and the palm fronds. [The title sequence](assets/florida/lettering.js) uses local frame numbers at 24 fps. Each `data-frames` pair sets the start and end of one handwritten stroke. After the last stroke, the masks come off and the page displays the original paths. Run `node scripts/sync-studies.mjs` after editing the SVG.
+- After the reveal, the letters in Florida jump in pairs at 12 fps, following the rhythm of Overview. The R and I uncover the date as they rise. A glint then crosses Somewhere in. The sequence repeats every five seconds while the cover is visible.
 - [The landscape](assets/florida/breeze.js) pauses offscreen. The sun flare follows pointer movement and the year reflects the light. The static cover uses the same SVG with a small mask for the foreground leaves.
 - [Wind and flight](assets/florida/weather.js) animates the [cloud outlines and two rows of trees](assets/florida/contours.js) at up to 30 fps. The aircraft travels 540 scene units in 55 seconds. Each section of its trail drifts, spreads and fades over 39 seconds.
 - `index.html` follows the published case. Each section has a permanent ID for deep linking.

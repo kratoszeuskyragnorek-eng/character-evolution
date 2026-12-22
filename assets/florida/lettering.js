@@ -1,5 +1,5 @@
-// The original 24 fps title runs once. Only the reveal needs JS updates.
-// In the resting pose the browser paints plain SVG outlines at screen resolution.
+// The original 24 fps reveal plays once. The settled title keeps its SVG
+// outlines, shared by the white face and the wine-coloured shadow.
 const limit = n => Math.max(0, Math.min(1, n))
 const smooth = t => t * t * (3 - 2 * t)
 const round = n => Math.round(n * 10000) / 10000
@@ -133,39 +133,139 @@ function block(svg) {
   }
 }
 
+// The paired takeoff, landing and smaller rebound follow the 12 fps Overview
+// lettering. The tighter space above FLORIDA calls for a shorter jump.
+const lift = [0, 0, 6, 12, 15, 15.5, 13, 8, 0, 0, 3.5, 4.5, 2.5, 0, 0]
+const stretch = [1, .94, 1.04, 1.02, 1.005, 1, 1, 1.025, .91, .978, 1.018, 1, 1, .98, 1]
+const clearance = [0, 0, 3, 7, 10, 11, 11, 11, 10, 8, 5, 3, 2, 1]
+
+function bounce(svg) {
+  const tagline = svg.querySelector('#fl-tagline')
+  const weave = svg.querySelector('#fl-weave path')
+  const resting = weave.getAttribute('d')
+  const letters = Array.from(svg.querySelector('#fl-word').children, el => ({
+    el, center: Number(el.dataset.center), home: el.getAttribute('transform'),
+    origin: DOMMatrix.fromMatrix(el.transform.baseVal.getItem(0).matrix)
+  }))
+  // The R and I pass in front of the date. Their moving silhouettes must
+  // uncover the gold strokes beneath their feet as they leave the baseline.
+  const overlaps = {
+    3: [[44.59, 55.74], [86.4, 55.74], [86.4, 97.55], [44.59, 97.55]],
+    4: [[41.81, 57.6], [41.81, 97.55], [22.56, 97.55]]
+  }
+  let last = -1
+  return frame => {
+    const pose = frame < 1 || frame >= lift.length + 2 ? -1 : frame
+    if (pose === last) return
+    last = pose
+    const rise = clearance[pose]
+    if (rise) tagline.setAttribute('transform', 'translate(0 ' + -rise + ')')
+    else tagline.removeAttribute('transform')
+    let cut = 'M350 270H720V425H350Z'
+    letters.forEach(({ el, center, home, origin }, i) => {
+      const age = pose - Math.floor(i / 2)
+      const y = (lift[age] || 0) * (i % 2 ? .94 : 1.06)
+      const sy = stretch[age] ?? 1
+      const tilt = (i % 2 ? 1 : -1) * y / 12
+      const matrix = origin.translate(center, 97.55 - y).rotate(tilt)
+        .scale(sy ** -.28, sy).translate(-center, -97.55)
+      el.setAttribute('transform', y || sy !== 1 ? matrix.toString() : home)
+      if (overlaps[i]) {
+        cut += 'M' + overlaps[i].map(([x, y]) => {
+          const p = matrix.transformPoint({ x, y })
+          return round(p.x) + ' ' + round(p.y)
+        }).join('L') + 'Z'
+      }
+    })
+    weave.setAttribute('d', pose < 0 ? resting : cut)
+  }
+}
+
+function highlights(svg) {
+  const glints = svg.querySelector('#fl-glints')
+  const band = glints.querySelector('rect')
+  const star = glints.querySelector('use')
+  // Pick up light on the S, the loop of the W and the last upstroke of the N.
+  const tips = [[377, 227, .82], [523, 229, 1.08], [714, 226, .9]]
+  let visible = false
+  return t => {
+    if (t <= 0 || t >= 1) {
+      if (visible) glints.setAttribute('display', 'none')
+      visible = false
+      return
+    }
+    if (!visible) glints.removeAttribute('display')
+    visible = true
+    const x = 299 + t * 480
+    band.setAttribute('transform', 'translate(' + round(x) + ' 241) skewX(-23)')
+    const tip = tips.find(([u]) => Math.abs(x + 6 - u) < 54)
+    if (!tip) {
+      star.setAttribute('display', 'none')
+      return
+    }
+    const [u, v, size] = tip
+    const phase = (x + 6 - u) / 54
+    const radius = size * smooth(1 - Math.abs(phase))
+    star.removeAttribute('display')
+    star.setAttribute('transform', 'translate(' + u + ' ' + v + ') rotate(' +
+      round(phase * 28 + 9) + ') scale(' + round(radius) + ')')
+  }
+}
+
 export function lettering(cover) {
   const svg = cover.querySelector('#florida-title')
   const gold = svg.querySelector('#fl-gold')
-  let draw, stamp, last, pending, elapsed = 0
+  const jump = bounce(svg)
+  const shine = highlights(svg)
+  let draw, stamp, last, pending, wake, elapsed = 0
+  const end = 79
+  const period = 5, shineStart = 1.32, shineTime = 1.5
   let complete = false
   function render(frame) {
-    draw(frame)
-    stamp(frame)
-    if (frame >= 79) complete = true
+    if (!complete) {
+      draw?.(frame)
+      stamp?.(frame)
+      if (frame < end) return
+      complete = true
+      draw = stamp = undefined
+    }
+    // Let the line catch the light as the last pair settles, then hold.
+    const seconds = ((frame - end) / 24) % period
+    jump(Math.floor(seconds * 12) - 2)
+    shine((seconds - shineStart) / shineTime)
+    if (seconds >= shineStart + shineTime) return (period - seconds) * 1000
+  }
+  function resume() {
+    wake = undefined
+    pending = requestAnimationFrame(tick)
   }
   function tick(now) {
     if (last !== undefined) elapsed += now - last
     last = now
-    render(elapsed * .024)
-    pending = complete ? undefined : requestAnimationFrame(tick)
+    const hold = render(elapsed * .024)
+    if (hold) {
+      pending = undefined
+      wake = setTimeout(resume, hold)
+    } else resume()
   }
   function sync(play, still) {
-    if (complete) return
     if (still || !play) {
       cancelAnimationFrame(pending)
-      last = pending = undefined
+      clearTimeout(wake)
+      if (wake !== undefined) elapsed += performance.now() - last
+      last = pending = wake = undefined
       if (still) {
-        if (draw) render(79)
-        complete = true
+        elapsed = end / .024
+        render(end)
         cover.classList.add('typeset')
       }
-    } else if (pending === undefined) {
-      if (!draw) {
+    } else if (pending === undefined && wake === undefined) {
+      if (!complete && !draw) {
         draw = script(svg)
         stamp = block(svg)
         cover.classList.add('typeset')
       }
-      pending = requestAnimationFrame(tick)
+      resume()
     }
   }
   // Restrict the moving highlight to the strokes of the gold date.

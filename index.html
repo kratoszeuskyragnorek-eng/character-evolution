@@ -18,7 +18,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/bangers.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/geologica.woff2">
   <link rel="stylesheet" href="case.css?v=30">
-  <script type="module" src="assets/florida/breeze.js?v=4"></script>
+  <script type="module" src="assets/florida/breeze.js?v=5"></script>
   <script defer src="case.js?v=10"></script>
   <script type="module" src="assets/studies/motion.js?v=11"></script>
 </head>
@@ -78,6 +78,30 @@
           <path transform="translate(674.72 224.68)" d="M3.33 30.26Q3.03 31.93 1.69 31.95Q1.19 31.95 0.8 31.68Q0 31.15 0 29.95Q0 29.95 3.75 1.61Q3.79 1.3 3.89 1.01Q4.32 0 5.39 0Q5.8 0 6.18 0.21Q7 0.68 7.04 1.61Q3.52 29.25 3.33 30.26Z"/>
           <path transform="translate(691.7 224.7)" d="M20.2 30.28Q19.97 31.87 18.53 31.89Q17.46 31.87 16.74 30.67L6.3 6.88Q6.11 8.56 5.85 10.66Q3.79 27.79 3.38 30.2Q3.09 31.87 1.69 31.89Q1.22 31.89 0.8 31.62Q0 31.09 0 29.89Q3.73 1.63 3.75 1.54Q3.81 1.19 3.97 0.89Q4.49 0.04 5.5 0.04Q6.83 0.04 7.23 0.84L17.6 24.13L20.63 1.63Q20.65 1.26 20.81 0.91Q21.25 0 22.23 0Q22.67 0 23.08 0.23Q23.88 0.72 23.88 1.65Q23.8 2.35 23.7 3.15Q20.67 27.55 20.2 30.28Z"/>
         </g>
+        <!-- A strip of reflected sunset light, confined to the original ink. -->
+        <linearGradient id="fl-sheen" x1="0" x2="1" y1="0" y2="0">
+          <stop stop-color="#ffad8b" stop-opacity="0"/>
+          <stop offset=".31" stop-color="#ffb365" stop-opacity=".85"/>
+          <stop offset=".44" stop-color="#ffe475"/>
+          <stop offset=".50" stop-color="#fff"/>
+          <stop offset=".56" stop-color="#fff"/>
+          <stop offset=".61" stop-color="#fff297"/>
+          <stop offset=".77" stop-color="#ffc579"/>
+          <stop offset="1" stop-color="#ffad8b" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="fl-shimmer" maskUnits="userSpaceOnUse" x="350" y="215" width="380" height="52">
+          <use href="#fl-line" x="1.5" y="3" fill="white" opacity=".34"/>
+          <use href="#fl-line" fill="white"/>
+        </mask>
+        <radialGradient id="fl-halo">
+          <stop stop-color="#fff"/>
+          <stop offset=".25" stop-color="#fffbd0" stop-opacity=".82"/>
+          <stop offset="1" stop-color="#ffde8a" stop-opacity="0"/>
+        </radialGradient>
+        <g id="fl-spark">
+          <circle r="16" fill="url(#fl-halo)"/>
+          <path fill="#fff" d="M0 -14Q1 0 11 0Q1 1 0 14Q-1 1 -11 0Q-1 0 0 -14Z"/>
+        </g>
         <g id="fl-word">
           <path data-center="34.84" transform="translate(263.39 269.64)" d="M69.68 45.99H44.59Q42.5 45.99 42.22 46.34Q41.95 46.68 41.95 48.77H69.68V83.61H41.81V97.55H0V34.14Q0 23.83 0.35 17.42Q0.7 11.01 2.23 7.39Q3.76 3.76 7.39 2.23Q11.01 0.7 17.49 0.35Q23.97 0 34.14 0H69.68Z"/>
           <path data-center="27.87" transform="translate(339.33 269.64)" d="M34.14 97.55Q23.97 97.55 17.49 97.2Q11.01 96.85 7.39 95.32Q3.76 93.78 2.23 90.16Q0.7 86.54 0.35 80.06Q0 73.58 0 63.41V0H41.81V27.87H55.74V97.55Z"/>
@@ -104,8 +128,16 @@
         </linearGradient>
       </defs>
       <g fill="#6d1835">
-        <use href="#fl-line" x="1.5" y="3"/>
-        <use href="#fl-line" fill="white"/>
+        <g id="fl-tagline">
+          <use href="#fl-line" x="1.5" y="3"/>
+          <use href="#fl-line" fill="white"/>
+          <g id="fl-glints" display="none">
+            <g mask="url(#fl-shimmer)">
+              <rect x="-45" y="-28" width="90" height="56" fill="url(#fl-sheen)"/>
+            </g>
+            <use href="#fl-spark"/>
+          </g>
+        </g>
         <g id="fl-typeset">
           <use href="#fl-word" x="5" y="9"/>
           <use href="#fl-word" fill="white"/>
