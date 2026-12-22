@@ -444,16 +444,59 @@ function setupPrintDeck() {
 }
 setupPrintDeck()
 
-// Draw the tally once, when the figures reach the page.
+// Keep punctuation and suffixes still. Each place locks to its printed digit in turn.
 function setupResults() {
-  const results = document.querySelector('#result dl')
-  if (!results || !('IntersectionObserver' in window) || motion.matches || navigator.connection?.saveData) return
+  if (!('IntersectionObserver' in window) || motion.matches || navigator.connection?.saveData) return
+
+  function shuffle(stat) {
+    const value = stat.textContent
+    const slots = []
+    const row = document.createElement('span')
+    row.setAttribute('aria-hidden', 'true')
+    for (const char of value) {
+      if (!/\d/.test(char)) {
+        row.append(char)
+        continue
+      }
+      const slot = document.createElement('span')
+      slot.textContent = char
+      if (char === '1') slot.style.setProperty('--squeeze', '.63')
+      slots.push(slot)
+      row.append(slot)
+    }
+    stat.setAttribute('aria-label', value)
+    stat.replaceChildren(row)
+    const start = performance.now()
+    const firstLock = 530 + Math.random() * 180
+    function step() {
+      const elapsed = performance.now() - start
+      if (motion.matches || document.hidden || elapsed >= firstLock + (slots.length - 1) * 145) {
+        stat.textContent = value
+        stat.removeAttribute('aria-label')
+        return
+      }
+      slots.forEach((slot, index) => {
+        if (elapsed >= firstLock + index * 145) {
+          slot.removeAttribute('data-roll')
+          return
+        }
+        const previous = Number(slot.dataset.roll ?? slot.textContent)
+        slot.dataset.roll = (previous + 1 + Math.floor(Math.random() * 9)) % 10
+        slot.style.setProperty('--tilt', (Math.random() * 5 - 2.5) + 'deg')
+      })
+      setTimeout(step, 78)
+    }
+    step()
+  }
+
   const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return
-    observer.disconnect()
-    results.classList.add('inked')
-  }, { rootMargin: '0px 0px -8% 0px' })
-  observer.observe(results)
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .45) continue
+      observer.unobserve(entry.target)
+      if (!motion.matches) shuffle(entry.target)
+    }
+  }, { threshold: .45 })
+  document.querySelectorAll('#result dd').forEach(stat => observer.observe(stat))
 }
 setupResults()
 

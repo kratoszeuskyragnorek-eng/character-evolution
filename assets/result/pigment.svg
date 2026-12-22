@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <title>Dry pigment on rough paper</title>
+  <defs>
+    <!-- Independent, seamless fields for uneven paint coverage, bristles and paper. -->
+    <filter id="paint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".009 .024" numOctaves="4" seed="41" stitchTiles="stitch" result="wash"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .31" numOctaves="3" seed="22" stitchTiles="stitch" result="streaks"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" seed="76" stitchTiles="stitch" result="paper"/>
+      <feComposite in="wash" in2="streaks" operator="arithmetic" k2=".56" k3=".44" result="paint"/>
+      <feComposite in="paint" in2="paper" operator="arithmetic" k2=".62" k3=".38"/>
+      <feColorMatrix values="1.45 .65 0 0 -.55  1.45 .65 0 0 -.55  1.45 .65 0 0 -.55  0 0 0 0 1"/>
+    </filter>
+    <filter id="skip" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".055 .45" numOctaves="3" seed="12" result="ridges"/>
+      <feDisplacementMap in="SourceGraphic" in2="ridges" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <g id="pass" fill="currentColor">
+      <path opacity=".13" d="M1 22Q146 -4 458 12L395 13L462 20L363 19L446 26Q327 32 202 33L232 30L3 36L90 27Z"/>
+      <path opacity=".42" d="M3 15L99 11L47 14L152 12L31 17ZM145 32L356 29L279 33ZM212 6L345 9L285 6Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.4" opacity=".58" d="M24 28L122 24M34 30L71 28M149 22L182 20M206 22L224 21M272 13L410 19M332 24L403 26M271 37L315 35M110 8L161 6"/>
+    </g>
+  </defs>
+  <path fill="#808080" d="M0 0H720V720H0Z" filter="url(#paint)"/>
+  <g filter="url(#skip)">
+    <g color="#fafafa">
+      <use href="#pass" transform="translate(130 64) rotate(-5) scale(1.15 .85)"/>
+      <use href="#pass" transform="translate(40 173) rotate(3) scale(.8 1.3)"/>
+      <use href="#pass" transform="translate(294 362) rotate(-10) scale(.82 .8)"/>
+      <use href="#pass" transform="translate(70 560) rotate(-4) scale(1.18 .73)"/>
+      <use href="#pass" transform="translate(436 603) rotate(7) scale(.52 1.4)"/>
+    </g>
+    <g color="#080808">
+      <use href="#pass" transform="translate(287 141) rotate(-4) scale(.85 .92)"/>
+      <use href="#pass" transform="translate(60 285) rotate(-3) scale(1.09 1.2)"/>
+      <use href="#pass" transform="translate(39 416) rotate(6) scale(.86 .8)"/>
+      <use href="#pass" transform="translate(378 488) rotate(-5) scale(.6 .92)"/>
+      <use href="#pass" transform="translate(62 618) rotate(5) scale(.71 1.18)"/>
+    </g>
+  </g>
+</svg>

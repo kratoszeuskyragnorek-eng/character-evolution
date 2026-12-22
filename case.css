@@ -66,7 +66,8 @@ h2 {
   width: min(90%, max(51.56cqw, 620px));
   text-wrap: pretty;
 }
-#overview { color: white; background: var(--wine) }
+#overview, .outcome { color: white; background: var(--wine) }
+#result h2 { text-shadow: .045em .045em #6d1835 }
 .cover {
   position: relative;
   height: 66.18cqw;
@@ -1220,136 +1221,78 @@ video {
 @keyframes fan-print { from { transform: var(--buried) } }
 @keyframes settle-print { from { transform: var(--release) } }
 
-/* The last drawing on the ruled leaf wraps around the figures. */
-#result {
-  isolation: isolate;
-  padding-top: 1cqw;
-  padding-bottom: 26.65cqw;
-  color: #261826;
-}
-.sunset {
+/* Keep the original palm, bush and statistics layout on the last sheet. */
+#result { overflow: clip; padding: 0 }
+.palms { position: relative; height: 32.42cqw; margin: .5cqw 0 -2px; z-index: 1; filter: url(#paint-edge) }
+/* Bleed the paint past the join so the rough edge cannot expose paper there. */
+.palms::before {
+  content: "";
   position: absolute;
-  z-index: -1;
-  width: 94%;
-  height: auto;
-  left: 4.65%;
-  bottom: max(14px, 2cqw);
-  pointer-events: none;
-  mix-blend-mode: multiply;
+  inset: 95.1% auto auto 75%;
+  width: 2.4%;
+  height: 9%;
+  border-radius: 50%;
+  background: var(--wine);
 }
-#result-heading img {
-  width: max(215px, 25cqw);
-  height: auto;
-  margin: 0 auto;
-  rotate: -1.7deg;
+.palms::after {
+  content: "";
+  position: absolute;
+  inset: 99% 0 -10px;
+  background: var(--wine);
 }
-.outcome p {
-  margin-top: 1.5cqw;
-  max-width: max(41cqw, 510px);
-  text-wrap: balance;
-  color: #191316;
-}
-.marker-stamps { position: absolute }
-.results {
-  display: grid;
-  grid-template-columns: 17cqw 29cqw 17cqw;
-  grid-template-areas: "likes views saves" "reposts views shares";
-  width: fit-content;
-  margin: max(24px, 3cqw) auto 0;
-  row-gap: 2.45cqw;
-  align-items: center;
-  --digit: 5.2cqw;
-  --fibre: #ff977e;
-}
-.results > div {
+.outcome {
   position: relative;
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  rotate: var(--tilt);
+  isolation: isolate;
+  padding: max(28px, 5.5cqw) 0 max(64px, 12.15cqw);
 }
-.results [data-layer=likes] { grid-area: likes; --tilt: -5deg; --delay: 180ms }
-.results [data-layer=saves] { grid-area: saves; --tilt: 4deg; --delay: 300ms }
-.results [data-layer=reposts] { grid-area: reposts; --tilt: -3deg; --delay: 420ms }
-.results [data-layer=shares] { grid-area: shares; --tilt: 4deg; --delay: 540ms }
-.results [data-layer=views] {
-  grid-area: views;
-  --digit: 7.9cqw;
-  --fibre: #ffbd89;
-  --tilt: -4deg;
-  --delay: 0ms;
-}
-.results dt {
-  display: flex;
-  align-items: center;
-  gap: .16em;
-  font: 700 2.65cqw/1 Caveat, cursive;
-}
-.results dt svg {
-  width: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.results [data-layer=views] dt { font-size: 3.35cqw }
-.figure-ink {
-  display: block;
-  width: auto;
-  height: var(--digit);
-  stroke: #2c1729;
-  stroke-width: 18;
-  stroke-linejoin: bevel;
-  fill: none;
-  overflow: visible;
-  filter: drop-shadow(.11cqw .15cqw #ff9668);
-}
-[data-layer=views] .figure-ink {
-  stroke: #f53869;
-  filter: drop-shadow(.22cqw .32cqw #44172e);
-}
-.orbit {
+.shade {
   position: absolute;
   z-index: -1;
-  top: 50%;
-  translate: 0 -49%;
-  width: 100%;
+  top: -34cqw;
+  left: -73.2cqw;
+  width: 246.4cqw;
+  pointer-events: none;
 }
+.outcome p { max-width: max(39.1cqw, 485px); margin-top: .5cqw }
+dl {
+  margin: max(42px, 15.8cqw) auto 0;
+  max-width: 77.1%;
+  display: flex;
+  gap: 3.49cqw 2.60cqw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+dl div { display: flex; flex-direction: column-reverse; flex: 0 0 23.9cqw }
+dt { font-weight: 600; font-size: 3.43cqw; line-height: 1.25 }
+dd { font: 400 8.2cqw/1.08 Lilita, sans-serif; color: var(--pink) }
 
-@media (prefers-reduced-motion: no-preference) {
-  .results.inked .ring {
-    stroke-dasharray: 1;
-    animation: circle-views 680ms 200ms steps(10) backwards;
-  }
-  .results.inked dd { animation: ink-total 410ms var(--delay) steps(6) backwards }
-  .results.inked dt, .results.inked .orbit > path, .results.inked .orbit > g + g {
-    animation: stamp-mark 280ms calc(var(--delay) + 360ms) steps(4) backwards;
-    transform-origin: center;
-  }
+.paint-filters { position: absolute }
+.outcome dd { filter: url(#number-edge) }
+/* One continuous pass of dry pigment covers both the canopy and the field.
+   Overlay preserves the white type and the underlying burgundy shading. */
+#result::after {
+  content: "";
+  position: absolute;
+  inset: -24%;
+  rotate: -19deg;
+  z-index: 2;
+  pointer-events: none;
+  background: url(assets/result/pigment.svg) repeat;
+  background-size: clamp(400px, 52cqw, 820px);
+  mix-blend-mode: overlay;
+  opacity: .76;
 }
-@keyframes circle-views { from { stroke-dashoffset: 1 } }
-@keyframes ink-total {
-  from { clip-path: polygon(-5% -5%, -4% -5%, -22% 110%, -30% 110%) }
-  to { clip-path: polygon(-5% -5%, 130% -5%, 110% 110%, -30% 110%) }
-}
-@keyframes stamp-mark {
-  from { transform: scale(.2) rotate(-8deg); opacity: 0 }
-  60% { transform: scale(1.09) rotate(3deg); opacity: 1 }
-}
-@media (max-width: 680px) {
-  #result { padding: 3cqw 3.5% calc(32cqw + 14px) max(10%, 37px) }
-  #result-heading img { width: min(57cqw, 264px) }
-  .results {
-    grid-template-columns: repeat(2, 39cqw);
-    grid-template-areas: "views views" "likes saves" "reposts shares";
-    row-gap: 6cqw;
-    --digit: 10.1cqw;
-  }
-  .results [data-layer=views] { width: 62cqw; margin: 6cqw auto 5.6cqw; --digit: 16cqw }
-  .results dt { font-size: 6.1cqw }
-  .results [data-layer=views] dt { font-size: 7cqw }
-  .sunset { left: max(6%, 29px); width: calc(99% - max(6%, 29px)) }
+/* The final glyph reserves its own width while a random digit is on top. */
+.outcome [data-roll] { position: relative; display: inline-block; color: transparent }
+.outcome [data-roll]::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  scale: var(--squeeze, 1) 1;
+  rotate: var(--tilt, 0deg);
+  content: attr(data-roll);
+  color: var(--pink);
 }
 
 html:has(dialog[open]) { overflow: hidden }
@@ -1382,6 +1325,7 @@ html:has(dialog[open]) { overflow: hidden }
   .intro p, #process > p, .outcome p { margin-top: 12px; width: min(88%, 580px) }
   .study-heading p { font-size: 15px; max-width: 58% }
   #illustrations-heading { font-size: 8.5cqw; margin-bottom: 6.4cqw }
+  dl { margin-top: 10cqw }
 }
 @media (min-width: 681px) and (max-width: 1000px) {
   .process-row .print-note { min-height: 24px; font-size: 15px }
@@ -1473,6 +1417,12 @@ html:has(dialog[open]) { overflow: hidden }
   .print-deck:not(.stacked) .deck-card { width: 100% }
   .print-deck.stacked .prints { aspect-ratio: 1.53; --spread: 14.5% }
   .print-deck .deck-controls { font-size: 21px; gap: 3cqw }
+  dl { max-width: 96%; gap: 6cqw 2cqw; margin-top: 44px }
+  dl div { flex-basis: 30cqw }
+  dt { font-size: 4.3cqw }
+  dd { font-size: 10cqw }
+  .palms { filter: url(#number-edge) }
+  .outcome dd { filter: none }
   #viewer figure { width: 100vw }
   #viewer figcaption { padding-inline: 16px }
   #viewer .previous, #viewer .next { bottom: max(2vh, env(safe-area-inset-bottom)) }
