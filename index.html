@@ -17,8 +17,8 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/bangers.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/type/geologica.woff2">
-  <link rel="stylesheet" href="case.css?v=36">
-  <link rel="stylesheet" href="light.css?v=2">
+  <link rel="stylesheet" href="case.css?v=37">
+  <link rel="stylesheet" href="light.css?v=3">
   <script type="module" src="assets/florida/breeze.js?v=8"></script>
   <script defer src="case.js?v=11"></script>
   <script defer src="light.js?v=2"></script>
@@ -5663,208 +5663,9 @@
     </div>
   </section>
 
-  <svg class="paint-filters" aria-hidden="true" width="0" height="0">
-    <defs>
-      <!-- Work on the joined silhouette, so overlapping leaves and bushes never have internal edges. -->
-      <filter id="paint-edge" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".051 .083" numOctaves="3" seed="41" result="tooth"/>
-        <feDisplacementMap in="SourceGraphic" in2="tooth" scale="7" xChannelSelector="R" yChannelSelector="G" result="base"/>
-        <feTurbulence type="fractalNoise" baseFrequency=".24 .51" numOctaves="2" seed="7" result="dry"/>
-        <feDisplacementMap in="base" in2="dry" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <filter id="number-edge" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".2 .35" numOctaves="3" seed="11" result="grain"/>
-        <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-  <section id="result" aria-labelledby="result-heading">
-    <div class="palms" aria-hidden="true">
-      <div class="layer contents" style="inset:60.93% -7.62% -16.94% -4.52%">
-        <div class="layer contents" style="inset:60.93% -7.62% -16.94% -4.52%">
-          <div class="layer" style="inset:79.51% 0 -1.64% 0">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/connected-lower-field.svg">
-          </div>
-          <div class="layer" style="inset:60.93% 92.47% 1.91% -4.52%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush01.svg">
-          </div>
-          <div class="layer" style="inset:70.22% 81.75% -2.46% 7.79%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush02.svg">
-          </div>
-          <div class="layer" style="inset:81.42% 75.64% -2.19% 17.63%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush03.svg">
-          </div>
-          <div class="layer" style="inset:89.34% 72.1% -4.64% 22.94%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush04.svg">
-          </div>
-          <div class="layer" style="inset:87.98% 67.05% -5.46% 27.28%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush05.svg">
-          </div>
-          <div class="layer" style="inset:74.32% 57.57% -8.2% 31.44%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush06.svg">
-          </div>
-          <div class="layer" style="inset:83.33% 52.79% -2.46% 41.01%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush07.svg">
-          </div>
-          <div class="layer" style="inset:81.97% 46.94% -6.56% 45.08%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush08.svg">
-          </div>
-          <div class="layer" style="inset:72.4% 36.76% -9.56% 51.2%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush01.svg">
-          </div>
-          <div class="layer" style="inset:82.24% 30.65% -2.46% 62.8%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush10.svg">
-          </div>
-          <div class="layer" style="inset:91.26% 27.1% -6.56% 67.94%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush04.svg">
-          </div>
-          <div class="layer" style="inset:93.44% 23.47% -9.84% 71.21%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush12.svg">
-          </div>
-          <div class="layer" style="inset:79.23% 10.98% -16.94% 76.79%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush13.svg">
-          </div>
-          <div class="layer" style="inset:73.5% 5.93% -2.46% 84.68%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush14.svg">
-          </div>
-          <div class="layer" style="inset:60.93% -7.62% -12.29% 90.97%">
-            <img class="layer fill" style="inset:0" alt="" loading="lazy" decoding="async" src="assets/result/bush15.svg">
-          </div>
-        </div>
-      </div>
-      <div class="layer contents" style="inset:28.96% 2.48% 3.83% 3.07%">
-        <div class="layer contents" style="inset:30.66% 81.78% 18.52% 3.07%" data-layer="palm-left-large">
-          <div class="layer" style="inset:48.42% 89.4% 18.52% 7.68%">
-            <div class="layer" style="inset:-8.27% -30.31%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:30.66% 89.08% 52.4% 8.12%">
-            <div class="layer" style="inset:-23.39% -45.7% -23.39% -45.83%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:39.37% 89.31% 52.67% 3.07%">
-            <div class="layer" style="inset:-51.53% -17.44% -51.52% -17.45%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:47.19% 89.4% 43.66% 4.76%">
-            <div class="layer" style="inset:-43.26% -21.97% -43.27% -21.98%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:43.51% 81.78% 50.21% 10.78%">
-            <div class="layer" style="inset:-67.49% -18.45% -67.48% -18.45%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:47.87% 85.27% 37.37% 10.69%">
-            <div class="layer" style="inset:-25.93% -30.79% -25.93% -30.74%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:58.74% 68.11% 6.01% 23.12%" data-layer="palm-left-small">
-          <div class="layer" style="inset:68.85% 71.72% 6.01% 27.81%">
-            <div class="layer" style="inset:-8.7% -150% -8.7% -150.03%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:58.74% 70.5% 31.15% 27.44%">
-            <div class="layer" style="inset:-25.68% -40.92% -25.68% -40.91%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:65.08% 72.45% 30.87% 23.12%">
-            <div class="layer" style="inset:-70.83% -21% -70.84% -21%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.4% 72.45% 22.68% 24.45%">
-            <div class="layer" style="inset:-34.48% -28.57%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:65.02% 68.11% 31.15% 27.72%">
-            <div class="layer" style="inset:-74.82% -22.34%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper1.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.11% 69.62% 24.04% 27.81%">
-            <div class="layer" style="inset:-39.91% -34.48%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower1.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:56.05% 19.35% 3.83% 68.44%" data-layer="palm-right-small">
-          <div class="layer" style="inset:69.95% 24.02% 3.83% 74.67%">
-            <div class="layer" style="inset:-8.86% -57.49% -8.86% -57.5%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:56.05% 25.4% 30.6% 71.2%">
-            <div class="layer" style="inset:-23.54% -29.91%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:64.81% 25.51% 30.6% 68.44%">
-            <div class="layer" style="inset:-71.66% -17.56% -71.51% -17.56%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:70.22% 25.51% 21.22% 70.26%">
-            <div class="layer" style="inset:-38.28% -25.13% -38.29% -25.13%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:62.54% 19.35% 30.6% 74.58%">
-            <div class="layer" style="inset:-49.8% -18.24% -49.82% -18.24%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper2.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:69.35% 20.83% 23.38% 74.67%">
-            <div class="layer" style="inset:-46.96% -24.62% -47.01% -24.62%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower2.svg">
-            </div>
-          </div>
-        </div>
-        <div class="layer contents" style="inset:28.96% 2.48% 22.95% 81.4%" data-layer="palm-right-large">
-          <div class="layer" style="inset:43.99% 9.12% 22.95% 89.28%">
-            <div class="layer" style="inset:-7.44% -49.77% -7.44% -49.78%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/trunk3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:28.96% 7.44% 55.74% 89.16%">
-            <div class="layer" style="inset:-25.9% -37.77% -25.9% -37.75%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-up3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:40.54% 10.72% 54.37% 81.4%">
-            <div class="layer" style="inset:-77.84% -16.3% -77.84% -16.29%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-upper3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:44.54% 10.72% 39.62% 84.68%">
-            <div class="layer" style="inset:-25.01% -27.89% -25% -27.88%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-left-lower3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:37.97% 2.48% 55.74% 89.46%">
-            <div class="layer" style="inset:-67.38% -17.04% -67.27% -17.03%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-upper3.svg">
-            </div>
-          </div>
-          <div class="layer" style="inset:44.54% 4.96% 44.26% 89.46%">
-            <div class="layer" style="inset:-36.59% -23.82% -36.6% -23.81%">
-              <img class="fill" alt="" loading="lazy" decoding="async" src="assets/result/frond-right-lower3.svg">
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <footer id="result" aria-labelledby="result-heading">
+    <div class="cut-edge" aria-hidden="true"></div>
     <div class="outcome">
-      <img class="shade" loading="lazy" src="assets/result/shade.svg" alt="">
       <h2 id="result-heading">Result</h2>
       <p>The published animation reached 172K views and received 32.4K likes, 5K saves, 3.6K reposts and 3.5K shares on Instagram.</p>
       <dl>
@@ -5875,7 +5676,7 @@
       <div data-layer="views"><dt>Views</dt><dd>172K</dd></div>
       </dl>
     </div>
-  </section>
+  </footer>
   </div>
 </main>
 

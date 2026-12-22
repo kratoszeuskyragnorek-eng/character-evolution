@@ -302,7 +302,9 @@
 .deck-controls button { filter: brightness(3) saturate(.45) }
 #result::before {
   height: 36cqw;
-  background: radial-gradient(ellipse 82% 94% at 51% 100%, #b36563, #71365a 36%, #362541 62%, transparent);
+  background:
+    radial-gradient(ellipse 86% 79% at 49% 100%, #bd7d81, #854962 40%, transparent 98%),
+    radial-gradient(ellipse 97% 93% at 50% 98%, #775274, #343252 69%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
