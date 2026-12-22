@@ -265,6 +265,20 @@ video {
   position: absolute;
   inset: 30% 0 25%;
 }
+/* The stock includes a 30-unit bleed on each side for the cast shadow.
+   The ink uses the unpadded artwork box and stops at the torn fibres. */
+#photo-studies [data-layer^="reference-"] { isolation: isolate }
+#photo-studies .print-stock {
+  left: -1.5625cqw;
+  top: -1.5625cqw;
+  width: calc(100% + 3.125cqw);
+  height: calc(100% + 3.125cqw);
+}
+.print-ink {
+  mix-blend-mode: multiply;
+  -webkit-mask: var(--tear) center / 100% 100% no-repeat;
+  mask: var(--tear) center / 100% 100% no-repeat;
+}
 #photo-arrows {
   position: absolute;
   top: 21.2cqw;
