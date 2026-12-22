@@ -426,7 +426,7 @@ video {
   background: url(assets/storyboard/closing.svg) center / contain no-repeat;
 }
 
-/* Keep the print and its contact shadow separate from the unfolded sheets. */
+/* Each print and its contact shadow share the same position and tilt. */
 .scene {
   --tilt: -2.6deg;
   --offset: 0%;
@@ -498,7 +498,7 @@ video {
 .scene:nth-child(even) .print-note::before { rotate: 4deg }
 
 /* Masking tape crosses the paper edge. Two of the prints are clipped in. */
-:is(.scene, .process-row) .frame::after, .draft::after, .deck-card::after {
+:is(.scene, .process-row) .frame::after, .deck-card::after {
   content: "";
   position: absolute;
   left: var(--tape-x);
@@ -529,82 +529,39 @@ video {
   filter: drop-shadow(-.08cqw .12cqw .08cqw #24130780);
 }
 .scene:nth-child(8) .frame::after { left: 7%; rotate: -8deg }
-.board:has(.preview) .scene:not(.preview) .print-image { filter: grayscale(1) contrast(.82) brightness(.9) }
-.preview .frame {
-  scale: 1.035;
-  box-shadow: 0 1px 0 #cec6bb, -.3cqw .55cqw .88cqw #34180157;
-}
-
-/* Let the pointer pass through the loose sheets to the next colour key. */
-.drafts {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  visibility: hidden;
-  display: flex;
-  align-items: center;
-  gap: var(--print-gap);
-  width: 100%;
-  left: calc(100% + var(--print-gap));
-  top: 50%;
-  translate: 0 -50%;
-}
-.preview .drafts { visibility: visible }
-.scene:is(:nth-child(4n+3), :nth-child(4n), :nth-child(n+9)) .drafts {
-  left: auto;
-  right: calc(100% + var(--print-gap));
-  justify-content: flex-end;
-}
+/* The colour key and its single pencil study share the photograph's bounds.
+   Keep the full 4:3 drawing on paper within the 16:9 print. */
 .draft {
-  --delay: 0ms;
-  position: relative;
-  flex: none;
-  width: 100%;
-  aspect-ratio: 6/5;
-  rotate: -4deg;
-  filter: drop-shadow(-.12cqw .22cqw .08cqw #210d0c42) drop-shadow(-.3cqw .6cqw .6cqw #18060936);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  isolation: isolate;
+  opacity: 0;
 }
-.draft + .draft { --delay: 70ms; rotate: 3deg; translate: 0 5% }
+.preview .draft.ready { opacity: 1 }
 .draft::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--paper);
-  clip-path: polygon(0 6%, 35% 7%, 37% 6%, 97% 5%, 96% 60%, 97% 91%, 95% 93%, 32% 92%, 1% 93%);
 }
 .draft img {
-  position: absolute;
-  top: 10%;
-  left: 4.5%;
-  width: 88%;
-  height: 79.2%;
+  top: 2%;
+  height: 96%;
+  object-fit: contain;
   mix-blend-mode: multiply;
   filter: brightness(.7) contrast(2.5);
 }
-.draft::after {
-  content: attr(data-number);
-  top: 0;
-  left: 34%;
-  width: 30%;
-  height: 12%;
-  display: grid;
-  place-items: center;
-  font: 400 1.18cqw/1 Marker, cursive;
-  color: #47372e;
-  rotate: 3deg;
-}
-.draft + .draft::after { rotate: -6deg }
-.paper-ready .draft::before {
-  background: url(assets/studies/unfold.webp) 100% 100% / 320% 400% no-repeat;
-  clip-path: none;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .scene .frame { transition: scale .18s ease-out, box-shadow .18s ease-out }
-  .print-image { transition: filter .16s ease-out }
-  .paper-ready .preview .draft::before { animation: open-sheet 420ms steps(1) var(--delay) backwards }
-  .paper-ready .preview .draft img { animation: reveal-ink 420ms steps(1) var(--delay) backwards }
-  .paper-ready .preview .draft::after { animation: stick-tape 120ms steps(2) calc(var(--delay) + 390ms) backwards }
+  /* Overscan just the blank margins of the folded sheet, never the sketch. */
+  .paper-ready .preview .draft.ready::before {
+    inset: -10% -7% -12%;
+    background: url(assets/studies/unfold.webp) 100% 100% / 320% 400% no-repeat;
+    animation: open-sheet 300ms steps(1);
+  }
+  .paper-ready .preview .draft.ready img { animation: reveal-ink 300ms steps(1) }
 }
+
 /* Seven exposures of the blank ruled sheet, cropped from the notebook atlas.
    The first pose in the top left has no second sheet, so start on the right. */
 @keyframes open-sheet {
@@ -621,10 +578,6 @@ video {
   57% { opacity: .4; scale: .58; rotate: -4deg }
   71% { opacity: .85; scale: .91; rotate: 2deg }
   86% { opacity: 1; scale: 1; rotate: 0deg }
-}
-@keyframes stick-tape {
-  from { opacity: 0; translate: 0 -45% }
-  to { opacity: 1; translate: 0 0 }
 }
 
 /* Each comparison reads in production order in the viewer. On paper the
@@ -1376,14 +1329,6 @@ html:has(dialog[open]) { overflow: hidden }
   .print-note { height: 5.7cqw; gap: 1cqw; font-size: 3.65cqw }
   .print-note::before { width: 4.7cqw; font-size: 2.4cqw }
   .scene:nth-child(9) { grid-column: auto }
-  .scene .drafts { flex-direction: column; gap: 0 }
-  .scene:nth-child(odd) .drafts { left: calc(100% + var(--print-gap)); right: auto }
-  .scene:nth-child(even) .drafts { left: auto; right: calc(100% + var(--print-gap)) }
-  .scene:nth-child(-n+2) .drafts { top: -10%; translate: none }
-  .scene:nth-child(n+9) .drafts { top: auto; bottom: -10%; translate: none }
-  .draft { width: 94% }
-  .draft + .draft { margin-top: -6%; translate: none }
-  .draft::after { font-size: 2.7cqw }
   #process { padding: 5cqw 4.5% 11cqw max(11%, 38px) }
   #process-heading { width: 64cqw }
   #process > p { width: 98%; font-size: clamp(13px, 3.4cqw, 16px); line-height: 1.4 }

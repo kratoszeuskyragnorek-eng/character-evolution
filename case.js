@@ -142,6 +142,13 @@ function setupStoryboard() {
 
   for (const scene of board.querySelectorAll('.scene')) {
     const link = scene.querySelector('.frame')
+    // Keep the colour key visible until its own pencil study has loaded.
+    const draft = scene.querySelector('.draft')
+    const sketch = draft.querySelector('img')
+    const ready = () => draft.classList.add('ready')
+    if (sketch.naturalWidth) ready()
+    else sketch.addEventListener('load', ready, { once: true })
+
     let previewOnTap = false
     link.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') preview(scene)
