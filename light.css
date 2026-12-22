@@ -1,7 +1,7 @@
 /* One day on the same ruled paper. The light travels with the chapters,
    including when a visitor follows a direct link or scrolls back up. */
 :root {
-  --night-paper: #10132e;
+  --night-paper: #101623;
   --palm: url(assets/studies/palm-shadow.svg) no-repeat center / contain;
 }
 
@@ -125,11 +125,26 @@
 #process::before {
   top: -12cqw;
   background:
+    radial-gradient(ellipse 27% 32% at 0 69%, #090d1961, transparent 95%),
+    radial-gradient(ellipse 23% 36% at 100% 65%, #0c0c1a70, transparent 96%),
     radial-gradient(ellipse 78% 39% at 0% 18%, #fff8bd, #ffb25f8a 48%, transparent 93%),
-    radial-gradient(ellipse 84% 38% at 99% 44%, #dc728e99, transparent),
-    linear-gradient(#ffdaa6 5%, #ffcb94 18%, #f5ac96 39%, #dc8d9f 56%,
-      #967ba2 69%, #524475 81%, #292854 91%, var(--night-paper));
+    radial-gradient(ellipse 84% 31% at 99% 44%, #dc728e99, transparent),
+    linear-gradient(#ffdaa6 5%, #ffcb94 18%, #f5ac96 39%, #d89093 53%,
+      #a3868f 64%, #737588 73%, #434f67 82%, #253047 92%, var(--night-paper));
   mask-image: linear-gradient(transparent, black 12cqw);
+}
+/* The last sliver of light falls across the two pencil guides. */
+#process::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 66cqw;
+  pointer-events: none;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 30% 43% at 23% 70%, #9aaccd91, transparent),
+    radial-gradient(ellipse 36% 58% at 78% 64%, #98accf96, transparent);
+  mask-image: linear-gradient(transparent, black 38% 74%, transparent);
 }
 .last-light {
   z-index: -2;
@@ -165,52 +180,92 @@
   box-shadow: 0 1px #976554, .15cqw .28cqw .4cqw #42152850,
     .95cqw 1.24cqw 1.5cqw #59183254;
 }
-#process .process-row:nth-child(n+5) .frame {
-  background: linear-gradient(120deg, #ffe2cc, #faf0ef 54%, #e2d7ef);
-}
-#process .print-guide { color: #251320; opacity: .96 }
-.process-row:nth-child(n+6) .print-guide,
-.process-row:nth-child(n+6)::before, .process-row:nth-child(n+6)::after {
-  filter: invert(1);
-  mix-blend-mode: normal;
+#process .print-guide { color: #100e15; opacity: .98 }
+.process-row:nth-child(n+5) .print-guide,
+.process-row:nth-child(n+5)::before, .process-row:nth-child(n+5)::after {
+  filter: brightness(.44);
 }
 
-/* Moonlight. The blue pool under each device is also the no-script light. */
-#behind::before {
-  background:
-    radial-gradient(ellipse 58% 35% at 55% 34%, #42458b, #222755 60%, transparent),
-    radial-gradient(ellipse 49% 29% at 52% 75%, #512c68ab, transparent),
-    radial-gradient(ellipse 70% 44% at 0% 59%, #152659, transparent);
+/* The tape, stock, print and handwritten caption share one exposure.
+   The last frames still catch a little colour along their contact shadows. */
+.process-row:nth-child(4) { --exposure: .9; --bounce: #ffba7545 }
+.process-row:nth-child(5) { --exposure: .78; --bounce: #9666ff4f }
+.process-row:nth-child(6) { --exposure: .67; --bounce: #ffa2aa5e }
+.process-row:nth-child(7) { --exposure: .61; --bounce: #adbfff78 }
+#process .process-row:nth-child(n+4) .frame {
+  background: linear-gradient(118deg, #faf1e8, #fff4f1 36%, #d7d2e8);
+  box-shadow: 0 1px #696674, .12cqw .38cqw .45cqw #0809199c,
+    .8cqw 1.1cqw 1.6cqw #0d0f225e, 0 0 3cqw var(--bounce);
+  filter: brightness(var(--exposure));
 }
-/* Extend the torn backing under all three dark initials. */
-:is(#behind-title, #illustrations-title) [data-scrap="0"] path { transform: scale(1.055, 1.14) }
-:is(#behind-title, #illustrations-title) [data-letters] > g:nth-child(n+4) { stroke: #f7f3ff }
-:is(#behind-title, #illustrations-title) [data-letters] > g:nth-child(n+4) path[stroke] { stroke: #4a3363 }
-:is(#behind-title, #illustrations-title) [data-flourish] path { stroke: #80caff }
-:is(#behind-title, #illustrations-title) [data-scrap="2"] path:first-child { fill: #9392e1 }
-:is(#behind-title, #illustrations-title) [data-flourish] {
-  filter: drop-shadow(0 1px 5px #55acff88);
+#process .process-row:nth-child(n+6) .frame, .deck-card {
+  background: linear-gradient(145deg, #e1e6f4, #c0cde4 38%, #e2e5ed 75%, #aebdd4);
+  color: #0c0f1b;
+}
+.process-row:nth-child(n+6) .effect, .deck-card figcaption span { color: #5e2525 }
+#process .process-row:nth-child(n+6) .frame::after, .deck-card::after {
+  filter: saturate(.35) brightness(.84);
+}
+#process .process-row:nth-child(n+4).opened .frame {
+  filter: brightness(calc(.38 + var(--exposure) * .62));
+}
+#process .process-row:nth-child(n+4).opened .frame:is(:hover, :focus-visible) {
+  filter: brightness(calc(.63 + var(--exposure) * .37));
+}
+
+/* Light on the desk falls off into the corners. The headings and notes are
+   still drawn in dark ink, with reflected light on the paper beneath them. */
+#behind::before {
+  top: -19cqw;
+  bottom: -36cqw;
+  background:
+    radial-gradient(ellipse 53% 24cqw at 51% 35cqw, #8294b7 8%, #677da1 42%, #4f6285bf 63%, transparent),
+    radial-gradient(ellipse 55% 23cqw at 51% calc(100% - 30cqw), #7889a9 8%, #607395 44%, #465572ab 69%, transparent),
+    radial-gradient(ellipse 58% 39cqw at 50% 53cqw, #566b8a, #27344a 62%, transparent),
+    radial-gradient(ellipse 41% 25cqw at 50% calc(100% - 53cqw), #404c6a, transparent);
+}
+.tablet-layout::before, .loop::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+  width: 56cqw;
+  height: 43cqw;
+  background: radial-gradient(ellipse, #8b9fc3be 14%, transparent 70%);
+}
+.tablet-layout::before { left: -18cqw; top: -1cqw }
+.loop::before { left: -36cqw; top: -10cqw }
+@media (max-width: 680px) {
+  #process::after {
+    height: 116cqw;
+    background: radial-gradient(ellipse 73% 27% at 53% 79%, #899dbbbd 39%, transparent);
+    mask-image: linear-gradient(black 82%, transparent);
+  }
+  .tablet-layout::before, .loop::before { content: none }
+  #behind::before { bottom: -33cqw; background-size: 155% 100%; background-position: center }
+}
+:is(#behind-title, #illustrations-title) {
+  stroke: #090c15;
+  filter: brightness(.68) saturate(.68);
 }
 .path-sketch, .loop figcaption {
-  mix-blend-mode: normal;
-  color: #382f29;
-  filter: invert(1) brightness(1.09);
+  color: #080c13;
+  mix-blend-mode: multiply;
 }
-.phone.interactive .clip-title { color: #e9ebff }
+.phone.interactive .clip-title { color: #c3ccdd; text-shadow: 0 1px 3px #010619 }
 .stylus {
-  filter: brightness(.81) sepia(.35) hue-rotate(188deg)
-    drop-shadow(-.24cqw .42cqw .25cqw #020416a1) drop-shadow(.03cqw 0 .4cqw #7ca4ff77);
+  filter: brightness(.53) sepia(.36) hue-rotate(188deg)
+    drop-shadow(.34cqw .49cqw .27cqw #020416cf);
 }
 .device {
   box-shadow:
     inset .08em -.08em .12em #0005, inset -.1em .12em .14em #fff9,
-    0 0 0 .11em #44385e, -.05em .26em 0 #848197, -.11em .49em 0 #242243,
-    -.3em 1.25em 1em #020316bf, 0 1em 4.6em #050019a1,
-    0 0 3em #909bff91, 0 0 9em #5471ff82, 0 0 17em #644af559;
+    0 0 0 .11em #2b3146, -.05em .26em 0 #646779, -.11em .49em 0 #141929,
+    -.3em 1.25em 1em #020316bf, 0 1.7em 4.6em #030717a6;
 }
 .screen-spill {
   position: absolute;
-  width: 175%;
+  width: 175em;
   height: auto;
   top: 50%;
   left: 50%;
@@ -218,20 +273,40 @@
   z-index: -2;
   pointer-events: none;
   mix-blend-mode: screen;
+  opacity: .68;
+}
+.loop > .screen-spill { top: calc(50% - 6.3em) }
+.stacked .prints { position: relative }
+#illustrations-heading { position: relative; z-index: 1 }
+.prints > .screen-spill {
+  width: 166%;
+  height: 245%;
+  opacity: .38;
+  mask-image: linear-gradient(transparent 20%, black 38% 65%, transparent 82%);
 }
 @media (prefers-reduced-motion: reduce) {
   .screen-spill { display: none }
 }
-#behind .screen { box-shadow: inset 0 0 .9em #808bff61, 0 0 1.2em #9cbeff3d }
-#illustrations { --marker: #ffc073 }
-.deck-controls { color: #f1ecff; text-shadow: 0 1px 4px #180423 }
-.deck-controls button { filter: invert(1) brightness(1.2) }
+#behind .screen { box-shadow: inset 0 0 .9em #808bff54, 0 0 1.2em #9cbeff35 }
+#illustrations { --marker: #da996b }
+.deck-card {
+  filter: brightness(.64);
+  box-shadow: 0 1px #5d677c, .23cqw .66cqw .85cqw #040618c9, 1cqw 2.4cqw 3.2cqw #00061799;
+}
+.deck-card:is([data-place="right"], [data-place="left"]) { filter: brightness(.39) }
+.deck-card:is(:focus-within, .dragging) { filter: brightness(.85) }
+@media (hover: hover) {
+  .deck-card:hover { filter: brightness(.85) }
+}
+.deck-controls { color: #bdc7d7; text-shadow: 0 1px 4px #030816 }
+.deck-controls button { filter: brightness(3) saturate(.45) }
 #result::before {
   height: 36cqw;
-  background: radial-gradient(ellipse 82% 94% at 51% 100%, #f49284, #a35282 36%, #483269 62%, transparent);
+  background: radial-gradient(ellipse 82% 94% at 51% 100%, #b36563, #71365a 36%, #362541 62%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .deck-card, .process-row:nth-child(n+4) .composite { transition: filter .35s ease-out }
   .morning::before, .morning::after, .last-light::before, .last-light::after,
   #storyboard::after {
     animation: palm-breeze 11s ease-in-out infinite alternate paused;

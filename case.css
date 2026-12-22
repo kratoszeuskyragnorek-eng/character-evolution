@@ -352,20 +352,21 @@ video {
   content: "";
   position: absolute;
   pointer-events: none;
-  z-index: -2;
+  z-index: -1;
 }
 .artbook::before {
   inset: 0;
+  /* The printed lines absorb the light on the paper, even in a screen reflection. */
+  mix-blend-mode: multiply;
   background:
     url(assets/storyboard/wire.svg) left top / var(--binding) auto no-repeat round,
     linear-gradient(90deg, #36243a33, #64426616 1.6%, transparent 6%, transparent 96%, #3724430f),
     linear-gradient(90deg, #cd726782 0 1px, transparent 1px 4px, #cd72674a 4px 5px, transparent 5px) var(--margin) 0 / 6px 100% no-repeat,
-    repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px), #719ec23d calc(var(--ruling) - 1px) var(--ruling));
+    repeating-linear-gradient(transparent 0 calc(var(--ruling) - 1px), #26364a31 calc(var(--ruling) - 1px) var(--ruling));
   mask-image: linear-gradient(transparent, black 2.5cqw);
 }
 .artbook::after {
   inset: 0;
-  z-index: -1;
   background: url(assets/studies/fibres.svg) 0 0 / 124px 124px;
   mix-blend-mode: soft-light;
   opacity: .17;
@@ -840,11 +841,13 @@ video {
   background: linear-gradient(122deg, #fff1 2%, #fff0 25%, #fff0 63%, #ffffff09 63.2%, #ffffff03 85%);
   box-shadow: inset 0 0 .38em #0009;
 }
-.tablet {
+.tablet, .tablet-layout > .screen-spill {
   font-size: .68cqw;
+  rotate: -1.5deg;
+}
+.tablet {
   padding: 3.25em;
   border-radius: 4.8em;
-  rotate: -1.5deg;
 }
 .tablet::after {
   width: 1.04em;
@@ -920,11 +923,13 @@ video {
   background: url(assets/storyboard/arrow.svg) center / contain no-repeat;
   rotate: 11deg;
 }
-.phone {
+.phone, .loop > .screen-spill {
   font-size: .44cqw;
+  rotate: -3.4deg;
+}
+.phone {
   border-radius: 8.2em;
   padding: 1.72em;
-  rotate: -3.4deg;
   background: linear-gradient(115deg, #474a51, #a6acb2 22%, #525861 56%, #abb1b6 84%, #373740);
 }
 .phone .side-buttons { left: 24%; width: 7.4em; height: .6em }
@@ -1382,12 +1387,12 @@ html:has(dialog[open]) { overflow: hidden }
   .effect { font-size: 3.45cqw }
   #behind { padding: 3cqw 4% 12cqw 10% }
   #behind-title { margin-bottom: 5cqw }
-  .tablet { font-size: .83cqw }
+  .tablet, .tablet-layout > .screen-spill { font-size: .83cqw }
   .path-sketch { display: none }
   .stylus { top: auto; bottom: -29.5cqw; right: 48%; width: 2.73cqw; rotate: 88deg; pointer-events: none }
   .loop { margin-top: 14cqw; padding-bottom: 10cqw }
   .loop figcaption { display: none }
-  .phone { font-size: .78cqw }
+  .phone, .loop > .screen-spill { font-size: .78cqw }
   .phone.interactive .clip-title { font-size: 6.7em }
   #illustrations { padding-left: 9%; padding-right: 3% }
   .print-deck .deck-card { width: 72%; padding: 1.55cqw }
