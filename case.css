@@ -168,9 +168,17 @@ video {
   overflow: clip;
   background: linear-gradient(var(--wine) 0 8cqw, var(--paper) 8cqw);
 }
+#character::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3cqw;
+  background: linear-gradient(transparent, var(--paper));
+  pointer-events: none;
+}
 .sketchbook {
   position: relative;
-  height: 178.27cqw;
+  height: 164cqw;
   overflow: clip;
 }
 .sketchbook::after {
@@ -288,7 +296,6 @@ video {
 }
 .paper-edge { left: -2.682cqw; width: 106.34cqw; height: 15.213cqw }
 .paper-edge.top { top: 0 }
-.paper-edge.bottom { bottom: 0; transform: rotate(180deg) }
 #era-studies {
   position: absolute;
   left: 0;
@@ -332,7 +339,7 @@ video {
   margin-inline: auto;
   margin-top: max(20px, 2cqw);
 }
-/* Ruled leaf beneath the torn edge of the character studies. */
+/* Ruled leaf following the character studies. */
 .artbook {
   --ruling: max(19px, 2.45cqw);
   --binding: max(23px, 3.32cqw);
@@ -377,32 +384,12 @@ video {
   pointer-events: none;
 }
 #board-title { margin-bottom: 3.45cqw }
-.board-intro, .board-rough, .fade-out {
+.board-rough, .fade-out {
   position: absolute;
   pointer-events: none;
   font: 550 2.05cqw/1 Caveat, cursive;
   color: #393334;
   mix-blend-mode: multiply;
-}
-.board-intro { inset: 2.7cqw 4.7% auto 8%; height: 7.5cqw }
-.fade-in, .colour-keys {
-  position: absolute;
-  height: 100%;
-  background: center / contain no-repeat;
-}
-.fade-in {
-  left: 2%;
-  width: 20cqw;
-  padding: 1.45cqw 1cqw 0 6cqw;
-  background-image: url(assets/storyboard/opening.svg);
-  rotate: -5deg;
-}
-.colour-keys {
-  right: 3%;
-  width: 19cqw;
-  padding: .3cqw 1.7cqw 0 0;
-  background-image: url(assets/storyboard/palette.svg);
-  rotate: 4deg;
 }
 .board {
   --print-gap: 2.28cqw;
@@ -642,19 +629,7 @@ video {
 
 /* Each comparison reads in production order in the viewer. On paper the
    finished print sits in front, with an earlier pass on either side. */
-#process-heading {
-  display: grid;
-  grid-template-columns: 1fr 46cqw 1fr;
-  align-items: center;
-}
-#process-heading::before, #process-heading::after {
-  content: "";
-  height: 7.6cqw;
-  background: center / contain no-repeat;
-  translate: 0 2cqw;
-}
-#process-heading::before { background-image: url(assets/process/layers.svg); rotate: -8deg }
-#process-heading::after { background-image: url(assets/process/light.svg); rotate: 5deg }
+#process-heading { width: 46cqw; margin-inline: auto }
 #process > p { margin-top: .78cqw; text-wrap: balance }
 .process-grid {
   margin-top: 3.8cqw;
@@ -1393,9 +1368,6 @@ html:has(dialog[open]) { overflow: hidden }
   #storyboard { padding: 6cqw 4.5% 35cqw max(11%, 38px) }
   .artbook svg[data-cutout] { height: 12cqw }
   #board-title { margin-bottom: 4cqw }
-  .board-intro { position: relative; inset: auto; height: 13.5cqw; margin-bottom: 6cqw; font-size: 4cqw }
-  .fade-in { width: 36cqw; padding: 2.5cqw 2cqw 0 11cqw }
-  .colour-keys { width: 34cqw; padding: .3cqw 3cqw 0 0 }
   .board { --print-gap: 4cqw; grid-template-columns: repeat(2, 1fr); row-gap: 6.4cqw }
   .board-rough, .fade-out { bottom: -29cqw; width: 43%; font-size: 4cqw }
   .fade-out { height: 24cqw; padding: 8.5cqw 15cqw 0 0 }
@@ -1413,8 +1385,7 @@ html:has(dialog[open]) { overflow: hidden }
   .draft + .draft { margin-top: -6%; translate: none }
   .draft::after { font-size: 2.7cqw }
   #process { padding: 5cqw 4.5% 11cqw max(11%, 38px) }
-  #process-heading { grid-template-columns: 1fr 64cqw 1fr }
-  #process-heading::before, #process-heading::after { translate: 0 }
+  #process-heading { width: 64cqw }
   #process > p { width: 98%; font-size: clamp(13px, 3.4cqw, 16px); line-height: 1.4 }
   .process-grid { margin-top: 8cqw; row-gap: 11cqw }
   .process-row {
