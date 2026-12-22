@@ -1,6 +1,6 @@
 import { atlas, cuts, fronds, palms } from './motion-data.js?v=2'
 import { weather } from './weather.js'
-import { lettering } from './lettering.js?v=2'
+import { lettering } from './lettering.js?v=3'
 
 // One static frame is enough before the header enters view or when motion is off.
 const cover = document.querySelector('.cover[data-layer="florida"]')

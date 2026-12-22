@@ -1,5 +1,6 @@
-// The original 24 fps reveal plays once. The settled title keeps its SVG
-// outlines, shared by the white face and the wine-coloured shadow.
+import { penwork } from './pen.js'
+
+// The reveal plays once. Each outline and its shadow share one SVG path.
 const limit = n => Math.max(0, Math.min(1, n))
 const smooth = t => t * t * (3 - 2 * t)
 const round = n => Math.round(n * 10000) / 10000
@@ -8,37 +9,6 @@ function interpolate(samples, t) {
   const x = limit(t) * (samples.length - 1)
   const i = Math.floor(x)
   return samples[i] + (x - i) * ((samples[i + 1] ?? samples[i]) - samples[i])
-}
-
-// The 0 and the 6 have asymmetric Trim Paths curves, sampled at the key poses.
-const trims = {
-  31: [0,1.38,5.66,12.86,22.59,34.04,46.12,57.82,68.39,77.44,84.86,90.66,94.94,97.83,99.48,100],
-  57: [0,.46,1.88,4.33,7.87,12.51,18.21,24.87,32.31,40.28,48.46,56.54,64.25,71.36,77.74,83.3,88,91.87,94.93,97.22,98.8,99.71,100]
-}
-function script(svg) {
-  const letters = svg.querySelectorAll('[data-ink]')
-  const pens = Array.from(svg.querySelectorAll('[data-frames]'), path => {
-    const [start, end] = path.dataset.frames.split(' ').map(Number)
-    path.setAttribute('stroke-dasharray', '100 101')
-    path.setAttribute('visibility', 'hidden')
-    return { path, start, end, done: false }
-  })
-  for (const layer of letters) layer.setAttribute('mask', 'url(#' + layer.dataset.ink + ')')
-  return frame => {
-    if (frame >= 79) {
-      for (const layer of letters) layer.removeAttribute('mask')
-      return
-    }
-    for (const pen of pens) {
-      const { path, start, end } = pen
-      if (frame <= start || pen.done) continue
-      path.removeAttribute('visibility')
-      const t = limit((frame - start) / (end - start))
-      const length = trims[start] ? interpolate(trims[start], t) : smooth(t) * 100
-      path.setAttribute('stroke-dashoffset', round(100 - length))
-      pen.done = t === 1
-    }
-  }
 }
 
 // The face and its shadow have separate expression selectors in After Effects.
@@ -181,59 +151,26 @@ function bounce(svg) {
   }
 }
 
-function highlights(svg) {
-  const glints = svg.querySelector('#fl-glints')
-  const band = glints.querySelector('rect')
-  const star = glints.querySelector('use')
-  // Pick up light on the S, the loop of the W and the last upstroke of the N.
-  const tips = [[377, 227, .82], [523, 229, 1.08], [714, 226, .9]]
-  let visible = false
-  return t => {
-    if (t <= 0 || t >= 1) {
-      if (visible) glints.setAttribute('display', 'none')
-      visible = false
-      return
-    }
-    if (!visible) glints.removeAttribute('display')
-    visible = true
-    const x = 299 + t * 480
-    band.setAttribute('transform', 'translate(' + round(x) + ' 241) skewX(-23)')
-    const tip = tips.find(([u]) => Math.abs(x + 6 - u) < 54)
-    if (!tip) {
-      star.setAttribute('display', 'none')
-      return
-    }
-    const [u, v, size] = tip
-    const phase = (x + 6 - u) / 54
-    const radius = size * smooth(1 - Math.abs(phase))
-    star.removeAttribute('display')
-    star.setAttribute('transform', 'translate(' + u + ' ' + v + ') rotate(' +
-      round(phase * 28 + 9) + ') scale(' + round(radius) + ')')
-  }
-}
-
 export function lettering(cover) {
   const svg = cover.querySelector('#florida-title')
   const gold = svg.querySelector('#fl-gold')
   const jump = bounce(svg)
-  const shine = highlights(svg)
   let draw, stamp, last, pending, wake, elapsed = 0
-  const end = 79
-  const period = 5, shineStart = 1.32, shineTime = 1.5
+  const end = 111
+  const period = 6.5
   let complete = false
   function render(frame) {
     if (!complete) {
-      draw?.(frame)
+      if (frame < end) draw(frame)
       stamp?.(frame)
       if (frame < end) return
       complete = true
-      draw = stamp = undefined
+      stamp = undefined
     }
-    // Let the line catch the light as the last pair settles, then hold.
     const seconds = ((frame - end) / 24) % period
     jump(Math.floor(seconds * 12) - 2)
-    shine((seconds - shineStart) / shineTime)
-    if (seconds >= shineStart + shineTime) return (period - seconds) * 1000
+    draw?.(frame, seconds)
+    if (seconds >= 5.94) return (period - seconds) * 1000
   }
   function resume() {
     wake = undefined
@@ -260,9 +197,12 @@ export function lettering(cover) {
         cover.classList.add('typeset')
       }
     } else if (pending === undefined && wake === undefined) {
-      if (!complete && !draw) {
-        draw = script(svg)
-        stamp = block(svg)
+      if (!draw) {
+        draw = penwork(svg)
+        if (!complete) {
+          draw(0)
+          stamp = block(svg)
+        }
         cover.classList.add('typeset')
       }
       resume()
