@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Motion Atlas</title>
+<style id="gateStyle">
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#191918;font:16px/1.5 Arial,sans-serif}
+main{width:min(480px,89%);margin:clamp(38px,16vh,200px) auto}
+header{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:-1px;font-weight:bold;padding-bottom:24px;border-bottom:1px solid #d5d5ce}
+h1{font-size:clamp(29px,7vw,39px);line-height:1.04;letter-spacing:-.05em;margin:40px 0 16px}
+p{color:#5d5d58;margin:0 0 28px}label{font-size:14px;font-weight:600}
+input,button{display:block;width:100%;padding:15px 16px;border:1px solid #d5d5ce;border-radius:10px;font:inherit;margin:7px 0 12px}
+button{color:white;background:#202020;cursor:pointer;border:none;font-weight:bold}button:hover{background:#363632}
+:focus-visible{outline:3px solid #ef592e;outline-offset:3px}#msg{color:#ad381a;font-size:14px}
+</style></head>
+<body><main><header><svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path fill="#f35128" d="M0 30 10 2h8L8 30zm11 0L21 2h8L19 30zm11 0L32 2h8L30 30z"/></svg>Motion Atlas</header>
+<h1>Личная библиотека</h1>
+<p>Откройте личную ссылку, отсканируйте QR-код или вставьте ключ доступа с карточки Motion Atlas.</p>
+<form id="unlock"><label for="secret">Ключ или личная ссылка</label><input id="secret" type="password" autocomplete="off" spellcheck="false" required>
+<button>Открыть библиотеку</button></form>
+<p id="msg" role="status"></p><noscript>Для просмотра включите JavaScript в браузере.</noscript></main>
+<script>
+(async function(){
+const form=document.querySelector('#unlock'), msg=document.querySelector('#msg'), field=document.querySelector('#secret');
+let busy=false;
+async function unlock(raw){
+ if(busy)return;
+ const token=raw.trim().split('#k=').pop().split('&')[0];
+ if(!/^[a-zA-Z0-9_-]{22}$/.test(token)){msg.textContent='Проверьте ключ или вставьте личную ссылку целиком.';return}
+ busy=true;form.hidden=true;msg.textContent='Открываем библиотеку…';
+ try{
+  const bytes=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+  async function load(name){
+   const response=await fetch('./'+name+'.bin');
+   if(!response.ok)throw Error('load');
+   const b=new Uint8Array(await response.arrayBuffer());
+   return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},key,b.slice(12))
+  }
+  const payload=JSON.parse(new TextDecoder().decode(await load('9dd3a54392f52a25f1b52ee04a7cda42')));
+  const url=location.pathname+'#k='+token;
+  history.replaceState(null,'',url);
+  const css=document.querySelector('#gateStyle');css.textContent=payload.css;
+  const content=document.createElement('template');content.innerHTML=payload.body;
+  const app=document.createElement('script');app.textContent=payload.js;
+  window.atlasLoad=load;
+  document.body.replaceChildren(content.content,app);
+ }catch(e){
+  form.hidden=false;field.value='';busy=false;
+  msg.textContent=e.name==='OperationError'?'Ключ не подходит. Проверьте личную ссылку.':'Не удалось открыть библиотеку. Проверьте интернет и обновите страницу.';
+ }
+}
+form.onsubmit=e=>{e.preventDefault();unlock(field.value)};
+if(location.hash.startsWith('#k='))await unlock(location.hash);
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#k='))location.reload()});
+})();
+</script></body></html>
