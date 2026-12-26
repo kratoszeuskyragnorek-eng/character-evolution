@@ -33,13 +33,14 @@ async function unlock(raw){
   const bytes=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
   async function load(name){
-   const response=await fetch('./'+name+'.bin');
+   const response=await fetch('./'+name+'.bin'+(name==='9dd3a54392f52a25f1b52ee04a7cda42'?'?v=96364c8f1f90':''));
    if(!response.ok)throw Error('load');
    const b=new Uint8Array(await response.arrayBuffer());
    return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:new TextEncoder().encode(name)},key,b.slice(12))
   }
   const payload=JSON.parse(new TextDecoder().decode(await load('9dd3a54392f52a25f1b52ee04a7cda42')));
-  const url=location.pathname+'#k='+token;
+  const tab=new URLSearchParams(location.search).get('tab')==='astra'?'?tab=astra':'';
+  const url=location.pathname+tab+'#k='+token;
   history.replaceState(null,'',url);
   const css=document.querySelector('#gateStyle');css.textContent=payload.css;
   const content=document.createElement('template');content.innerHTML=payload.body;

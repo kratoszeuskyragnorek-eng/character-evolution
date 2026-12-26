@@ -1,27 +1,344 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Motion Atlas · просмотр</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f8f8f5;font:14px Arial;color:#252525}#box{background:#121212;height:calc(100vh - 54px);width:100%;display:grid;place-items:center;color:white}iframe{display:block;width:100%;height:100%;border:0}section{display:flex;align-items:center;height:54px;gap:6px}button,select{font:inherit;border:1px solid #d5d5ce;background:transparent;padding:8px 11px;border-radius:8px;cursor:pointer}button[aria-pressed=true]{color:white;background:#202020}#time{margin-left:auto;font-variant-numeric:tabular-nums}button:disabled,select:disabled{opacity:.55} @media(max-width:500px){body{font-size:12px}button,select{padding:9px 5px}#time{font-size:11px}}</style>
-<div id="box"><div id="mount">Подключаю YouTube…</div></div>
-<section><button id="restart" disabled>Сначала</button><button id="repeat" aria-pressed="true" disabled>↻ Повтор</button><select id="speed" aria-label="Скорость" disabled><option value="1">1×</option><option value="0.75">0,75×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select><span id="time"></span></section>
-<script>
-const query=new URLSearchParams(location.search), f={id:query.get('v')}, c={start:Number(query.get('start')),end:Number(query.get('end'))};
-if(!/^[a-zA-Z0-9_-]{11}$/.test(f.id||'') || !(c.start>=0 && c.start<c.end && c.end<=86400))throw Error('Invalid video interval');
-const restart=document.getElementById('restart'),repeat=document.getElementById('repeat'),speed=document.getElementById('speed'),time=document.getElementById('time');
-let p, looping=true, lock=0;
-function send(message){window.parent.postMessage(message,location.origin)}
-function start(){lock=performance.now()+400;p.seekTo(c.start,true);p.playVideo()}
-function onYouTubeIframeAPIReady(){
- p=new YT.Player('mount',{width:'100%',height:'100%',videoId:f.id,playerVars:{start:c.start,origin:location.origin,playsinline:1,rel:0},events:{
- onReady:e=>{
-  send('atlas-ready');restart.disabled=repeat.disabled=speed.disabled=false;
-  p.mute();p.playVideo();
-  restart.onclick=start;
-  speed.onchange=()=>p.setPlaybackRate(Number(speed.value));
-  repeat.onclick=()=>{looping=!looping;repeat.setAttribute('aria-pressed',String(looping));if(looping)start()};
-  setInterval(()=>{
-   const t=p.getCurrentTime();time.textContent=t.toFixed(1).replace('.',',')+' с';
-   if(looping&&performance.now()>lock&&p.getPlayerState()===1&&(t>=c.end||t<c.start-.4))start()
-  },65)
- },onStateChange:e=>{if(e.data===0&&looping)start()},onError:()=>send('atlas-error'),onPlaybackRateChange:e=>speed.value=String(e.data)
- }})
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Motion Atlas · просмотр</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f5;font:14px Arial,sans-serif;color:#252525;--bar:54px}
+body.pick{--bar:58px;background:#eeeee9}
+#box{background:#121212;height:calc(100vh - var(--bar));display:grid;place-items:center;color:white;min-height:200px}
+iframe{display:block;width:100%;height:100%;border:0}
+section{display:flex;align-items:center;height:var(--bar);gap:6px;white-space:nowrap;position:relative}
+.pick section{padding:3px 8px 0}
+button,select{font:inherit;color:inherit;border:1px solid #d5d5ce;background:transparent;padding:8px 11px;border-radius:8px;cursor:pointer;min-height:36px}
+button:hover{background:#dfdfd9}
+button[aria-pressed=true]{color:white;background:#202020;border-color:#202020}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid #c73812;outline-offset:1px}
+#time{margin-left:auto;font-variant-numeric:tabular-nums}
+.pick #time{font:13px Consolas,monospace}
+#progress{position:absolute;height:3px;left:0;top:0;width:100%;accent-color:#e84e2a;background:#deded9;appearance:none;border:0}
+#progress::-webkit-progress-bar{background:#deded9}
+#progress::-webkit-progress-value{background:#e84e2a}
+#progress::-moz-progress-bar{background:#e84e2a}
+#mount{max-width:100%;text-align:center}
+#retry{margin:0 auto}
+#box{position:relative}
+#box.pending::after{content:'Открываю фрагмент…';position:absolute;inset:0;display:grid;place-items:center;background:#171716;font-size:13px;color:white}
+#transport,#sound,#fit{min-width:36px;font-size:16px;padding:5px 8px;display:grid;place-items:center}
+#sound svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#timeline{position:absolute;margin:0;height:12px;left:1%;width:98%;top:0;cursor:pointer;accent-color:#e84e2a;padding:0;background:transparent}
+body.fr section{padding-top:10px}
+body.fr #timeline{top:0;height:12px}
+body.fr #timeline::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,#e84e2a var(--done,0%),#d4d4cd var(--done,0%));border-radius:8px}
+body.fr #timeline::-webkit-slider-thumb{margin-top:-6px}
+body.fr #timeline:focus-visible{outline-offset:0}
+#frInfo{font-size:12px;color:#62584f}
+@media(max-width:610px){#frInfo{display:none}}
+@media(max-width:430px){
+ body.fr #restart span{display:none}body.fr #restart:after{content:'↤';font-size:17px}
+ body.fr #restart,body.fr #transport,body.fr #fit,body.fr #sound{padding:6px;min-width:30px}
+ body.fr #speed{max-width:71px}
 }
-</script><script src="https://www.youtube.com/iframe_api" onerror="send('atlas-error')"></script></html>
+@media(max-width:354px){body.fr #repeat{font-size:0;min-width:30px}body.fr #repeat:after{content:'↻';font-size:18px}}
+@media(max-width:307px){body.fr #fit{display:none}}
+[hidden]{display:none!important}
+@media(max-width:500px){
+ body{font-size:12px}
+ section{gap:4px}
+ button,select{padding:9px 5px}
+ #time,.pick #time{font-size:11px}
+ .pick section{padding:3px 4px 0}
+}
+@media(max-width:340px){.pick #restart span{display:none}.pick #restart:after{content:'↤';font-size:17px}.pick #restart{padding:6px 10px}}
+</style></head>
+<body><div id="box"><div id="mount">Подключаю YouTube…</div></div>
+<section aria-label="Управление воспроизведением">
+ <progress id="progress" max="1" value="0" aria-label="Позиция во фрагменте" hidden></progress>
+ <input id="timeline" type="range" min="0" max="1" value="0" step="0.001" aria-label="Перемотка" hidden>
+ <button id="transport" aria-label="Пауза" title="Пауза" hidden>Ⅱ</button>
+ <button id="restart" disabled aria-label="Сначала" title="Сначала"><span>Сначала</span></button>
+ <button id="repeat" aria-label="Повтор" aria-pressed="true" disabled>↻ Повтор</button>
+ <select id="speed" aria-label="Скорость" disabled><option value="1">1×</option><option value="0.75">0,75×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select>
+ <span id="frInfo" hidden>По кадрам · без звука</span>
+ <span id="time"></span>
+ <button id="sound" hidden aria-label="Включить звук" title="Включить звук"></button>
+ <button id="fit" hidden title="На весь экран" aria-label="На весь экран">⛶</button>
+ <button id="retry" hidden>Повторить попытку</button>
+</section>
+<script>
+'use strict';
+const q=new URLSearchParams(location.search),id=q.get('v')||'',pick=q.get('pick')==='1';
+function valid(a,b){return Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b>a&&b<=86400}
+let from=Number(q.get('start')),to=Number(q.get('end')),looping=q.get('loop')!=='0';
+const frID=q.get('fr');
+const frameRate=pick&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(frID)&&(frID===id||/^[a-zA-Z0-9_-]{8}$/.test(id));
+if(!(frameRate||/^[a-zA-Z0-9_-]{11}$/.test(id))||!valid(from,to))throw Error('Invalid video interval');
+const $=s=>document.getElementById(s),restart=$('restart'),repeat=$('repeat'),speed=$('speed'),time=$('time'),progress=$('progress'),retry=$('retry');
+document.body.classList.toggle('pick',pick);
+let player,ready=false,failed=false,holdUntil=0,accurate=false,desired=1,recoveries=0,starting=0,loopTimer;
+function notify(s){if(parent!==window)parent.postMessage(s,location.origin)}
+function stamp(t){
+ const s=Math.round(t*10);
+ return Math.floor(s/600)+':'+String(Math.floor(s/10)%60).padStart(2,'0')+','+s%10
+}
+function renderLoop(){repeat.setAttribute('aria-pressed',String(looping));progress.hidden=true}
+function transportState(active,muted,byFrame=false){
+ const el=$('transport'),audio=$('sound'),label=active?'Пауза':'Продолжить';
+ el.title=label;el.setAttribute('aria-label',label);el.textContent=active?'Ⅱ':'▶';
+ const msg=byFrame?'Покадровое воспроизведение без звука':muted?'Включить звук':'Выключить звук';
+ audio.setAttribute('aria-label',msg);audio.title=msg;audio.disabled=byFrame;
+ audio.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="'+(muted||byFrame?'m16 10 5 5m0-5-5 5':'M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14')+'"/></svg>'
+}
+function setupTransport(){
+ document.body.classList.add('fr');$('sound').hidden=$('transport').hidden=false;
+ const fit=$('fit');fit.hidden=!document.fullscreenEnabled;
+ fit.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{fit.hidden=true}};
+ document.addEventListener('fullscreenchange',()=>{fit.title=document.fullscreenElement?'Выйти из полноэкранного режима':'На весь экран';fit.setAttribute('aria-label',fit.title)})
+}
+function timelinePaint(t){
+ const b=$('timeline'),n=(t-Number(b.min))/(Number(b.max)-Number(b.min)||1);
+ b.value=t;b.style.setProperty('--done',Math.max(0,Math.min(1,n))*100+'%');b.setAttribute('aria-valuetext',stamp(t))
+}
+let ytDragging=false,ytLast='';
+function ytControls(t){
+ const b=$('timeline'),total=player.getDuration(),active=player.getPlayerState()===1||player.getPlayerState()===3,muted=!!player.isMuted();
+ if(total>0){
+  b.min=looping?from:0;b.max=looping?Math.min(to,total):total;b.hidden=false;
+  if(!ytDragging)timelinePaint(t)
+ }
+ const state=String(active)+muted;
+ if(ytLast!==state){transportState(active,muted);ytLast=state}
+}
+function setupYT(){
+ setupTransport();
+ const b=$('timeline');
+ $('transport').onclick=()=>{
+  const state=player.getPlayerState();
+  if(state===1||state===3)player.pauseVideo();else if(state===0)replay();else player.playVideo()
+ };
+ $('sound').onclick=()=>{if(player.isMuted())player.unMute();else player.mute()};
+ b.oninput=()=>{ytDragging=true;time.textContent=stamp(+b.value)};
+ b.onchange=()=>{ytDragging=false;accurate=false;holdUntil=performance.now()+360;player.seekTo(+b.value,true)};
+ b.onpointercancel=()=>{ytDragging=false}
+}
+function seek(t){
+ holdUntil=performance.now()+360;progress.value=0;starting=t;
+ const resume=player.getPlayerState()!==1;
+ player.seekTo(t,true);if(resume)player.playVideo()
+}
+function replay(){if(ready&&!failed){accurate=false;seek(from)}}
+function changeSpeed(){
+ const rates=player.getAvailablePlaybackRates()||[];
+ for(const option of speed.options)option.disabled=!!rates.length&&!rates.includes(+option.value);
+ if(rates.length&&!rates.includes(desired))desired=1;
+ speed.value=String(desired);
+ if(player.getPlaybackRate()!==desired)player.setPlaybackRate(desired)
+}
+function tick(){
+ if(!ready||failed)return;
+ const t=player.getCurrentTime();
+ if(!Number.isFinite(t))return;
+ time.textContent=pick?stamp(t):t.toFixed(1).replace('.',',')+' с';
+ if(pick){ytControls(t);if(ytDragging){time.textContent=stamp(+$('timeline').value);return}}
+ if(!looping||performance.now()<holdUntil||player.getPlayerState()!==1)return;
+ if(t>=to||t<from-.32)replay()
+}
+function fail(){
+ if(failed)return;failed=true;ready=false;
+ clearInterval(loopTimer);
+ $('box').classList.remove('pending');
+ for(const e of [restart,repeat,speed,time,progress,$('timeline'),$('sound'),$('transport'),$('fit'),$('frInfo')])e.hidden=true;
+ retry.hidden=false;notify('atlas-error')
+}
+retry.onclick=()=>{
+ const next=new URL(location.href);
+ next.searchParams.set('start',from);next.searchParams.set('end',to);
+ next.searchParams.set('loop',looping?'1':'0');location.replace(next.href)
+};
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('mount',{width:'100%',height:'100%',videoId:id,
+ playerVars:{start:Math.floor(from),origin:location.origin,playsinline:1,rel:0,controls:pick?0:1},events:{
+ onReady(){
+  ready=true;failed=false;player.mute();starting=from;accurate=pick&&from>0;
+  restart.disabled=repeat.disabled=speed.disabled=false;
+  restart.onclick=replay;
+  speed.onchange=()=>{desired=+speed.value;changeSpeed()};
+  repeat.onclick=()=>{looping=!looping;renderLoop();if(looping)replay()};
+  if(pick)setupYT();
+  changeSpeed();renderLoop();notify('atlas-ready');
+  holdUntil=performance.now()+300;player.playVideo();
+  loopTimer=setInterval(tick,45)
+ },
+ onStateChange(e){
+  if(!ready||failed)return;
+  if(e.data===1){
+   if(accurate){accurate=false;if(Math.abs(player.getCurrentTime()-starting)>.08)seek(starting)}
+   changeSpeed()
+  }
+  if(e.data===0&&looping)replay()
+ },
+ onError:e=>{
+  if(e.data===5&&ready&&recoveries++<1){
+   const t=player.getCurrentTime()||0;
+   starting=t>from&&t<to?t:from;accurate=true;holdUntil=performance.now()+500;
+   player.loadVideoById({videoId:id,startSeconds:starting});return
+  }
+  fail()
+ },
+ onPlaybackRateChange:e=>{speed.value=String(e.data);desired=e.data}
+ }});
+}
+window.addEventListener('message',e=>{
+ if(!pick||!ready||failed||e.source!==parent||e.origin!==location.origin)return;
+ const m=e.data;
+ if(!m||m.type!=='atlas-interval'||m.id!==id||typeof m.loop!=='boolean'||!valid(m.start,m.end))return;
+ from=m.start;to=m.end;looping=m.loop;recoveries=0;
+ if(frameRate)frReset();else{renderLoop();replay()}
+});
+let frReset;
+function openFrameRate(){
+ const origin='https://framerate.tv',el=document.createElement('iframe'),box=$('box'),bar=$('timeline'),toggle=$('transport'),audio=$('sound'),fit=$('fit');
+ let loaded=false,total=0,running=true,muted=true,t=from,slow=0,base=0,startTick=0,
+  waiting=false,sent=0,lastSent=-1,poll=0,initial=false,drag=false,job=0,stall=0,seenTime=-1;
+ function post(method,value,listener='atlas'){
+  el.contentWindow?.postMessage(JSON.stringify({context:'player.js',version:'0.1.0',method,value,listener}),origin)
+ }
+ const request=()=>post('getCurrentTime');
+ const end=()=>Math.min(total||to,to);
+ const lower=()=>looping?from:0;
+ const upper=()=>looping?end():total;
+ function controls(){
+  transportState(running,muted,desired!==1);
+  repeat.setAttribute('aria-pressed',String(looping));
+  $('frInfo').hidden=desired===1;
+  bar.min=lower();bar.max=upper();bar.hidden=!total
+ }
+ function paint(x){
+  if(!Number.isFinite(x)||x<0)return;
+  t=x;time.textContent=stamp(t);
+  if(!drag)timelinePaint(t)
+ }
+ function jump(x){
+  waiting=true;sent=performance.now();lastSent=x;
+  post('setCurrentTime',x);paint(x)
+ }
+ function reset(x,play=true){
+  if(!ready||failed)return;
+  x=Math.max(lower(),Math.min(upper()||to,x));running=play;
+  holdUntil=performance.now()+360;stall=0;seenTime=-1;
+  if(desired!==1){
+   post('pause');post('mute');slow=x;base=performance.now();startTick=base;jump(x)
+  }else{
+   if(!play)post('pause');
+   jump(x);post(muted?'mute':'unmute');if(play)post('play')
+  }
+  controls()
+ }
+ frReset=()=>reset(from);
+ function stop(){
+  running=false;
+  if(desired===1)post('pause');
+  controls()
+ }
+ function first(){
+  if(ready||failed||!initial||!total)return;
+  ready=true;
+  restart.disabled=repeat.disabled=speed.disabled=false;
+  setupTransport();
+  reset(from);
+  notify('atlas-ready');
+  setTimeout(()=>box.classList.remove('pending'),2200)
+ }
+ function receive(e){
+  if(failed||e.origin!==origin||e.source!==el.contentWindow)return;
+  let m=e.data;if(typeof m==='string'){try{m=JSON.parse(m)}catch{return}}
+  if(!m||m.context!=='player.js')return;
+  const name=m.event,v=m.value;
+  if(name==='ready'&&!loaded){
+   loaded=true;
+   for(const event of ['timeupdate','play','pause','error','firstframe','ended','seeked'])post('addEventListener',event,'atlas-'+event);
+   post('getDuration');post('mute');post('play');return
+  }
+  if(name==='error'){fail();return}
+  if(name==='firstframe')initial=true;
+  const len=Number(name==='getDuration'?v:v?.duration);
+  if(len>0&&len<=86400)total=len;
+  const current=Number(name==='getCurrentTime'?v:v?.seconds);
+  if(!ready){
+   if(current>0)initial=true;
+   first();return
+  }
+  if(name==='seeked'){
+   waiting=false;box.classList.remove('pending');return
+  }
+  if(desired!==1||drag)return;
+  if(name==='ended'){
+   if(looping&&running)reset(from);else stop();
+   return
+  }
+  if(!['timeupdate','getCurrentTime'].includes(name)||!Number.isFinite(current))return;
+  const now=performance.now();
+  if(now<holdUntil&&Math.abs(current-lastSent)>.5)return;
+  if(Math.abs(current-lastSent)<.45)box.classList.remove('pending');
+  if(now>holdUntil&&running&&looping&&(current>=end()-.012||current<from-.32)){holdUntil=now+320;jump(from);return}
+  if(current!==seenTime){stall=now;seenTime=current}
+  if(running&&stall&&now-stall>4500){post('play');stall=now}
+  paint(current)
+ }
+ function frame(now){
+  if(failed)return;
+  job=requestAnimationFrame(frame);
+  if(!ready||drag||!running||document.hidden)return;
+  if(desired===1){
+   if(now-poll>55){poll=now;request()}
+   return
+  }
+  // Player.js has no rate setter. Advance the paused official embed, one timed seek at a time.
+  if(waiting&&now-sent<210)return;
+  const target=slow+(now-base)*desired/1000;
+  if(target>=upper()){
+   if(looping)reset(from);else stop();
+   return
+  }
+  const fps=desired>=.5?16:24;
+  if(now-startTick>=1000/(desired*fps)-3&&target-lastSent>=.026){
+   startTick=now;jump(target)
+  }
+ }
+ document.body.classList.add('fr');box.classList.add('pending');
+ progress.hidden=true;time.textContent=stamp(from);
+ speed.replaceChildren(...[['1×','1'],['0,5×','0.5'],['0,25×','0.25'],['0,125×','0.125']].map(([l,v])=>new Option(l,v)));
+ speed.title='Скорость · замедление по кадрам без звука';
+ speed.onchange=()=>{desired=+speed.value;reset(t,running)};
+ restart.onclick=frReset;
+ repeat.onclick=()=>{looping=!looping;if(looping)reset(from);else controls()};
+ toggle.onclick=()=>{if(running)stop();else reset(t>=upper()-.05?lower():t)};
+ audio.onclick=()=>{if(desired!==1)return;muted=!muted;post(muted?'mute':'unmute');controls()};
+ bar.oninput=()=>{drag=true;time.textContent=stamp(+bar.value)};
+ bar.onchange=()=>{drag=false;reset(+bar.value,running)};
+ bar.onpointercancel=()=>{drag=false;reset(t,running)};
+ let resumeOnReturn=false;
+ document.addEventListener('visibilitychange',()=>{
+  if(ready&&!failed){
+   if(document.hidden){resumeOnReturn=running;if(running)stop()}
+   else if(resumeOnReturn){resumeOnReturn=false;reset(t)}
+  }
+ });
+ window.addEventListener('message',receive);
+ el.allow='autoplay; fullscreen; picture-in-picture';el.allowFullscreen=true;
+ el.title='Видео на FrameRate';el.referrerPolicy='strict-origin-when-cross-origin';
+ el.src=origin+'/embed/'+frID+'?clean_start=1&initial_play_btn=0&autoplay=1&muted=1&loop=0&show_controls=0&dnt=1';
+ box.replaceChildren(el);
+ job=requestAnimationFrame(frame);
+ window.addEventListener('pagehide',()=>{cancelAnimationFrame(job);window.removeEventListener('message',receive)},{once:true});
+ setTimeout(()=>{if(!ready)fail()},18000)
+}
+if(frameRate)openFrameRate();
+else{
+ renderLoop();
+ const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';api.onerror=fail;
+ document.head.append(api)
+}
+</script></body></html>
